@@ -106,6 +106,8 @@
       c.querySelectorAll(".tag").forEach(function (g) { tags.push(g.textContent.trim()); g.remove(); });
       t = c.textContent.replace(/\s+/g, " ").trim() + (tags.length ? " (" + tags.join(", ") + ")" : "");
     }
+    var bk = document.querySelector("#pBook[data-where]");   /* Accounting: the group on screen and the answer being worked */
+    if (!t && bk && document.body.dataset.v === "practice") t = bk.dataset.where;
     var page = (document.title || "").split(" | ")[0];
     return t ? page + ": " + t : "";
   }
