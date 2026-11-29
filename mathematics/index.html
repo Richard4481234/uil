@@ -259,6 +259,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .loading{padding:40px 0;font-size:18px}
 @media(max-width:960px){.prac,.exam{grid-template-columns:minmax(0,1fr)}.graded,.sheet{position:static}.gl{max-height:none}.sgrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(12,auto)}}
 @media(max-width:600px){.head .wrap{grid-template-columns:minmax(0,1fr)}body:not([data-v=home]) .score{display:none}.score td{min-width:56px;font-size:22px}.q{padding-right:0}.mark{position:static;float:right;width:50px;height:50px;margin:0 0 0 8px}.res{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(15,auto)}.grid{font-size:14px}.grid th,.grid td{padding:6px 6px}}
+/* every question in a topic */
+.tpw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;border-bottom:1px solid var(--rule);break-inside:avoid}
+.tpw .tp{border-bottom:0}
+.tpall{border:0;background:none;padding:11px 4px 11px 12px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.tpall:hover{text-decoration-thickness:2px}
+.tpall:disabled{opacity:.4;cursor:default;text-decoration:none}
+.tphint{margin:0 0 4px;font-size:15px}
+.bhead{max-width:900px}
+.bhead .back{padding-inline:0;min-height:40px}
+.bhead h2{font:700 34px/1.15 Tinos,serif;margin:4px 0 6px}
+.bhead p{margin:0;line-height:1.5}
+.bbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:900px;margin:16px 0 4px}
+.bbar .chip .n{font-weight:400;opacity:.75}
+.blist{max-width:900px}
+.byr{font:700 22px/1.2 Tinos,serif;margin:24px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.bl{list-style:none;margin:0;padding:0}
+.bl li{border-bottom:1px solid var(--rule)}
+.bq{display:grid;grid-template-columns:minmax(0,1fr) 2em;gap:3px 14px;width:100%;border:0;background:none;padding:10px 4px;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.bq:hover{background:var(--tint)}
+.bq:hover .gq{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.bq .bt{font-size:14px;color:var(--soft)}
+.bq .bt .tag{font-weight:400;color:var(--soft)}
+.bq .bt .tag:first-child{margin-left:8px}
+.bq .gq{grid-column:1;font:400 17px/1.45 Tinos,serif;overflow-wrap:break-word;min-width:0;overflow-x:auto;overflow-y:hidden}
+.bq .m{grid-column:2;grid-row:1/3;align-self:center;font:700 26px/1 Caveat,cursive;color:var(--red);text-align:center}
+.bq .m.ok{color:var(--green)}.bq .m.skip{color:var(--soft)}
+.bmore{margin-top:18px}
+.bempty{padding:18px 0;color:var(--soft)}
+@media(max-width:600px){.bhead h2{font-size:28px}.bbar .btn{width:100%}.bq .gq{font-size:16px}}
 
 .contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
 .contests[hidden]{display:none}
@@ -304,7 +333,21 @@ footer{padding-bottom:92px}
     </div>
     <div class="specials" id="specials"></div>
     <div class="sheethead"><h2>Practice by topic</h2><span class="muted" id="matchNote"></span></div>
+    <p class="muted tphint">Choose a topic for a set picked at random, or See all to look through every question in it and choose your own.</p>
     <div class="topics" id="topics"></div>
+  </section>
+
+  <section class="view" id="browse" hidden>
+    <div class="bhead">
+      <button class="btn lnk back" type="button" id="bBack">Back to topics</button>
+      <h2 id="bTitle"></h2>
+      <p class="muted" id="bNote"></p>
+    </div>
+    <div class="bbar">
+      <div class="chips" id="bShow" role="group" aria-label="Which ones to list"></div>
+      <button class="btn pri" type="button" id="bRand"></button>
+    </div>
+    <div class="blist" id="bList"></div>
   </section>
 
   <section class="view" id="practice" hidden>
@@ -753,7 +796,7 @@ const topsOf = p => p.x ? [p.t, ...p.x] : [p.t];
 const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
 
 const pdfUrl = (p, page) => `https://www.uiltexas.org/files/academics/${p.pf}#page=${page || p.pg}`;
-function show(v) { for (const id of ['home', 'practice', 'results', 'guide', 'mockset', 'exam']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
+function show(v) { for (const id of ['home', 'browse', 'practice', 'results', 'guide', 'mockset', 'exam']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
 
 // ---------- question display
 // One-line choices: size the columns to the widest choice (plus room for the ✓/✗ stamp),
@@ -842,18 +885,71 @@ function renderHome() {
   $('#matchNote').textContent = `${pool.length.toLocaleString()} of 1,800 questions match your filters`;
   $('#topics').innerHTML = ORDER.map(i => {
     const st = store.t[i], pct = st && st[0] ? Math.round(100 * st[1] / st[0]) : null;
-    return `<button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="nm">${esc(TOPICS[i])}</span><span class="ct">${per[i]} questions</span><span class="what">${esc(WHAT[i])}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button>`;
+    return `<div class="tpw"><button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="nm">${esc(TOPICS[i])}</span><span class="what">${esc(WHAT[i])}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button><button type="button" class="tpall" data-b="${i}" ${per[i] ? '' : 'disabled'} aria-label="See all ${per[i]} ${esc(TOPICS[i])} questions">See all ${per[i]}</button></div>`;
   }).join('');
 }
-$('#topics').addEventListener('click', e => { const b = e.target.closest('.tp'); if (b && !b.disabled) start('t', +b.dataset.t); });
+$('#topics').addEventListener('click', e => { const a = e.target.closest('.tpall'); if (a) { if (!a.disabled) openBrowse(+a.dataset.b); return; } const b = e.target.closest('.tp'); if (b && !b.disabled) start('t', +b.dataset.t); });
 $('#specials').addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b || b.disabled) return; if (b.dataset.k === 'mock') openMock(); else start(b.dataset.k); });
+
+// ---------- every question in a topic, to look through and choose from
+let B = null;   // the open list: {t: topic, show: 'all' | 'new' | 'no' | 'ok', all: no 150 cap, ids, last}
+const hist = () => store.h || (store.h = {});   // question id -> 1 right, 0 wrong, 2 skipped (the last try)
+const BSHOW = [['all', 'All'], ['new', 'Not tried'], ['no', 'Missed'], ['ok', 'Right']];
+const BSTM = {ok: '✓', no: '✗', skip: '–', new: ''}, BSTL = {ok: 'right last time', no: 'missed last time', skip: 'skipped last time', new: 'not tried yet'};
+const bLabel = p => `${esc(LEVELS[p.l])}, question ${p.n}`;
+const bOrder = (a, b) => b.y - a.y || a.l - b.l || a.n - b.n;
+const BCAP = 300;
+function bState(p, ms) { const h = hist()[p.id]; return h === 1 ? 'ok' : h === 2 ? 'skip' : h === 0 || ms.has(p.id) ? 'no' : 'new'; }
+function openBrowse(t) { B = {t, show: 'all', all: false}; S = null; M = null; clearInterval(timer); show('browse'); renderBrowse(); }
+function renderBrowse() {
+  const t = B.t, ms = new Set(store.missed);
+  const rows = BANK.filter(p => passes(p) && hasT(p, t)).sort(bOrder).map(p => [p, bState(p, ms)]);
+  const grp = s => s === 'skip' ? 'no' : s;
+  const cnt = {all: rows.length, new: 0, no: 0, ok: 0};
+  for (const r of rows) cnt[grp(r[1])]++;
+  const shown = B.show === 'all' ? rows : rows.filter(r => grp(r[1]) === B.show);
+  B.ids = shown.map(r => r[0].id);
+  const n = shown.length, many = k => `${k.toLocaleString()} ${k === 1 ? 'question' : 'questions'}`;
+  if (B.last && B.ids.indexOf(B.last) >= BCAP) B.all = true;
+  $('#bTitle').textContent = TOPICS[t];
+  $('#bNote').innerHTML = `${`${esc(WHAT[t])}.`} ${many(cnt.all)} match the filters on the topics page, newest test first. Choose one to practice it; Next carries on down the list from there.`.trim();
+  $('#bShow').innerHTML = BSHOW.map(([k, w]) => `<button type="button" class="chip" data-s="${k}" aria-pressed="${B.show === k}">${w} <span class="n">${cnt[k]}</span></button>`).join('');
+  const k = filt.len ? Math.min(filt.len, n) : n, rb = $('#bRand');
+  rb.disabled = !n;
+  rb.textContent = !n ? 'Practice at random' : k < n ? `Practice ${k} at random` : n === 1 ? 'Practice it' : `Practice all ${n} in random order`;
+  const lim = B.all ? n : Math.min(n, BCAP);
+  let h = '', yr = null;
+  for (let i = 0; i < lim; i++) {
+    const [p, s] = shown[i];
+    if (p.y !== yr) { h += `${yr === null ? '' : '</ol>'}<h3 class="byr">${p.y}</h3><ol class="bl">`; yr = p.y; }
+    const tags = (p.f ? '<span class="tag">figure</span>' : '') + topsOf(p).filter(j => j !== t).map(j => `<span class="tag">${esc(TOPICS[j])}</span>`).join('');
+    h += `<li><button type="button" class="bq" data-i="${i}"><span class="bt">${bLabel(p)}${tags}</span><span class="m${s === 'ok' ? ' ok' : s === 'skip' ? ' skip' : ''}" role="img" aria-label="${BSTL[s]}">${BSTM[s]}</span><span class="gq">${render((p.s ? p.s + ' ' : '') + p.q)}</span></button></li>`;
+  }
+  if (yr !== null) h += '</ol>';
+  if (lim < n) h += `<button class="btn bmore" type="button" id="bMore">Show the other ${n - lim}</button>`;
+  $('#bList').innerHTML = n ? h : `<p class="bempty">${B.show === 'new' ? 'You have tried every one in this topic.' : B.show === 'no' ? 'Nothing missed in this topic.' : B.show === 'ok' ? 'None right yet in this topic.' : 'Nothing in this topic matches your filters.'}</p>`;
+  if (B.last) {
+    const el = $(`#bList .bq[data-i="${B.ids.indexOf(B.last)}"]`); B.last = null;
+    if (el) { el.scrollIntoView({block: 'center'}); el.focus({preventScroll: true}); }
+  }
+}
+$('#bShow').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; B.show = b.dataset.s; B.all = false; renderBrowse(); });
+$('#bList').addEventListener('click', e => {
+  if (e.target.closest('#bMore')) { B.all = true; renderBrowse(); return; }
+  const b = e.target.closest('.bq'); if (b) start('list', B.t, B.ids, {label: TOPICS[B.t], at: +b.dataset.i});
+});
+$('#bRand').addEventListener('click', () => { if (B && B.ids.length) start('list', B.t, B.ids, {label: TOPICS[B.t], pick: true}); });
+$('#bBack').addEventListener('click', () => { B = null; route(); });
+function backToList() { clearInterval(timer); if (S && B) B.last = S.ids[Math.min(S.i, S.ids.length - 1)]; S = null; route(); }
+$('#acts').addEventListener('click', e => { if (e.target.closest('[data-a="list"]')) backToList(); });
+$('#rActs').addEventListener('click', e => { if (e.target.closest('[data-a="list"]')) backToList(); });
 
 // ---------- practice sessions
 let S = null, timer = null, t0 = 0;
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function start(mode, topic, ids) {
+function start(mode, topic, ids, opt) {
   let list, label;
-  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = 'Retry of missed questions'; }
+  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : 'Retry of missed questions'; }
   else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Questions you missed'; }
   else {
     const pool = BANK.filter(passes);
@@ -861,13 +957,14 @@ function start(mode, topic, ids) {
     label = mode === 't' ? TOPICS[topic] : mode === 'figs' ? 'Graphs and figures' : 'Mixed review';
   }
   if (!list.length) return;
-  const fresh = !ids && mode !== 'missed';
-  list = shuffle(list.slice());
+  const fresh = (!ids && mode !== 'missed') || !!(opt && opt.pick);
+  if (!(opt && opt.at >= 0)) list = shuffle(list.slice());
   if (fresh && filt.len) list = list.slice(0, filt.len);
-  if (fresh && filt.order === 'easy') list.sort((a, b) => a.n - b.n || a.y - b.y || a.l - b.l);
+  if (fresh && filt.order === 'easy' && !(opt && opt.pick)) list.sort((a, b) => a.n - b.n || a.y - b.y || a.l - b.l);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   M = null; clearInterval(xTimer);
-  S = {label, ids: list.map(p => p.id), i: 0, res: []};
+  S = {label, ids: list.map(p => p.id), i: opt && opt.at > 0 ? opt.at : 0, res: [], browse: !!opt};
+  if (!opt) B = null;
   show('practice'); ask();
 }
 function ask() {
@@ -887,11 +984,12 @@ function ask() {
 }
 function setActs(state) {
   $('#acts').innerHTML = state === 'ask'
-    ? `<button class="btn" type="button" data-a="skip">Skip and show answer</button><button class="btn lnk" type="button" data-a="end">End set</button>`
-    : `<button class="btn pri" type="button" data-a="next" id="nextBtn">${S.i + 1 < S.ids.length ? 'Next question' : 'See results'}</button><button class="btn lnk" type="button" data-a="end">End set</button>`;
+    ? `<button class="btn" type="button" data-a="skip">Skip and show answer</button><button class="btn lnk" type="button" data-a="end">End set</button>${S.browse ? '<button class="btn lnk" type="button" data-a="list">Back to the list</button>' : ''}`
+    : `<button class="btn pri" type="button" data-a="next" id="nextBtn">${S.i + 1 < S.ids.length ? 'Next question' : 'See results'}</button><button class="btn lnk" type="button" data-a="end">End set</button>${S.browse ? '<button class="btn lnk" type="button" data-a="list">Back to the list</button>' : ''}`;
 }
 function record(p, ok, skipped) {
   if (!skipped) { store.n[0] += 1; if (ok) store.n[1] += 1; for (const i of topsOf(p)) { const t = store.t[i] || (store.t[i] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; } }
+  hist()[p.id] = ok ? 1 : skipped ? 2 : 0;
   store.missed = store.missed.filter(id => id !== p.id);
   if (!ok) store.missed.push(p.id);
   save(); totals();
@@ -953,7 +1051,7 @@ function finish() {
   $('#rFigs').innerHTML = [['Right', right], ['Wrong', wrong], ['Skipped', skipped], ['UIL points', signed(6 * right - 2 * wrong)], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= PACE / 1000 ? 'On pace' : `${(avg / (PACE / 1000)).toFixed(1)}× slower`) : '–']]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
   lastMissed = done.filter(r => !r.ok).map(r => r.id);
-  $('#rActs').innerHTML = (lastMissed.length ? `<button class="btn pri" type="button" data-a="retry">Retry the ${lastMissed.length} missed</button>` : '') + `<button class="btn${lastMissed.length ? '' : ' pri'}" type="button" data-a="home">Choose another topic</button>`;
+  $('#rActs').innerHTML = (lastMissed.length ? `<button class="btn pri" type="button" data-a="retry">Retry the ${lastMissed.length} missed</button>` : '') + (S && S.browse ? `<button class="btn${lastMissed.length ? '' : ' pri'}" type="button" data-a="list">Back to the list</button>` : '') + `<button class="btn${lastMissed.length || (S && S.browse) ? '' : ' pri'}" type="button" data-a="home">Choose another topic</button>`;
   $('#rList').innerHTML = gradedItems(done);
   show('results');
 }
@@ -961,7 +1059,7 @@ $('#rActs').addEventListener('click', e => {
   const a = e.target.closest('[data-a]')?.dataset.a;
   if (a === 'retry') start('retry', null, lastMissed);
   if (a === 'mock') openMock();
-  if (a === 'home') { S = null; M = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); route(); }
+  if (a === 'home') { S = null; M = null; B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); route(); }
 });
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
@@ -982,7 +1080,7 @@ document.addEventListener('keydown', e => {
 let armed = false;
 $('#reset').addEventListener('click', () => {
   if (!armed) { armed = true; $('#reset').textContent = 'Click again to erase your totals and missed list'; setTimeout(() => { armed = false; $('#reset').textContent = 'Reset my progress'; }, 4000); return; }
-  store = {t: {}, n: [0, 0], missed: [], f: filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome();
+  store = {t: {}, n: [0, 0], missed: [], h: {}, f: filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome(); if (B) renderBrowse();
 });
 
 // ---------- mock test
@@ -1134,10 +1232,11 @@ function route() {
   if (M && M.done) { show('results'); return; }
   if (S && S.done) show('results');
   else if (S) { show('practice'); if (!S.graded) ask(); }
+  else if (B) { show('browse'); renderBrowse(); }
   else { renderHome(); show('home'); }
 }
 window.addEventListener('hashchange', route);
-$('#navPractice').addEventListener('click', e => { e.preventDefault(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (!(M && !M.done)) { clearInterval(timer); S = null; M = null; } route(); });
+$('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (!(M && !M.done)) { clearInterval(timer); S = null; M = null; } route(); });
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
