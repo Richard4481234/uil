@@ -121,7 +121,7 @@
     var old = document.getElementById("kv-report-ov"); if (old && old.parentNode) old.parentNode.removeChild(old);
     var w = where();
     var ov = document.createElement("div"); ov.id = "kv-report-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "kv-h");
-    ov.innerHTML = '<div id="kv-report-card"><h3 id="kv-h">Report an issue</h3><p class="kv-sub">Spotted a wrong answer key, a garbled problem or a bug? Tell us. It goes straight to the Knovay team.</p>'
+    ov.innerHTML = '<div id="kv-report-card"><h3 id="kv-h">Report an issue</h3><p class="kv-sub">Spotted a wrong answer key, a garbled problem or a bug? Tell us. It goes straight to the Knovay team. <a href="https://knovay.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>'
       + (w ? '<p class="kv-where">About: ' + w.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }) + '</p>' : '')
       + '<div class="kv-row"><label for="kv-msg">Your comment</label><textarea id="kv-msg" placeholder="Describe the issue…"></textarea></div>'
       + '<div class="kv-row"><label for="kv-email">Your email (optional)</label><input id="kv-email" type="email" placeholder="so we can reply"></div>'
