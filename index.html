@@ -49,7 +49,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-u
 .contests[hidden]{display:none}
 .contests .wrap{display:flex;align-items:stretch;gap:0 26px;overflow-x:auto;scrollbar-width:none}
 .contests .wrap::-webkit-scrollbar{display:none}
-.contests a{display:flex;align-items:center;min-height:44px;color:#a5a8ae;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
+.contests a{display:flex;flex:none;align-items:center;min-height:44px;color:#a5a8ae;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
 .contests a:hover{color:#fff}
 .contests a[aria-current=page]{color:#fff;border-bottom-color:#f7c600}
 .contests a.all{color:#ecebe6;margin-right:8px}
@@ -78,6 +78,7 @@ main{padding-block:clamp(26px,3.4vw,44px)}
 .facts div{border-top:2px solid var(--ink);padding-top:6px}
 .facts dt{font-size:13px;color:var(--soft)}
 .facts dd{margin:0;font:700 24px/1.15 Tinos,serif;white-space:nowrap}
+@media(max-width:600px){.facts dd{font-size:19px;white-space:normal}}
 .bank{margin:0;font-size:15px}
 .mine{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0;min-height:34px;font-size:14px;color:var(--soft)}
 .mine b{font:700 26px/1 Caveat,cursive;color:var(--red);margin-right:3px}
