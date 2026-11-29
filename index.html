@@ -140,7 +140,7 @@ const C = [
 ];
 function progress(c) {
   let a = 0, r = 0, miss = 0;
-  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; } } catch (e) {}
   return {a, r, miss};
 }
 function render() {

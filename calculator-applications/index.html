@@ -96,6 +96,7 @@ h2{font:700 28px/1.1 Tinos,serif;margin:0}
 .meta b{color:var(--ink)}
 .meta a{color:inherit}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;color:var(--ink);margin-left:6px;vertical-align:1px}
+.tag.top{border:1px solid var(--rule);font-weight:500}
 .tag.k0{background:var(--nc)}.tag.k1{background:var(--st)}.tag.k2{background:var(--ge)}
 .prob{font:400 clamp(22px,2.9vw,31px)/1.5 Tinos,"Times New Roman",serif;margin:0 0 6px;overflow-wrap:anywhere;padding-right:96px}
 .prob.k0{font-weight:700;overflow-x:auto;overflow-wrap:normal;padding-bottom:6px}
@@ -357,7 +358,7 @@ footer{padding-bottom:92px}
 
     <section>
       <h2>Where each topic shows up</h2>
-      <p>Average number of problems per test from each topic in each stretch of the test, across all 30 tests. Choose a topic to practice it.</p>
+      <p>Average number of problems per test from each topic in each stretch of the test, across all 30 tests. A problem that draws on more than one topic counts under each of them. Choose a topic to practice it.</p>
       <div class="scroll"><table class="grid heat" id="heat"></table></div>
     </section>
 
@@ -657,6 +658,9 @@ const YEARS = [2021,2022,2023,2024,2025,2026];
 const BLOCKS = [[1,20],[21,40],[41,60],[61,70]];
 const KINDS = ['Calculation','Stated','Geometry'];
 const TOPICS = ['Arithmetic & powers','Roots','Logs & exponentials','Trig functions','Basic arithmetic in words','Money, percent & interest','Unit conversions & rates','Motion, physics & science','Measurement & shapes','Statistics & data','Equations & roots','Calculus: slopes, areas & optimization','Matrices & determinants','Counting & integers','Area','Volume','Surface area','Lengths & perimeter','Unknown marked in the drawing','Angles','Graphs & curves'];
+// A problem can belong to several topics: t is its main topic, x its other topics.
+const topsOf = p => p.x ? [p.t, ...p.x] : [p.t];
+const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
 const TGROUP = [[0, 'Calculations', 0], [4, 'Stated problems', 1], [14, 'Geometry figures', 2]];
 const PACE = 30 * 60 * 1000 / 70;
 let BANK = [], BYID = {};
@@ -688,6 +692,7 @@ const keyText = p => `${p.cur && !p.a.startsWith('$') ? '$' : ''}${renderText(p.
 const KEY = 'ca-practice-v1';
 let store = {t:{}, missed:[], f:null};
 try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) {}
+if (!Array.isArray(store.n)) { store.n = [0, 0]; for (const k in store.t) { store.n[0] += store.t[k][0]; store.n[1] += store.t[k][1]; } }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 const filt = Object.assign({lv:[0,1,2,3,4], yr:YEARS.slice(), k:[0,1,2], q:[0,1,2,3], order:'easy', len:20}, store.f || {});
 
@@ -711,13 +716,13 @@ const passes = p => filt.lv.includes(p.l) && filt.yr.includes(p.y) && filt.k.inc
 
 // ---------- home
 function totals() {
-  let a = 0, r = 0; for (const k in store.t) { a += store.t[k][0]; r += store.t[k][1]; }
+  const [a, r] = store.n;
   $('#sAns').textContent = a; $('#sRight').textContent = r; $('#sAcc').textContent = a ? Math.round(100 * r / a) + '%' : '–';
 }
 function renderHome() {
   renderFilters(); totals();
   const pool = BANK.filter(passes);
-  const per = TOPICS.map((_, i) => pool.filter(p => p.t === i).length);
+  const per = TOPICS.map((_, i) => pool.filter(p => hasT(p, i)).length);
   const forms = pool.filter(p => p.f > 0).length;
   const missed = store.missed.filter(id => BYID[id]).length;
   $('#specials').innerHTML = [
@@ -748,7 +753,7 @@ function start(mode, topic, ids) {
   else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Problems you missed'; }
   else {
     const pool = BANK.filter(passes);
-    list = mode === 't' ? pool.filter(p => p.t === topic) : mode === 'forms' ? pool.filter(p => p.f > 0) : pool;
+    list = mode === 't' ? pool.filter(p => hasT(p, topic)) : mode === 'forms' ? pool.filter(p => p.f > 0) : pool;
     label = mode === 't' ? TOPICS[topic] : mode === 'forms' ? 'Integer, $ and SD answers' : 'Mixed review';
   }
   if (!list.length) return;
@@ -764,7 +769,7 @@ function start(mode, topic, ids) {
 function ask() {
   const p = BYID[S.ids[S.i]];
   S.graded = false;
-  $('#pMeta').innerHTML = `<a href="${pdfUrl(p)}" target="_blank" rel="noopener">${p.y} ${esc(LEVELS[p.l])}, problem ${p.n}</a><span class="tag k${p.k}">${KINDS[p.k]}</span>`;
+  $('#pMeta').innerHTML = `<a href="${pdfUrl(p)}" target="_blank" rel="noopener">${p.y} ${esc(LEVELS[p.l])}, problem ${p.n}</a><span class="tag k${p.k}">${KINDS[p.k]}</span>${topsOf(p).map(i => `<span class="tag top">${esc(TOPICS[i])}</span>`).join('')}`;
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p, 'ans');
   $('#mark').innerHTML = ''; $('#mark').classList.remove('draw', 'ok', 'sd');
@@ -782,8 +787,8 @@ function setActs(state) {
     : `<button class="btn pri" type="button" data-a="next" id="nextBtn">${S.i + 1 < S.ids.length ? 'Next problem' : 'See results'}</button>${state === 'wrong' ? '<button class="btn lnk" type="button" data-a="override">My answer was right</button>' : ''}<button class="btn lnk" type="button" data-a="end">End set</button>`;
 }
 function record(p, ok) {
-  const t = store.t[p.t] || (store.t[p.t] = [0, 0]);
-  t[0] += 1; if (ok) t[1] += 1;
+  store.n[0] += 1; if (ok) store.n[1] += 1;
+  for (const i of topsOf(p)) { const t = store.t[i] || (store.t[i] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; }
   store.missed = store.missed.filter(id => id !== p.id);
   if (!ok) store.missed.push(p.id);
   save(); totals();
@@ -828,7 +833,7 @@ $('#acts').addEventListener('click', e => {
   else if (a === 'end') finish();
   else if (a === 'override') {
     const r = S.res[S.res.length - 1], p = BYID[r.id]; r.ok = true; r.sd = false; r.over = true;
-    const t = store.t[p.t]; if (t) t[1]++; store.missed = store.missed.filter(id => id !== p.id); save(); totals();
+    store.n[1]++; for (const i of topsOf(p)) { const t = store.t[i]; if (t) t[1]++; } store.missed = store.missed.filter(id => id !== p.id); save(); totals();
     mark('ok'); $('#fb').className = 'fb ok'; $('#fb').innerHTML = 'Counted as right.<small>Thanks. A few keys were printed in only one form.</small>'; setActs('right'); renderGraded();
   }
 });
@@ -872,7 +877,7 @@ document.addEventListener('keydown', e => {
 let armed = false;
 $('#reset').addEventListener('click', () => {
   if (!armed) { armed = true; $('#reset').textContent = 'Click again to erase your totals and missed list'; setTimeout(() => { armed = false; $('#reset').textContent = 'Reset my progress'; }, 4000); return; }
-  store = {t:{}, missed:[], f:filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome();
+  store = {t:{}, n:[0, 0], missed:[], f:filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome();
 });
 
 // ---------- mock test
@@ -989,9 +994,9 @@ function renderGuide() {
   }).join('');
   $('#formTable').innerHTML = `<thead><tr><th>Answer form</th><th class="n">Problems</th><th class="n">Per test</th><th>Most often at</th></tr></thead><tbody>${fr}</tbody>`;
   const rows = TOPICS.map((t, i) => {
-    const ps = BANK.filter(p => p.t === i), q = [0, 0, 0, 0];
+    const ps = BANK.filter(p => hasT(p, i)), q = [0, 0, 0, 0];
     for (const p of ps) q[BLOCKS.findIndex(b => p.n >= b[0] && p.n <= b[1])]++;
-    return {t, i, q: q.map(c => c / NT), mean: ps.reduce((s, p) => s + p.n, 0) / ps.length, k: ps[0].k};
+    return {t, i, q: q.map(c => c / NT), mean: ps.reduce((s, p) => s + p.n, 0) / ps.length, k: (BANK.find(p => p.t === i) || ps[0]).k};
   });
   const max = Math.max(...rows.flatMap(r => r.q));
   $('#heat').innerHTML = '<thead><tr><th>Topic</th><th>1–20</th><th>21–40</th><th>41–60</th><th>61–70</th></tr></thead><tbody>' +

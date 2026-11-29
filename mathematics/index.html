@@ -363,7 +363,7 @@ footer{padding-bottom:92px}
 
     <section>
       <h2>What's on the test</h2>
-      <p>The average number of questions per test from each topic in each quarter of the booklet, across the 30 tests in this bank. Choose a topic to practice it. Topics are assigned from the wording of each question, so treat them as a guide.</p>
+      <p>The average number of questions per test from each topic in each quarter of the booklet, across the 30 tests in this bank. Choose a topic to practice it. A question that draws on more than one topic is listed under each of them, so the rows add up to more than 60.</p>
       <div class="scroll"><table class="grid heat" id="heat"></table></div>
       <p class="muted" id="figNote" style="margin-top:12px"></p>
     </section>
@@ -652,6 +652,10 @@ const ORDER = [1, 0, 8, 7, 9, 3, 2, 6, 4, 5];
 const L = 'ABCDE';
 const PACE = 40 * 1000;
 let BANK = [], BYID = {}, BYKEY = {};
+// A problem can belong to several topics: t is its main topic, x its other topics.
+const topsOf = p => p.x ? [p.t, ...p.x] : [p.t];
+const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
+
 const pdfUrl = (p, page) => `https://www.uiltexas.org/files/academics/${p.pf}#page=${page || p.pg}`;
 function show(v) { for (const id of ['home', 'practice', 'results', 'guide', 'mockset', 'exam']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
 
@@ -701,6 +705,7 @@ const keyText = p => `(${L[p.k]}) ${render(p.o[p.k])}`;
 const KEY = 'ma-practice-v1';
 let store = {t: {}, missed: [], f: null};
 try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) {}
+if (!Array.isArray(store.n)) { store.n = [0, 0]; for (const k in store.t) { store.n[0] += store.t[k][0]; store.n[1] += store.t[k][1]; } }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), q: [0, 1, 2, 3], order: 'easy', len: 20}, store.f || {});
 
@@ -723,13 +728,13 @@ const passes = p => filt.lv.includes(p.l) && filt.yr.includes(p.y) && filt.q.som
 
 // ---------- home
 function totals() {
-  let a = 0, r = 0; for (const k in store.t) { a += store.t[k][0]; r += store.t[k][1]; }
+  const [a, r] = store.n;
   $('#sAns').textContent = a; $('#sRight').textContent = r; $('#sAcc').textContent = a ? Math.round(100 * r / a) + '%' : '–';
 }
 function renderHome() {
   renderFilters(); totals();
   const pool = BANK.filter(passes);
-  const per = TOPICS.map((_, i) => pool.filter(p => p.t === i).length);
+  const per = TOPICS.map((_, i) => pool.filter(p => hasT(p, i)).length);
   const figs = pool.filter(p => p.f).length;
   const missed = store.missed.filter(id => BYID[id]).length;
   $('#specials').innerHTML = [
@@ -756,7 +761,7 @@ function start(mode, topic, ids) {
   else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Questions you missed'; }
   else {
     const pool = BANK.filter(passes);
-    list = mode === 't' ? pool.filter(p => p.t === topic) : mode === 'figs' ? pool.filter(p => p.f) : pool;
+    list = mode === 't' ? pool.filter(p => hasT(p, topic)) : mode === 'figs' ? pool.filter(p => p.f) : pool;
     label = mode === 't' ? TOPICS[topic] : mode === 'figs' ? 'Graphs and figures' : 'Mixed review';
   }
   if (!list.length) return;
@@ -772,7 +777,7 @@ function start(mode, topic, ids) {
 function ask() {
   const p = BYID[S.ids[S.i]];
   S.graded = false;
-  $('#pMeta').innerHTML = `<a href="${pdfUrl(p)}" target="_blank" rel="noopener">${p.y} ${esc(LEVELS[p.l])}, question ${p.n}</a><span class="tag">${esc(TOPICS[p.t])}</span>`;
+  $('#pMeta').innerHTML = `<a href="${pdfUrl(p)}" target="_blank" rel="noopener">${p.y} ${esc(LEVELS[p.l])}, question ${p.n}</a>${topsOf(p).map(i => `<span class="tag">${esc(TOPICS[i])}</span>`).join('')}`;
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p); fitOpts($('#prob'));
   $('#mark').innerHTML = ''; $('#mark').className.baseVal = 'mark';
@@ -790,7 +795,7 @@ function setActs(state) {
     : `<button class="btn pri" type="button" data-a="next" id="nextBtn">${S.i + 1 < S.ids.length ? 'Next question' : 'See results'}</button><button class="btn lnk" type="button" data-a="end">End set</button>`;
 }
 function record(p, ok, skipped) {
-  if (!skipped) { const t = store.t[p.t] || (store.t[p.t] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; }
+  if (!skipped) { store.n[0] += 1; if (ok) store.n[1] += 1; for (const i of topsOf(p)) { const t = store.t[i] || (store.t[i] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; } }
   store.missed = store.missed.filter(id => id !== p.id);
   if (!ok) store.missed.push(p.id);
   save(); totals();
@@ -881,7 +886,7 @@ document.addEventListener('keydown', e => {
 let armed = false;
 $('#reset').addEventListener('click', () => {
   if (!armed) { armed = true; $('#reset').textContent = 'Click again to erase your totals and missed list'; setTimeout(() => { armed = false; $('#reset').textContent = 'Reset my progress'; }, 4000); return; }
-  store = {t: {}, missed: [], f: filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome();
+  store = {t: {}, n: [0, 0], missed: [], f: filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome();
 });
 
 // ---------- mock test
@@ -1002,7 +1007,7 @@ function renderGuide() {
   $('#guessT').innerHTML = '<thead><tr><th>Choices you can rule out</th><th class="n">Chance of a right guess</th><th class="n">Expected points</th><th>Verdict</th></tr></thead><tbody>' +
     ev.map((v, e) => `<tr><td>${e === 0 ? 'None (blind guess)' : e}</td><td class="n">1 in ${5 - e}</td><td class="n">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}</td><td>${v < -0.01 ? 'Leave it blank' : v < 0.01 ? 'Breaks even' : 'Guess'}</td></tr>`).join('') + '</tbody>';
   const rows = ORDER.map(i => {
-    const ps = BANK.filter(p => p.t === i), q = [0, 0, 0, 0];
+    const ps = BANK.filter(p => hasT(p, i)), q = [0, 0, 0, 0];
     for (const p of ps) q[BLOCKS.findIndex(b => p.n >= b[0] && p.n <= b[1])]++;
     return {i, q: q.map(c => c / NT), tot: ps.length / NT};
   });
