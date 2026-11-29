@@ -656,7 +656,7 @@ function show(v) { for (const id of ['home', 'browse', 'practice', 'results', 'g
 // ---------- the printed poem or passage
 function psgHTML(id, n) {
   const s = PS[id]; if (!s) return '';
-  let h = `<div class="psg"><p class="ptop"><span>The passage</span><a href="${pdfUrl(s.pf, s.pg)}" target="_blank" rel="noopener">As printed in UIL’s test</a></p><p class="ph">Items ${s.a}–${s.b} refer to ${esc(s.head)}</p>`;
+  let h = `<div class="psg"><p class="ptop"><span>The passage</span><a href="${pdfUrl(s.pf, s.pg)}" target="_blank" rel="noopener">As printed in UIL’s test</a></p><p class="ph">${s.a === s.b ? `Item ${s.a} refers to` : `Items ${s.a}–${s.b} refer to`} ${esc(s.head || 'the verse printed with it')}</p>`;
   if (s.head2) h += `<p class="pt">${esc(s.head2)}</p>`;
   if (s.cr) return h + `<div class="crnote"><p>This poem is still in copyright (${esc(s.cr)}), so it isn’t printed here.</p><p><a href="${pdfUrl(s.pf, s.pg)}" target="_blank" rel="noopener">Read it on its page of UIL’s test</a>, which opens in a new tab.</p></div></div>`;
   for (const l of s.lines) {
