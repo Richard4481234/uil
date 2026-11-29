@@ -673,7 +673,7 @@ function probHTML(p, inputId, star) {
     (p.img ? `<figure class="fig"><img src="fig/${p.id}.png" alt="Geometry figure for problem ${p.n}: ${esc(p.q.replace(/ — figure on the PDF page$/, ''))}" loading="eager"></figure>` : `<p><a href="${pdfUrl(p)}" target="_blank" rel="noopener">Open the figure in UIL's PDF</a></p>`);
   const pre = p.cur && p.f === 2 ? '$' : p.cur ? '$' : '';
   const form = p.f === 1 ? '(integer)' : p.f === 3 ? `(SD)` : p.f === 2 ? 'to the cent' : '';
-  const blank = `<div class="blank"><span class="eq">${p.n} =</span>${pre ? `<span>${pre}</span>` : ''}<input id="${inputId}" class="ans" inputmode="text" spellcheck="false" autocomplete="off" aria-label="Your answer for problem ${p.n}${p.u ? ', in ' + esc(p.u) : ''}">${p.u ? `<span class="unit">${renderText(p.u)}</span>` : ''}${form ? `<span class="form">${form}</span>` : ''}</div>`;
+  const blank = `<div class="blank"><span class="eq">Answer =</span>${pre ? `<span>${pre}</span>` : ''}<input id="${inputId}" class="ans" inputmode="text" spellcheck="false" autocomplete="off" aria-label="Your answer for problem ${p.n}${p.u ? ', in ' + esc(p.u) : ''}">${p.u ? `<span class="unit">${renderText(p.u)}</span>` : ''}${form ? `<span class="form">${form}</span>` : ''}</div>`;
   return body + blank;
 }
 function shortQ(p) {
