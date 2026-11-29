@@ -950,6 +950,16 @@ $('#rActs').addEventListener('click', e => { if (e.target.closest('[data-a="list
 // ---------- practice sessions
 let S = null, timer = null, t0 = 0;
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// linked questions (one setup, code, figure or table) stay together, in printed order
+const LK = {};
+// a choice printed twice (same text as the key) counts as the key too
+const isKey = (p, j) => j === p.k || (j >= 0 && p.o && p.o[j] !== undefined && String(p.o[j]).trim() === String(p.o[p.k]).trim());
+function units(list) {
+  const g = new Map();
+  for (const p of list) { const k = p.lk || p.id; if (!g.has(k)) g.set(k, []); g.get(k).push(p); }
+  return [...g.values()].map(u => u.sort((a, b) => a.n - b.n));
+}
+function take(us, len) { if (!len) return us; const out = []; let n = 0; for (const u of us) { if (n >= len) break; out.push(u); n += u.length; } return out; }
 function start(mode, topic, ids, opt) {
   let list, label;
   if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : 'Retry of missed questions'; }
@@ -961,9 +971,12 @@ function start(mode, topic, ids, opt) {
   }
   if (!list.length) return;
   const fresh = (!ids && mode !== 'missed') || !!(opt && opt.pick);
-  if (!(opt && opt.at >= 0)) list = shuffle(list.slice());
-  if (fresh && filt.len) list = list.slice(0, filt.len);
-  if (fresh && filt.order === 'easy' && !(opt && opt.pick)) list.sort((a, b) => a.n - b.n || a.y - b.y || a.l - b.l);
+  if (!(opt && opt.at >= 0)) {
+    let us = shuffle(units(list));
+    if (fresh && filt.len) us = take(us, filt.len);
+    if (fresh && filt.order === 'easy' && !(opt && opt.pick)) us.sort((u, v) => { const a = u[0], b = v[0]; return a.n - b.n || a.y - b.y || a.l - b.l; });
+    list = us.flat();
+  }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   M = null; clearInterval(xTimer);
   S = {label, ids: list.map(p => p.id), i: opt && opt.at > 0 ? opt.at : 0, res: [], browse: !!opt};
@@ -1003,13 +1016,13 @@ function choose(k) {
   if (!S || S.graded) return;
   const p = BYID[S.ids[S.i]];
   clearInterval(timer);
-  const ms = Math.round(performance.now() - t0), skipped = k < 0, ok = k === p.k;
+  const ms = Math.round(performance.now() - t0), skipped = k < 0, ok = isKey(p, k);
   S.graded = true;
   S.res.push({id: p.id, pick: k, ok, skipped, ms});
   record(p, ok, skipped);
   document.querySelectorAll('#prob .opt').forEach(b => {
     const j = +b.dataset.k; b.disabled = true;
-    if (j === p.k) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="the answer">✓</span>'); }
+    if (isKey(p, j)) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="the answer">✓</span>'); }
     else if (j === k) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="your answer">✗</span>'); }
   });
   mark(ok ? 'ok' : skipped ? 'skip' : 'no');
@@ -1113,12 +1126,12 @@ function mixedTest() {
   const list = [];
   for (let n = 1; n <= 60;) {
     const order = shuffle(tests.slice());
-    // never start part-way into a group of questions that share a setup
-    const t = order.find(t => { const p = BYKEY[`${t}-${n}`]; return p && (!p.g || +p.g.split('–')[0] === n); }) || order[0];
-    const p = BYKEY[`${t}-${n}`];
-    const end = p.g ? Math.min(60, +p.g.split('–')[1]) : n;
-    for (let k = n; k <= end; k++) list.push(BYKEY[`${t}-${k}`]);
-    n = end + 1;
+    // never start part-way into a group of linked questions (a shared setup, figure or table)
+    const mem = p => p.lk ? LK[p.lk] : [p];
+    const t = order.find(t => { const p = BYKEY[`${t}-${n}`]; return p && mem(p)[0].n === n && mem(p).every(m => m.n <= 60); }) || order[0];
+    const ms = mem(BYKEY[`${t}-${n}`]).filter(m => m.n >= n);
+    for (const m of ms) list.push(m);
+    n = ms[ms.length - 1].n + 1;
   }
   return list;
 }
@@ -1182,7 +1195,7 @@ function finishMock(reason) {
   if (!M || M.done) return;
   M.done = true;
   const used = Math.min(MOCK_MS, Date.now() - M.start);
-  const res = M.ids.map((id, i) => { const p = BYID[id], k = M.ans[i]; return {id, pick: k, ok: k === p.k, skipped: k < 0}; });
+  const res = M.ids.map((id, i) => { const p = BYID[id], k = M.ans[i]; return {id, pick: k, ok: isKey(p, k), skipped: k < 0}; });
   for (const r of res) record(BYID[r.id], r.ok, r.skipped);
   const right = res.filter(r => r.ok).length, blank = res.filter(r => r.skipped).length, wrong = res.length - right - blank;
   const score = 6 * right - 2 * wrong, att = right + wrong;
@@ -1245,7 +1258,8 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
 fetch('bank.json').then(r => r.json()).then(data => {
-  BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; }
+  BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
+  for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else route();
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
 }

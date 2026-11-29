@@ -687,6 +687,8 @@ const SETS = ['C', 'M', 'O'], SETN = {C: 'The accounting cycle', M: 'Merchandise
 const SETW = {C: 'From the transaction to the statements', M: 'Buying, selling, inventory and receivables', O: 'Banking, payroll, corporations and principles'};
 const BLOCKS = [[1, 20], [21, 40], [41, 60], [61, 80]];
 const TOPICS = META.topics.map(t => t[1]), WHAT = META.topics.map(t => t[2]), TSET = META.topics.map(t => t[0]);
+// a blank can belong to more than one topic: tp is its main topic, x lists the others
+const hasT = (q, t) => q.tp === t || (q.x ? q.x.includes(t) : false);
 const PACE = 45;   // seconds a question: 60 minutes for 80
 let BANK = [], GROUPS = [], BYID = {}, GBY = {}, GQ = {}, TESTS = {};
 const testKey = x => `${x.y % 100}${LV[x.l]}`;
@@ -901,7 +903,7 @@ const QUICK = new Set(['tf', 'yn', 'dc']);
 function renderHome() {
   renderFilters(); totals();
   const pool = BANK.filter(passes);
-  const per = TOPICS.map((_, i) => pool.filter(q => q.tp === i).length);
+  const per = TOPICS.map((_, i) => pool.filter(q => hasT(q, i)).length);
   const nStar = pool.filter(q => q.s).length, nQuick = pool.filter(q => QUICK.has(q.t)).length;
   const missed = store.missed.filter(id => BYID[id]).length;
   $('#specials').innerHTML = [
@@ -954,7 +956,7 @@ function preview(g) {
 }
 function renderBrowse() {
   const t = B.t;
-  const all = slicesOf(BANK.filter(q => passes(q) && q.tp === t)).sort(sliceOrder).map(s => [s, sliceState(s)]);
+  const all = slicesOf(BANK.filter(q => passes(q) && hasT(q, t))).sort(sliceOrder).map(s => [s, sliceState(s)]);
   const grp = s => s === 'part' ? 'new' : s;
   const cnt = {all: all.length, new: 0, no: 0, ok: 0};
   for (const r of all) cnt[grp(r[1])]++;
@@ -995,7 +997,7 @@ function start(mode, topic, ids) {
   else if (mode === 'missed') { qs = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Questions you missed'; }
   else {
     const pool = BANK.filter(passes);
-    qs = mode === 't' ? pool.filter(q => q.tp === topic) : mode === 'star' ? pool.filter(q => q.s) : mode === 'quick' ? pool.filter(q => QUICK.has(q.t)) : pool;
+    qs = mode === 't' ? pool.filter(q => hasT(q, topic)) : mode === 'star' ? pool.filter(q => q.s) : mode === 'quick' ? pool.filter(q => QUICK.has(q.t)) : pool;
     label = mode === 't' ? TOPICS[topic] : mode === 'star' ? 'Bonus questions' : mode === 'quick' ? 'Quick answers' : 'Mixed review';
   }
   if (!qs.length) return;
@@ -1303,7 +1305,7 @@ function renderGuide() {
   // topics by contest
   const lv = [[0, 1], [2], [3], [4]], ln = ['Invitational', 'District', 'Region', 'State'];
   const nt = lv.map(ls => Object.values(TESTS).filter(gs => ls.includes(gs[0].l)).length);
-  const rows = TOPICS.map((_, i) => ({i, v: lv.map((ls, k) => BANK.filter(q => q.tp === i && ls.includes(q.l)).length / nt[k]), tot: BANK.filter(q => q.tp === i).length / NT}));
+  const rows = TOPICS.map((_, i) => ({i, v: lv.map((ls, k) => BANK.filter(q => hasT(q, i) && ls.includes(q.l)).length / nt[k]), tot: BANK.filter(q => hasT(q, i)).length / NT}));
   const max = Math.max(...rows.flatMap(r => r.v));
   let last = '';
   $('#heat').innerHTML = `<thead><tr><th>Topic</th><th class="n">Per test</th>${ln.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>` +

@@ -638,8 +638,10 @@ const L = 'ABCD';
 const PACE = 30 * 1000;
 let BANK = [], BYID = {}, ES = [], ESBY = {};
 const seasonTile = y => NCAT + SEASONS_DESC.indexOf(y);
-const topsOf = p => [p.c, seasonTile(p.y)];
-const hasT = (p, i) => i < NCAT ? p.c === i : p.y === SEASONS_DESC[i - NCAT];
+// a question can belong to more than one kind of news: c is the main kind, x the others
+const kindsOf = p => [p.c].concat(p.x || []);
+const topsOf = p => kindsOf(p).concat(seasonTile(p.y));
+const hasT = (p, i) => i < NCAT ? kindsOf(p).includes(i) : p.y === SEASONS_DESC[i - NCAT];
 const testKey = p => `${p.y}-${p.l}`;
 const tname = p => `${p.y} ${LEVELS[p.l]}`;
 const pdfUrl = (f, page) => `https://www.uiltexas.org/files/academics/${f}#page=${page}`;
@@ -743,7 +745,7 @@ function renderBrowse() {
   for (let i = 0; i < lim; i++) {
     const [p, s] = shown[i];
     if (testKey(p) !== grpKey) { h += `${grpKey === null ? '' : '</ol>'}<h3 class="byr">${esc(tname(p))} <span class="muted">${esc(written(testKey(p)))}</span></h3><ol class="bl">`; grpKey = testKey(p); }
-    const tags = t >= NCAT ? `<span class="tag">${esc(CATS[p.c].toLowerCase())}</span>` : p.fig ? '<span class="tag">picture</span>' : '';
+    const tags = t >= NCAT ? kindsOf(p).map(c => `<span class="tag">${esc(CATS[c].toLowerCase())}</span>`).join('') : p.fig ? '<span class="tag">picture</span>' : '';
     h += `<li><button type="button" class="bq" data-i="${i}"><span class="bt">Item ${p.n}${tags}</span><span class="m${s === 'ok' ? ' ok' : s === 'skip' ? ' skip' : ''}" role="img" aria-label="${BSTL[s]}">${BSTM[s]}</span><span class="gq">${blanks(p.q)}</span></button></li>`;
   }
   if (grpKey !== null) h += '</ol>';
@@ -793,7 +795,7 @@ function start(mode, topic, ids, opt) {
 function ask() {
   const p = BYID[S.ids[S.i]];
   S.graded = false;
-  $('#pMeta').innerHTML = `<a href="${pdfUrl(p.pf, p.pg)}" target="_blank" rel="noopener">${esc(tname(p))}, item ${p.n}</a> <span class="when">${esc(written(testKey(p)))}</span><span class="tag">${esc(CATS[p.c])}</span>`;
+  $('#pMeta').innerHTML = `<a href="${pdfUrl(p.pf, p.pg)}" target="_blank" rel="noopener">${esc(tname(p))}, item ${p.n}</a> <span class="when">${esc(written(testKey(p)))}</span>${kindsOf(p).map(c => `<span class="tag">${esc(CATS[c])}</span>`).join('')}`;
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p);
   $('#mark').innerHTML = ''; $('#mark').className.baseVal = 'mark';
@@ -1097,7 +1099,7 @@ function finishMock(reason) {
   $('#rTitle').textContent = `${M.label}: ${score} of 80 multiple-choice points, ${reason === 'time' ? 'time ran out' : 'turned in'} at ${hms(used)}`;
   $('#rFigs').innerHTML = [['Right', right], ['Wrong', 40 - right - blank], ['Blank', blank], ['Essay', wc ? `${wc} words` : 'none'], ['Time used', hms(used)]]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
-  $('#rSecs').innerHTML = `<h3>By kind of news</h3><div>${CATS.map((c, i) => { const rs = res.filter(r => BYID[r.id].c === i); if (!rs.length) return ''; const r = rs.filter(x => x.ok).length; return `<div><span>${esc(c)}</span><b>${r}/${rs.length}</b></div>`; }).join('')}</div>`;
+  $('#rSecs').innerHTML = `<h3>By kind of news</h3><div>${CATS.map((c, i) => { const rs = res.filter(r => hasT(BYID[r.id], i)); if (!rs.length) return ''; const r = rs.filter(x => x.ok).length; return `<div><span>${esc(c)}</span><b>${r}/${rs.length}</b></div>`; }).join('')}</div>`;
   $('#rSecs').hidden = false;
   const e = ESBY[M.eid];
   $('#rEssay').hidden = !e;
