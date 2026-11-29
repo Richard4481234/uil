@@ -1,4 +1,4 @@
-/* UIL Math (uil.knovay.com) — unique-visitor counter + issue reports.
+/* UIL Practice (uil.knovay.com) — unique-visitor counter + issue reports.
    Same Firestore project and pattern as Calculo: each browser is counted once (localStorage guard)
    in its own field, stats/site.uilVisits, which the Knovay Stats page reads. Issue reports from the
    "Report an issue" button go to the feedback collection, like the ones from knovay.com. */
@@ -36,7 +36,7 @@ window.knovayFeedback = function(payload){
   return addDoc(collection(db, "feedback"), {
     message: String(payload.message || ""),
     email:   String(payload.email   || ""),
-    site:    String(payload.site    || "UIL Math"),
+    site:    String(payload.site    || "UIL Practice"),
     page:    String(payload.page    || ""),
     ua:      String(payload.ua      || ""),
     createdAt: serverTimestamp()
