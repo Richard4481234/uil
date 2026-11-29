@@ -138,6 +138,7 @@ sup .fx,sub .fx{font-size:.9em}
 .opts.w3{--ow:min(100%,150px)}
 .opts.w2{--ow:min(100%,260px)}
 .opts.nw .ot{white-space:nowrap}
+.opts.measure .stamp{display:none}
 .opts.w1{grid-template-columns:minmax(0,1fr)}
 .opt{display:flex;align-items:baseline;gap:.45em;text-align:left;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:9px 12px;min-height:48px;cursor:pointer;font:400 clamp(18px,2vw,21px)/1.45 Tinos,serif;position:relative}
 .opt .ol{font-weight:700;flex:none}
@@ -655,6 +656,28 @@ const pdfUrl = (p, page) => `https://www.uiltexas.org/files/academics/${p.pf}#pa
 function show(v) { for (const id of ['home', 'practice', 'results', 'guide', 'mockset', 'exam']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
 
 // ---------- question display
+// One-line choices: size the columns to the widest choice (plus room for the ✓/✗ stamp),
+// so a long number never spills out of its box. When they don't fit on one row, rows are
+// balanced (3 + 2, not 4 + 1). Re-run on resize.
+const OPT_FLOOR = {w5: 104, w3: 150};
+function fitOpts(root) {
+  for (const g of root.querySelectorAll('.opts.nw')) {
+    if (!g.offsetParent) continue;
+    const n = g.children.length;
+    g.classList.add('measure');
+    g.style.gridTemplateColumns = `repeat(${n}, max-content)`;
+    let w = 0; for (const b of g.children) w = Math.max(w, b.getBoundingClientRect().width);
+    g.classList.remove('measure');
+    const col = Math.max(OPT_FLOOR[g.classList.contains('w5') ? 'w5' : 'w3'], Math.ceil(w) + 24);
+    const fit = Math.max(1, Math.floor((g.clientWidth + 8) / (col + 8)));
+    if (fit >= n) { g.style.gridTemplateColumns = ''; g.style.setProperty('--ow', `${col}px`); }
+    else g.style.gridTemplateColumns = `repeat(${Math.ceil(n / Math.ceil(n / fit))}, minmax(0, ${col}px))`;
+  }
+}
+if (document.fonts) document.fonts.ready.then(() => fitOpts(document));
+let fitFrame = 0;
+addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => fitOpts(document)); });
+
 function probHTML(p, mock) {
   let h = '';
   if (p.s) h += `<div class="setup mtext"><span class="glabel">${p.g ? `Problems ${esc(p.g)}` : 'Shared setup'}</span>${render(p.s)}</div>`;
@@ -751,7 +774,7 @@ function ask() {
   S.graded = false;
   $('#pMeta').innerHTML = `<a href="${pdfUrl(p)}" target="_blank" rel="noopener">${p.y} ${esc(LEVELS[p.l])}, question ${p.n}</a><span class="tag">${esc(TOPICS[p.t])}</span>`;
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
-  $('#prob').innerHTML = probHTML(p);
+  $('#prob').innerHTML = probHTML(p); fitOpts($('#prob'));
   $('#mark').innerHTML = ''; $('#mark').className.baseVal = 'mark';
   $('#fb').innerHTML = ''; $('#fb').className = 'fb';
   setActs('ask');
@@ -910,7 +933,7 @@ $('#mStart').addEventListener('click', () => {
 function xRender() {
   const p = BYID[M.ids[M.i]];
   $('#xCount').textContent = `Question ${M.i + 1} of ${M.ids.length}`;
-  $('#xProb').innerHTML = probHTML(p, true);
+  $('#xProb').innerHTML = probHTML(p, true); fitOpts($('#xProb'));
   document.querySelectorAll('#xProb .opt').forEach(b => { const on = +b.dataset.k === M.ans[M.i]; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
   $('#xFlag').setAttribute('aria-pressed', M.flag[M.i]);
   $('#xPrev').disabled = M.i === 0;
