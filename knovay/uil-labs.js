@@ -1,6 +1,6 @@
 /* UIL Practice (uil.knovay.com) — Knovay lab switcher pill + "Report an issue" button.
    Same pattern as the other Knovay labs: a small floating "Labs" pill (bottom-right) linking
-   Knovay home, GeoProof, Physica, Calculo and UIL Practice, and the floating report button whose
+   Knovay home, GeoProof, Physica, Calculo, UIL Practice and Math Games, and the floating report button whose
    message goes straight to Firestore through window.knovayFeedback (set up in uil-firebase.js).
    Both stay hidden during a timed mock test so nothing covers the questions. */
 (function(){
@@ -12,7 +12,8 @@
     { href:"https://geoproof.knovay.com/", name:"GeoProof",    ic:"△", col:"#1f74b5", tint:"rgba(127,178,236,.16)" },
     { href:"https://physica.knovay.com/",  name:"Physica",     ic:"⚛", col:"#6c46d6", tint:"rgba(195,163,255,.16)" },
     { href:"https://calculo.knovay.com/",  name:"Calculo",     ic:"∫", col:"#0e9c74", tint:"rgba(14,156,116,.16)" },
-    { href:"https://uil.knovay.com/",      name:"UIL Practice", ic:"✎", col:"#8a6500", tint:"rgba(247,198,0,.28)" }
+    { href:"https://uil.knovay.com/",      name:"UIL Practice", ic:"✎", col:"#8a6500", tint:"rgba(247,198,0,.28)" },
+    { href:"https://knovay.com/games/",    name:"Math Games",  ic:"⚄", col:"#a63d3d", tint:"rgba(233,138,138,.22)" }
   ];
   var CURRENT = "UIL Practice", SITE = "UIL Practice", ACCENT = "#141518";
 
