@@ -1234,10 +1234,13 @@ function gradedItems(list) {
     const yours = r.skipped ? 'skipped' : r.shown ? 'answer shown' : esc(r.given) + (p.u ? ' ' + renderText(p.u) : '');
     return `<li><span class="q">(${p.n}) ${shortQ(p)}</span><span class="m${r.ok ? ' ok' : r.sd ? ' sd' : ''}" aria-label="${r.ok ? 'right' : r.sd ? 'SD error' : 'missed'}">${m}</span><span class="y">${yours}${!r.ok ? ` <em>key: ${keyText(p)}</em>` : ''}</span></li>`; }).join('');
 }
+function tallyText(res) {
+  const right = res.filter(r => r.ok).length, shown = res.filter(r => r.shown).length, sd = res.filter(r => r.sd).length;
+  return `${res.length} reviewed · ${res.length} answered, ${right} right` + (sd ? ` · ${sd} SD error${sd === 1 ? '' : 's'}` : '') + (shown ? ` · ${shown} answer${shown === 1 ? '' : 's'} shown, counted as missed` : '');
+}
 function renderGraded() {
   $('#gTitle').textContent = S.label;
-  const right = S.res.filter(r => r.ok).length;
-  $('#gSub').textContent = S.res.length ? `${right} right of ${S.res.length} so far` : 'Graded problems will collect here.';
+  $('#gSub').textContent = S.res.length ? tallyText(S.res) : 'Graded problems will collect here.';
   $('#gList').innerHTML = gradedItems(S.res.slice().reverse());
 }
 const signed = n => String(n).replace('-', '−');
@@ -1248,7 +1251,8 @@ function finish() {
   const pts = done.reduce((s, r) => s + (r.ok ? 5 : r.sd ? 3 : -2), 0);
   $('#rScore').textContent = `${right}/${done.length}`;
   $('#rTitle').textContent = done.length ? `${S.label}: ${Math.round(100 * right / done.length)}% right` : `${S.label}: no problems answered`;
-  $('#rFigs').innerHTML = [['Answered', done.length], ['Right', right], ...(sd ? [['SD errors', sd]] : []), ['UIL points', signed(pts)], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= PACE / 1000 ? 'On pace' : `${(avg / (PACE / 1000)).toFixed(1)}× slower`) : '–']]
+  const shown = done.filter(r => r.shown).length;
+  $('#rFigs').innerHTML = [['Answered', done.length], ['Right', right], ...(shown ? [['Answers shown (missed)', shown]] : []), ...(sd ? [['SD errors', sd]] : []), ['UIL points', signed(pts)], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= PACE / 1000 ? 'On pace' : `${(avg / (PACE / 1000)).toFixed(1)}× slower`) : '–']]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
   lastMissed = done.filter(r => !r.ok).map(r => r.id);
   $('#rActs').innerHTML = (lastMissed.length ? `<button class="btn pri" type="button" data-a="retry">Retry the ${lastMissed.length} missed</button>` : '') + (S && S.browse ? `<button class="btn${lastMissed.length ? '' : ' pri'}" type="button" data-a="list">Back to the list</button>` : '') + `<button class="btn${lastMissed.length || (S && S.browse) ? '' : ' pri'}" type="button" data-a="home">Choose another topic</button>`;

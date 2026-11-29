@@ -989,10 +989,13 @@ function gradedItems(list, showKey) {
     const yours = r.skipped ? 'skipped' : r.shown ? 'answer shown' : esc(r.given);
     return `<li><span class="q">(${p.n}) ${fmt(p.q)}</span><span class="m${r.ok ? ' ok' : ''}" aria-label="${r.ok ? 'right' : 'missed'}">${m}</span><span class="y">${yours}${!r.ok && showKey ? ` <em>key: ${fmt(p.a)}</em>` : ''}</span></li>`; }).join('');
 }
+function tallyText(res) {
+  const right = res.filter(r => r.ok).length, shown = res.filter(r => r.shown).length;
+  return `${res.length} reviewed · ${res.length} answered, ${right} right` + (shown ? ` · ${shown} answer${shown === 1 ? '' : 's'} shown, counted as missed` : '');
+}
 function renderGraded() {
   $('#gTitle').textContent = S.label;
-  const right = S.res.filter(r => r.ok).length;
-  $('#gSub').textContent = S.res.length ? `${right} right of ${S.res.length} so far` : 'Graded problems will collect here.';
+  $('#gSub').textContent = S.res.length ? tallyText(S.res) : 'Graded problems will collect here.';
   $('#gList').innerHTML = gradedItems(S.res.slice().reverse(), true);
 }
 function finish() {
@@ -1001,7 +1004,8 @@ function finish() {
   const avg = timed.length ? timed.reduce((s, r) => s + r.ms, 0) / timed.length / 1000 : 0;
   $('#rScore').textContent = `${right}/${done.length}`;
   $('#rTitle').textContent = done.length ? `${S.label}: ${Math.round(100 * right / done.length)}% right` : `${S.label}: no problems answered`;
-  $('#rFigs').innerHTML = [['Answered', done.length], ['Right', right], ['UIL score', String(5 * right - 4 * (done.length - right)).replace('-', '−')], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= 7.5 ? 'On pace' : `${(avg / 7.5).toFixed(1)}× slower`) : '–']]
+  const shown = done.filter(r => r.shown).length;
+  $('#rFigs').innerHTML = [['Answered', done.length], ['Right', right], ...(shown ? [['Answers shown (missed)', shown]] : []), ['UIL score', String(5 * right - 4 * (done.length - right)).replace('-', '−')], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= 7.5 ? 'On pace' : `${(avg / 7.5).toFixed(1)}× slower`) : '–']]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
   const missedIds = done.filter(r => !r.ok).map(r => r.id);
   S.missedIds = missedIds; lastMissed = missedIds;

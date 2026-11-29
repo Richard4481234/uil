@@ -1130,22 +1130,23 @@ function gradedItems(list) {
     const yours = r.skipped ? 'skipped' : `you: ${L[r.pick]}`;
     return `<li><span class="gq"><b>${qnum(p)}.</b> ${shortQ(p)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${yours}${!r.ok ? ` <em>key: ${L[p.k]}</em> <span class="mtext">${line(p.o[p.k])}</span>` : ''}</span></li>`; }).join('');
 }
+const tally = res => { const skipped = res.filter(r => r.skipped).length, right = res.filter(r => r.ok).length; return {n: res.length, answered: res.length - skipped, right, wrong: res.length - skipped - right, skipped}; };
+const tallyText = t => `${t.n} reviewed · ${t.answered} answered, ${t.right} right · ${t.skipped} skipped`;
 function renderGraded() {
   $('#gTitle').textContent = S.label;
-  const right = S.res.filter(r => r.ok).length;
-  $('#gSub').textContent = S.res.length ? `${right} right of ${S.res.length} so far` : 'Graded questions will collect here.';
+  $('#gSub').textContent = S.res.length ? tallyText(tally(S.res)) : 'Graded questions will collect here.';
   $('#gList').innerHTML = gradedItems(S.res.slice(-60).reverse());
 }
 const signed = n => String(n).replace('-', '−');
 let lastMissed = [];
 function finish() {
   clearInterval(timer); S.done = true;
-  const done = S.res, right = done.filter(r => r.ok).length, skipped = done.filter(r => r.skipped).length, wrong = done.length - right - skipped;
+  const done = S.res, {right, wrong, skipped, answered} = tally(done);
   const timed = done.filter(r => !r.skipped && r.ms);
   const avg = timed.length ? timed.reduce((s, r) => s + r.ms, 0) / timed.length / 1000 : 0;
-  $('#rScore').textContent = `${right}/${done.length}`;
-  $('#rTitle').textContent = done.length ? `${S.label}: ${right + wrong ? Math.round(100 * right / (right + wrong)) : 0}% of attempts right` : `${S.label}: no questions answered`;
-  $('#rFigs').innerHTML = [['Right', right], ['Wrong', wrong], ['Skipped', skipped], ['UIL points', signed(6 * right - 2 * wrong)], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= PACE / 1000 ? 'On pace' : `${(avg / (PACE / 1000)).toFixed(1)}× slower`) : '–']]
+  $('#rScore').textContent = answered ? `${right}/${answered}` : '–';
+  $('#rTitle').textContent = answered ? `${S.label}: ${Math.round(100 * right / answered)}% of answered questions right` : `${S.label}: nothing answered`;
+  $('#rFigs').innerHTML = [['Reviewed', done.length], ['Answered', answered], ['Right', right], ['Wrong', wrong], ['Skipped', skipped], ['UIL points', signed(6 * right - 2 * wrong)], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= PACE / 1000 ? 'On pace' : `${(avg / (PACE / 1000)).toFixed(1)}× slower`) : '–']]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
   $('#rSecs').hidden = true;
   lastMissed = done.filter(r => !r.ok).map(r => r.id);
