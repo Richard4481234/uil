@@ -100,7 +100,12 @@
 
   /* ---- Report an issue (same flow as knovay.com; adds which problem was on screen) ---- */
   function where(){
-    var m = document.querySelector("#pMeta"), t = m ? m.textContent.replace(/\s+/g, " ").trim() : "";
+    var m = document.querySelector("#pMeta"), t = "";
+    if (m) {   /* "2026 State, problem 5 (Arithmetic & mental math)": topic tags go in brackets */
+      var c = m.cloneNode(true), tags = [];
+      c.querySelectorAll(".tag").forEach(function (g) { tags.push(g.textContent.trim()); g.remove(); });
+      t = c.textContent.replace(/\s+/g, " ").trim() + (tags.length ? " (" + tags.join(", ") + ")" : "");
+    }
     var page = (document.title || "").split(" | ")[0];
     return t ? page + ": " + t : "";
   }

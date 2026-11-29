@@ -78,7 +78,7 @@ h2{font:700 28px/1.1 Tinos,serif;margin:0}
 .timebar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;margin:6px 0 18px}
 .timebar i{display:block;height:100%;width:100%;background:var(--ink);transition:width .25s linear}
 @media(prefers-reduced-motion:reduce){.timebar i{transition:none}}
-#xAns{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline}
+#xAns{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline;margin-top:8px}
 .xmsg{min-height:24px;margin-top:10px;font-size:15px;color:var(--soft)}
 .topics{columns:2 360px;column-gap:48px;margin-top:10px}
 .tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;width:100%;break-inside:avoid;border:0;background:none;padding:11px 4px;text-align:left;cursor:pointer;border-bottom:1px solid var(--rule)}
@@ -97,10 +97,34 @@ h2{font:700 28px/1.1 Tinos,serif;margin:0}
 .est{color:var(--red);font-weight:600}
 .prob{font:700 clamp(24px,3.4vw,36px)/1.45 Tinos,"Times New Roman",serif;margin:0 0 8px;overflow-wrap:anywhere;padding-right:96px}
 .prob .pn{color:var(--soft);margin-right:.3em}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.05;margin:0 .1em}
-.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
+.fx{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.7em;line-height:1.15;margin:0 .12em}
+.fx>span:first-child{border-bottom:.07em solid currentColor;padding:0 .2em .05em}
+.fx>span:last-child{padding:.05em .2em 0}
+.prob sup,.prob sub,.gl sup,.gl sub,.fb sup,.fb sub{font-size:.62em;line-height:0}
+sup .fx,sub .fx{font-size:.9em}
+.rad{white-space:nowrap;display:inline-flex;align-items:stretch;vertical-align:bottom}
+.rad .rs{display:flex;align-items:flex-end;font-size:1.05em;line-height:1.1;margin-right:-.04em}
+.rad .ri{font-size:.58em;line-height:1;align-self:flex-start;margin:.15em -.5em 0 0}
+.rad>.ov{border-top:.07em solid currentColor;padding:.12em .08em 0;line-height:1.25;display:inline-block}
+.rad.tall{vertical-align:middle}
+.rad.tall .rs{transform:scaleY(1.9);transform-origin:50% 92%}
+.ov.seg{text-decoration:overline;text-decoration-thickness:.07em}
+.limop{display:inline-flex;flex-direction:column;align-items:center;vertical-align:-.55em;line-height:1.1;margin-right:.15em}
+.limop .sub{font-size:.62em}
+.bigop{display:inline-flex;align-items:center;vertical-align:middle;gap:.05em;margin-right:.05em}
+.bigop .opc{font-size:1.5em;line-height:1}
+.bigop .lims{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.62em;line-height:1.1;align-self:stretch}
+.bigop.col{flex-direction:column;gap:0;line-height:1}
+.bigop.col .opc{font-size:1.35em;line-height:.95}
+.bigop.col .lim{font-size:.6em;line-height:1.15}
+.mat{display:inline-grid;vertical-align:middle;column-gap:.6em;row-gap:0;padding:.05em .42em;margin:.12em .2em;position:relative;line-height:1.2;justify-items:center}
+.mat::before,.mat::after{content:'';position:absolute;top:0;bottom:0;width:.26em;border:.075em solid currentColor}
+.mat::before{left:0;border-right:0}
+.mat::after{right:0;border-left:0}
+.mat.det::before,.mat.det::after{width:0;border:0;border-left:.075em solid currentColor}
+.nw{white-space:nowrap}
 .bl{display:inline-block;width:4.5em;border-bottom:2px solid currentColor;transform:translateY(-.2em)}
-#ans{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline}
+#ans{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline;margin-top:8px}
 #ans:disabled{opacity:1}
 .mark{position:absolute;right:clamp(14px,3vw,30px);top:clamp(46px,7vw,70px);width:82px;height:82px;pointer-events:none}
 .mark path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:0}
@@ -407,6 +431,281 @@ footer{padding-bottom:92px}
 </footer>
 
 <script>
+// Typesets the bank's plain-text math notation as HTML: stacked fractions, radicals with a bar,
+// powers, integral and sum limits, segment bars, piecewise braces and answer blanks.
+(function (root) {
+'use strict';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', '⁺': '+', 'ⁿ': 'n', '⁽': '(', '⁾': ')', 'ᵏ': 'k'};
+const SUPRX = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ⁽⁾ᵏ]/;
+const SUB = {'₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', 'ₙ': 'n', 'ₐ': 'a', 'ₑ': 'e', 'ₓ': 'x'};
+const SUBRX = /[₀-₉₊₋ₙₐₑₓ]/;
+const OV = '̅';
+// index of the bracket that closes the one at i
+function close(s, i) {
+  const o = s[i], c = {'(': ')', '[': ']', '{': '}'}[o]; let d = 0;
+  for (let j = i; j < s.length; j++) { if (s[j] === o) d++; else if (s[j] === c && --d === 0) return j; }
+  return -1;
+}
+// a short operand for a stacked fraction: a number (optionally with one letter), one letter, π or θ
+function simpleAt(s, i) {
+  let m = /^\d+(?:\.\d+)?(?:!|[a-zπθ](?![A-Za-z]))?/.exec(s.slice(i));
+  if (m) return s[i + m[0].length] === OV ? 0 : m[0].length;
+  m = /^[a-zA-Zπθ](?![A-Za-z(])/.exec(s.slice(i));
+  return m ? 1 : 0;
+}
+// an operand after a slash: (group), a radical, or a short token; returns [length, text to render]
+function operandAt(s, i) {
+  if (s[i] === '(') { const k = close(s, i); return k > 0 ? [k - i + 1, s.slice(i + 1, k)] : [0, '']; }
+  const fm = /^(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp)[⁻¹²³]*\s?\(/.exec(s.slice(i));
+  if (fm) { const k = close(s, i + fm[0].length - 1); return k > 0 ? [k - i + 1, s.slice(i, k + 1)] : [0, '']; }
+  if (s[i] === '√') {
+    if (s[i + 1] === '(') { const k = close(s, i + 1); return k > 0 ? [k - i + 1, s.slice(i, k + 1)] : [0, '']; }
+    const m = /^√(?:\d+(?:\.\d+)?|[a-zA-Zπθ])/.exec(s.slice(i)); return m ? [m[0].length, m[0]] : [0, ''];
+  }
+  const n = simpleAt(s, i);
+  return n && !/[A-Za-z]/.test(s[i + n] || '') ? [n, s.slice(i, i + n)] : [0, ''];
+}
+function topLevelOne(html) {
+  let d = 0;
+  for (const m of html.matchAll(/<(\/?)span\b[^>]*>/g)) { d += m[1] ? -1 : 1; if (d === 0 && m.index + m[0].length < html.length) return false; }
+  return d === 0;
+}
+function frac(n, d) { return `<span class="fx"><span>${n}</span><span>${d}</span></span>`; }
+// [a b; c d] is a matrix and |a b; c d| a determinant: rows split by ';', entries by spaces
+function matrix(inner, det) {
+  const rows = inner.split(';').map(r => r.trim().replace(/(^|\s)[−–-]\s+(?=[\d.a-zA-Z])/g, '$1−').split(/\s+/).filter(Boolean));
+  const n = Math.max(...rows.map(r => r.length));
+  const cell = c => `<span>${render(c.replace(/^-/, '−'), true)}</span>`;
+  return `<span class="mat${det ? ' det' : ''}" style="grid-template-columns:repeat(${n},auto)">${rows.map(r => r.map(cell).join('') + '<span></span>'.repeat(n - r.length)).join('')}</span>`;
+}
+// big operator with limits: ∫ keeps them at its side, Σ and Π stack them above and below
+function bigop(op, lo, hi) {
+  if (op === '∫') return `<span class="bigop"><span class="opc">∫</span><span class="lims"><span>${render(hi || '', true)}</span><span>${render(lo || '', true)}</span></span></span>`;
+  return `<span class="bigop col"><span class="lim">${render(hi || '', true)}</span><span class="opc">${op}</span><span class="lim">${render(lo || '', true)}</span></span>`;
+}
+function render(s, inl) {
+  s = s.replace(/(^|=\s?|\(|\[|,\s?|\{\s?)− (?=[\d(a-zA-Zπθ√∞])/g, '$1−');
+  let h = '', i = 0;
+  const loneGroup = () => /(^|[\s+−\-×÷=,(])$/.test(s.slice(0, i));
+  while (i < s.length) {
+    const ch = s[i], rest = s.slice(i);
+    // ∫[a→b] and Σ[n=1→∞]
+    if ((ch === '∫' || ch === 'Σ' || ch === 'Π') && s[i + 1] === '[') {
+      const j = close(s, i + 1);
+      if (j > 0) {
+        const [lo, hi] = s.slice(i + 2, j).split(/\s*→\s*|\s+to\s+/);
+        h += bigop(ch, lo, hi);
+        i = j + 1; if (s[i] === ' ') { h += '\u2009'; i++; }
+        continue;
+      }
+    }
+    // ∫₁² written with small-number limits
+    if (ch === '∫' && (SUBRX.test(s[i + 1] || '') || SUPRX.test(s[i + 1] || ''))) {
+      let j = i + 1, lo = '', hi = '';
+      while (j < s.length && SUBRX.test(s[j])) lo += SUB[s[j++]];
+      while (j < s.length && SUPRX.test(s[j])) hi += SUP[s[j++]];
+      h += bigop('∫', lo, hi); i = j; continue;
+    }
+    // matrices [a b; c d] and determinants |a b; c d|
+    if (ch === '[') {
+      const j = close(s, i);
+      if (j > 0) { const inner = s.slice(i + 1, j); if (inner.includes(';') && !/→|\bto\b|=|\(/.test(inner)) { h += matrix(inner, false); i = j + 1; continue; } }
+    }
+    if (ch === '|') {
+      const j = s.indexOf('|', i + 1);
+      if (j > 0) { const inner = s.slice(i + 1, j); if (inner.includes(';') && !/[()=]/.test(inner)) { h += matrix(inner, true); i = j + 1; continue; } }
+    }
+    // dates such as 05/01/21 are not fractions
+    if (/\d/.test(ch) && !/[\w.]$/.test(s.slice(0, i))) {
+      const m = /^\d{1,2}\/\d{1,2}\/\d{2,4}(?!\d)/.exec(rest);
+      if (m) { h += esc(m[0]); i += m[0].length; continue; }
+    }
+    // lim(n→∞)
+    if ((rest.startsWith('lim(') || rest.startsWith('lim[')) && /→/.test(rest.slice(0, close(s, i + 3) - i))) {
+      const j = close(s, i + 3);
+      h += `<span class="limop">lim<span class="sub">${render(s.slice(i + 4, j), true)}</span></span>`;
+      i = j + 1; continue;
+    }
+    // radicals: √(…), √x, ∛…, ⁿ√(…)
+    if (ch === '√' || ch === '∛' || ((SUP[ch] || ch === 'ⁿ') && s[i + 1] === '√')) {
+      let idx = '';
+      if (ch !== '√' && ch !== '∛') { idx = SUP[ch] || ch; i++; }
+      else if (ch === '∛') idx = '3';
+      i++;
+      let inner = '';
+      if (s[i] === '(') { const j = close(s, i); if (j > 0) { inner = s.slice(i + 1, j); i = j + 1; } }
+      else { const m = /^(?:\d+(?:\.\d+)?|[a-zA-Zπθ])(?:[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵏ]+|\^[A-Za-z0-9]+)?/.exec(s.slice(i)); if (m) { inner = m[0]; i += m[0].length; } }
+      const ri = render(inner, inl);
+      const rh = `<span class="rad${/class="(fx|bigop)"/.test(ri) ? ' tall' : ''}">${idx ? `<sup class="ri">${idx}</sup>` : ''}<span class="rs">√</span><span class="ov">${ri}</span></span>`;
+      // a radical over something: √3/3, √(3x)/(|3x| − 2)
+      if (!inl && s[i] === '/') { const [dl, den] = operandAt(s, i + 1); if (dl) { h += frac(rh, render(den, false)); i += 1 + dl; continue; } }
+      h += rh;
+      continue;
+    }
+    // powers and subscripts written ^(…) and _(…)
+    if ((ch === '^' || ch === '_') && s[i + 1] === '(') {
+      const j = close(s, i + 1);
+      if (j > 0) { const t = ch === '^' ? 'sup' : 'sub'; h += `<${t}>${render(s.slice(i + 2, j), true)}</${t}>`; i = j + 1; continue; }
+    }
+    if (ch === '^') {
+      const m = /^\^([−–-]?(?:\d+(?:\.\d+)?|[A-Za-zπθ]))/.exec(rest);
+      if (m) { h += `<sup>${esc(m[1].replace(/^[–-]/, '−'))}</sup>`; i += m[0].length; continue; }
+    }
+    // runs of superscript characters
+    if (SUPRX.test(ch)) {
+      let j = i; while (j < s.length && SUPRX.test(s[j])) j++;
+      h += `<sup>${esc([...s.slice(i, j)].map(c => SUP[c]).join(''))}</sup>`; i = j; continue;
+    }
+    if (SUBRX.test(ch)) {
+      let j = i; while (j < s.length && SUBRX.test(s[j])) j++;
+      h += `<sub>${esc([...s.slice(i, j)].map(c => SUB[c]).join(''))}</sub>`; i = j; continue;
+    }
+    // letters or digits carrying a combining overline: segments A̅B̅ and repeating decimals
+    if (s[i + 1] === OV) {
+      let j = i, t = '';
+      while (j < s.length && s[j + 1] === OV) { t += s[j]; j += 2; }
+      h += `<span class="ov seg">${esc(t)}</span>`; i = j; continue;
+    }
+    // piecewise { a if …; b if … }
+    if (ch === '{') {
+      const j = close(s, i);
+      if (j > 0 && s.slice(i, j).includes(';')) {
+        const rows = s.slice(i + 1, j).split(';').map(r => r.trim());
+        h += `<span class="pw"><span class="pwb">{</span><span class="pwr">${rows.map(r => `<span>${render(r, inl)}</span>`).join('')}</span></span>`;
+        i = j + 1; continue;
+      }
+    }
+    // one-letter subscripts written x_o
+    if (ch === '_' && /[A-Za-z0-9]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
+      h += `<sub>${esc(s[i + 1])}</sub>`; i += 2; continue;
+    }
+    // answer blanks
+    if (ch === '_' && s[i + 1] === '_') {
+      let j = i; while (s[j] === '_') j++;
+      h += `<span class="blank" aria-label="blank"></span>`; i = j; continue;
+    }
+    // fn(…)/… : the whole call is the numerator
+    if (!inl && /[A-Za-z]/.test(ch) && !/[A-Za-z]$/.test(s.slice(0, i))) {
+      const fm = /^(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp|[fghFGHPQR]′*)[⁻¹²³]*\s?\(/.exec(rest);
+      if (fm) {
+        const j = close(s, i + fm[0].length - 1);
+        if (j > 0 && s[j + 1] === '/') { const [dl, den] = operandAt(s, j + 2); if (dl) { h += frac(render(s.slice(i, j + 1), true), render(den, false)); i = j + 2 + dl; continue; } }
+      }
+    }
+    // (numerator)/(denominator) and plain groups
+    if (ch === '(') {
+      const j = close(s, i);
+      if (j > 0) {
+        const inner = s.slice(i + 1, j);
+        if (!inl && s[j + 1] === '/' && !/(?:^|[^A-Za-z])(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp|[fghFGHPQR]′*)[⁻¹²³]*\s?$/.test(s.slice(0, i))) {
+          const [dl, den] = operandAt(s, j + 2);
+          if (dl) { h += frac(render(inner, false), render(den, false)); i = j + 2 + dl; continue; }
+        }
+        // (1/2) written alone: drop the parentheses the text needed, keep a function's own
+        const only = simpleAt(inner, 0);
+        if (!inl && loneGroup() && only && inner[only] === '/' && simpleAt(inner, only + 1) === inner.length - only - 1) {
+          h += frac(render(inner.slice(0, only), true), render(inner.slice(only + 1), true)); i = j + 1; continue;
+        }
+        const ri = render(inner, inl);
+        if (!inl && loneGroup() && /^<span class="fx">/.test(ri) && topLevelOne(ri)) { h += ri; i = j + 1; continue; }
+        h += '(' + ri + ')'; i = j + 1; continue;
+      }
+    }
+    // units such as m/s, m/s², g/L stay on the line
+    if (/^(?:m|g|s|N|J|W|L)\/(?:s|h|m|L|g)(?=[²³]?(?![A-Za-z0-9(]))/.test(rest) && !/[A-Za-z0-9]$/.test(s.slice(0, i))) { h += esc(rest.slice(0, 3)); i += 3; continue; }
+    // simple a/b
+    if (!inl) {
+      const n = simpleAt(s, i);
+      if (n && !/[\w.]$/.test(s.slice(0, i)) && s[i + n] === '/' && !(n === 1 && /[A-Z]/.test(s[i]) && /[a-z]/.test(s[i + 2] || ''))) {
+        const [dl, den] = operandAt(s, i + n + 1);
+        if (dl) { h += frac(render(s.slice(i, i + n), true), render(den, false)); i += n + 1 + dl; continue; }
+      }
+      if (n) { const m = s[i + n] === OV ? n - 1 : n; if (m > 0) { h += esc(s.slice(i, i + m)); i += m; continue; } }
+    }
+    h += esc(ch); i++;
+  }
+  return h;
+}
+// tables are written one row per line with cells split by |; other lines are prose
+function renderData(d) {
+  const lines = d.split('\n').filter(l => !/^\(shared with #\d+\)$/.test(l.trim()));
+  let h = '', rows = [];
+  const flush = () => {
+    if (!rows.length) return;
+    const cells = rows.map(r => r.split('|').map(c => c.trim()));
+    // a header row printed without its corner cell
+    const wid = Math.max(...cells.map(r => r.length));
+    if (cells.length > 1 && cells[0].length === wid - 1 && cells.slice(1).every(r => r.length === wid)) cells[0].unshift('');
+    const head = cells.length > 1 && cells[0].every(c => c === '' || !/^[−-]?[\d.,]+%?$/.test(c)) && cells.slice(1).every(r => r.some(c => /\d/.test(c)));
+    const rowHead = cells.every(r => r[0] && !/^[−-]?[\d.,]+$/.test(r[0]));
+    const tr = (r, isHead) => '<tr>' + r.map((c, k) => (isHead || (rowHead && k === 0)) ? `<th scope="${isHead ? 'col' : 'row'}">${render(c)}</th>` : `<td>${render(c)}</td>`).join('') + '</tr>';
+    h += `<div class="tscroll"><table class="dt">${head ? `<thead>${tr(cells[0], true)}</thead>` : ''}<tbody>${(head ? cells.slice(1) : cells).map(r => tr(r, false)).join('')}</tbody></table></div>`;
+    rows = [];
+  };
+  for (const l of lines) {
+    if (l.includes(' | ') || /^[^|]+\|[^|]+$/.test(l)) rows.push(l);
+    else { flush(); if (l.trim()) h += `<p>${render(l.trim())}</p>`; }
+  }
+  flush();
+  return h;
+}
+// Keep each formula on one line: a word holding a fraction, radical, power or matrix does not break inside,
+// and a big operator (Σ, ∫, lim) stays with what it acts on (for ∫, through its dx).
+const STRUCT = /<(?:sup|sub)\b|class="(?:fx|rad|bigop|mat|limop)/, OPONLY = /^<span class="(?:bigop|limop)[^"]*">[\s\S]*<\/span>$/;
+function words(html) {
+  const out = []; let d = 0, cur = '';
+  for (const m of html.matchAll(/<\/?([a-z]+)\b[^>]*>|[^<]+/g)) {
+    const t = m[0];
+    if (t[0] === '<') { if (t[1] === '/') d--; else if (!/^(?:br|wbr|img|input)$/.test(m[1]) && !t.endsWith('/>')) d++; cur += t; continue; }
+    if (d > 0) { cur += t; continue; }
+    const parts = t.split(' '); cur += parts[0];
+    for (const w of parts.slice(1)) { out.push(cur); cur = w; }
+  }
+  out.push(cur); return out;
+}
+// a long run like √5+√10+…+√225 may still break, after a top-level + − = or ×
+function pieces(html) {
+  const out = []; let d = 0, cur = '';
+  for (const m of html.matchAll(/<\/?([a-z]+)\b[^>]*>|[^<]+/g)) {
+    const t = m[0];
+    if (t[0] === '<') { if (t[1] === '/') d--; else if (!/^(?:br|wbr|img|input)$/.test(m[1]) && !t.endsWith('/>')) d++; cur += t; continue; }
+    if (d > 0) { cur += t; continue; }
+    for (const c of t) { cur += c; if ('+−=×'.includes(c)) { out.push(cur); cur = ''; } }
+  }
+  if (cur) out.push(cur); return out;
+}
+function keep(html) {
+  if (!STRUCT.test(html)) return html;
+  const w = words(html), out = [];
+  for (let k = 0; k < w.length; k++) {
+    let g = w[k];
+    if (OPONLY.test(g) && k + 1 < w.length) {
+      let end = k + 1;
+      if (g.includes('∫')) { for (let j = k + 1; j < Math.min(w.length, k + 6); j++) if (/^d[a-zθ](?![a-z])/.test(w[j].replace(/<[^>]+>/g, ''))) { end = j; break; } }
+      g = w.slice(k, end + 1).join(' '); k = end;
+    }
+    out.push(!STRUCT.test(g) ? g : g.replace(/<[^>]+>/g, '').length > 26 ? pieces(g).map(x => STRUCT.test(x) ? `<span class="nw">${x}</span>` : x).join('<wbr>') : `<span class="nw">${g}</span>`);
+  }
+  return out.join(' ');
+}
+function renderTop(s) {
+  s = String(s || '');
+  if (/\s1\.\s/.test(s) && /\s2\.\s/.test(s) && /\s3\.\s/.test(s)) {
+    const parts = s.split(/\s+(?=[1-6]\.\s)/);
+    if (parts.length > 2) return parts.map((p, k) => (k ? '<br>' : '') + keep(render(p, false))).join('');
+  }
+  if (/(^|\s)I\.\s/.test(s) && /\sII\.\s/.test(s)) {
+    const parts = s.split(/\s+(?=(?:I|II|III|IV|V)\.\s)/);
+    if (parts.length > 2) return parts.map((p, k) => (k ? '<br>' : '') + keep(render(p, false))).join('');
+  }
+  return keep(render(s, false));
+}
+root.MX = {render: renderTop, line: s => keep(render(String(s || ''), false)), renderData, esc};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 {
 const $ = s => document.querySelector(s);
 const LEVELS = ['Invitational A','Invitational B','District','Regional','State'];
@@ -419,7 +718,7 @@ const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
 const PACE = 7500;
 let BANK = [], BYID = {};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = s => esc(s).replace(/([A-Za-z]) (′+)/g, '$1$2').replace(/(^|[^\w\/.⁰-⁹])(\d+)\/(\d+)(?![\w\/])/g, (m, p, a, b) => `${p}<span class="fr"><span>${a}</span><span>${b}</span></span>`).replace(/___/g, '<span class="bl"></span>');
+const fmt = s => MX.line(String(s).replace(/([A-Za-z]) (′+)/g, '$1$2')).replace(/<span class="blank" aria-label="blank"><\/span>/g, '<span class="bl"></span>');
 
 // ---------- stored progress (this browser only)
 const KEY = 'ns-practice-v1';
