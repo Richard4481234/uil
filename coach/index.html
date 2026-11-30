@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach view | UIL Practice | Knovay</title>
+<meta name="description" content="For UIL coaches: make a team, give students its code, and see how each of them is practicing on UIL Practice: questions answered, accuracy by contest and topic, past-test scores and when they last practiced.">
+<meta name="theme-color" content="#f7c600">
+<link rel="canonical" href="https://uil.knovay.com/coach/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2Y3YzYwMCIvPjxwYXRoIGQ9Ik04LjUgMjMuNSBMMjAuNSAxMS41IEwyMy41IDE0LjUgTDExLjUgMjYuNSBMNy41IDI3LjUgWiIgZmlsbD0iIzE0MTUxOCIvPjxwYXRoIGQ9Ik0yMS44IDEwLjIgTDIzLjMgOC43IEwyNi4zIDExLjcgTDI0LjggMTMuMiBaIiBmaWxsPSIjZDExMjFmIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Public+Sans:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Coach view: the same test-sheet look as the contest pages; the roster reads like a gradebook,
+   with accuracy written in red pencil. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#141518,#ecebe6);--soft:light-dark(#5d6068,#a5a8ae);--rule:light-dark(#d8dade,#33353b);--tint:light-dark(#f4f5f7,#1f2024);--yel:#f7c600;--yelink:#141518;--red:light-dark(#d1121f,#ff6b6b);--green:light-dark(#1e7a3c,#5fd08a);--paper:light-dark(#fffdf3,#1c1c1f)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+.contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
+.contests[hidden]{display:none}
+.contests .wrap{display:flex;align-items:stretch;gap:0 26px;overflow-x:auto;scrollbar-width:none}
+.contests .wrap::-webkit-scrollbar{display:none}
+.contests a{display:flex;flex:none;align-items:center;min-height:44px;color:#a5a8ae;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
+.contests a:hover{color:#fff}
+.contests a[aria-current=page]{color:#fff;border-bottom-color:#f7c600}
+.contests a.all{color:#ecebe6;margin-right:8px}
+.contests a.all::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 9px 0 3px}
+.contests a:focus-visible{outline:3px solid #f7c600;outline-offset:-3px}
+.contests .sh{display:none}
+@media(max-width:1700px){.contests a:not(.all) .lg{display:none}.contests .sh{display:inline}}
+@media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
+
+.head{background:var(--yel);color:var(--yelink);padding-block:clamp(26px,4vw,48px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+h1{font:700 clamp(34px,5vw,56px)/1.02 Tinos,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 12px}
+.head p{margin:0;max-width:62ch;font-size:17px}
+.codecard{background:#fff;color:#141518;border:2px solid #141518;border-radius:10px;padding:12px 16px;min-width:230px}
+.codecard[hidden]{display:none}
+.codecard small{display:block;font-size:13px;font-weight:600;color:#4b5563}
+.codecard .code{font:700 34px/1.1 "Public Sans",system-ui,sans-serif;letter-spacing:.16em;margin:2px 0 8px;white-space:nowrap}
+.codecard button{font:inherit;font-size:13.5px;font-weight:600;border:2px solid #141518;background:#fff;color:#141518;border-radius:8px;padding:6px 12px;cursor:pointer}
+main{padding-block:clamp(24px,3vw,40px) 40px}
+h2{font:700 clamp(26px,2.6vw,32px)/1.1 Tinos,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.01em}
+h3{font:700 22px/1.2 Tinos,"Times New Roman",serif;margin:0 0 10px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font:600 15px/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.lnk{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:6px;min-height:36px}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.intro ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.intro ol li::marker{font:700 18px Tinos,serif}
+.panel{border:2px solid var(--ink);border-radius:10px;padding:20px 22px}
+.msg{margin:10px 0 0;font-size:14px;color:var(--red);min-height:1.2em}
+.msg.ok{color:var(--green)}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}
+input[type=text]{width:100%;border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;font:16px/1.3 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0 0 12px}
+input[type=text]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(247,198,0,.5)}
+.teams{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.teams .t{border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 15px;font:600 15px/1.2 "Public Sans",system-ui,sans-serif;cursor:pointer}
+.teams .t[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.newteam{max-width:560px;margin:0 0 26px}
+.newteam .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}
+.bar select{font:600 15px/1.2 "Public Sans",system-ui,sans-serif;border:2px solid var(--ink);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);min-height:44px}
+.bar .sp{flex:1}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 16px;color:var(--soft);font-size:15px}
+.facts b{font:700 26px/1 Caveat,cursive;color:var(--red);margin-right:4px}
+.sheet{overflow-x:auto;border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
+table.book{border-collapse:collapse;width:100%;font-size:14.5px}
+.book th{font-size:13px;font-weight:700;text-align:left;background:var(--tint);padding:9px 12px;border-bottom:2px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+.book td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.book tr.st{cursor:pointer}
+.book tr.st:hover td{background:color-mix(in srgb,var(--yel) 12%,transparent)}
+.book tr.st[aria-expanded=true] td{background:color-mix(in srgb,var(--yel) 20%,transparent)}
+.book th.num{text-align:right}
+.book td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.book .who{font-weight:700}
+.book .who button{all:unset;cursor:pointer;font-weight:700}
+.book .who button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pct{font:700 22px/1 Caveat,cursive;color:var(--red)}
+.pct.ok{color:var(--green)}
+.mini{white-space:nowrap}.mini .n{color:var(--soft);font-size:13px;margin-right:6px}
+.dim{color:var(--soft)}
+.weak{display:flex;flex-wrap:wrap;gap:4px 8px}
+.weak span{background:var(--tint);border-radius:6px;padding:2px 7px;font-size:13px;white-space:nowrap}
+.detail td{background:var(--bg);padding:16px 14px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px}
+.card h4{margin:0 0 4px;font:700 18px/1.2 Tinos,serif}
+.card .line{font-size:13.5px;color:var(--soft);margin:0 0 8px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) 72px 70px;gap:3px 8px;align-items:center;font-size:13px}
+.tb .b{height:8px;border-radius:4px;background:var(--tint);position:relative;overflow:hidden}
+.tb .b i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:4px}
+.tb .b i.low{background:var(--red)}
+.tb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.remove{margin-top:12px}
+.empty{border:2px dashed var(--rule);border-radius:10px;padding:22px;color:var(--soft)}
+.empty b{color:var(--ink)}
+.topics{margin-top:28px}
+.topics .tb2 td .b{display:inline-block;width:120px;height:9px;border-radius:5px;background:var(--tint);position:relative;overflow:hidden;vertical-align:middle;margin-right:8px}
+.topics .tb2 td .b i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.topics .tb2 td .b i.low{background:var(--red)}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+footer{border-top:1px solid var(--rule);padding-block:22px 92px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px}
+footer a{color:inherit}
+@media(max-width:760px){.head .wrap,.intro{grid-template-columns:minmax(0,1fr)}.newteam .row{grid-template-columns:1fr}.codecard .code{font-size:28px}}
+</style>
+</head>
+<body data-v="home">
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="../number-sense/">Number Sense</a><a href="../calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="../mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="../science/">Science</a><a href="../computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="../accounting/">Accounting</a><a href="../spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="../literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="../social-studies/">Social Studies</a><a href="../current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="../copy-editing/">Copy Editing</a></div></nav>
+<header class="band head">
+  <div class="wrap">
+    <div>
+      <h1>Coach view</h1>
+      <p>Make a team, give your students its code, and see how each of them is practicing: questions answered, accuracy by contest and topic, past-test scores, and when they last practiced.</p>
+    </div>
+    <div class="codecard" id="codecard" hidden>
+      <small>Team code for <span id="ccName"></span></small>
+      <div class="code" id="ccCode"></div>
+      <button type="button" id="ccCopy">Copy the code</button>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <p class="dim" id="loading">Checking your sign-in…</p>
+
+    <section id="out" hidden>
+      <div class="intro">
+        <div class="panel">
+          <h2>Sign in to make or open a team</h2>
+          <p>Use a Knovay account: the same one as GeoProof, Physica and Calculo. Students need one too, so their progress can follow them between devices.</p>
+          <button class="btn pri" type="button" id="signIn">Sign in</button>
+        </div>
+        <div>
+          <h3>How it works</h3>
+          <ol>
+            <li>Make a team here. It gets a six-letter code.</li>
+            <li>Give the code to your students.</li>
+            <li>Each student signs in on UIL Practice, opens the account menu at the top right, and chooses <b>Join a team</b>.</li>
+            <li>As they practice, their totals, topics and past-test scores show up here.</li>
+          </ol>
+          <p class="note">Students choose the name you see. You never see their essays, drafts or individual answers, and they can leave the team at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="in" hidden>
+      <div class="teams" id="teams" aria-label="Your teams"></div>
+
+      <form class="newteam panel" id="newteam" hidden novalidate>
+        <h2 id="ntH">Make a team</h2>
+        <div class="row">
+          <div><label for="ntName">Team name</label><input type="text" id="ntName" maxlength="80" placeholder="e.g. Math & Science 2026–27" required></div>
+          <div><label for="ntSchool">School (optional)</label><input type="text" id="ntSchool" maxlength="80"></div>
+        </div>
+        <label for="ntCoach">Your name, as students will see it</label><input type="text" id="ntCoach" maxlength="60" required>
+        <button class="btn pri" type="submit" id="ntGo">Make the team</button>
+        <button class="btn lnk" type="button" id="ntCancel">Cancel</button>
+        <div class="msg" id="ntMsg" role="status"></div>
+      </form>
+
+      <div id="team" hidden>
+        <div class="bar">
+          <label for="pick" class="dim" style="margin:0;font-weight:600">Show</label>
+          <select id="pick"></select>
+          <span class="sp"></span>
+          <button class="btn" type="button" id="refresh">Refresh</button>
+          <button class="btn" type="button" id="csv">Download CSV</button>
+          <button class="btn lnk danger" type="button" id="del">Delete team</button>
+        </div>
+        <div class="facts" id="facts"></div>
+        <div id="roster"></div>
+        <div class="topics" id="topics"></div>
+      </div>
+      <p class="msg" id="err" role="alert"></p>
+    </section>
+  </div>
+</main>
+<footer class="band"><div class="wrap">
+  <p>Totals come from each student's own practice on UIL Practice and update a minute or so after they practice. Accuracy counts only questions they answered, not ones they skipped.</p>
+  <p><a href="../">UIL Practice</a> · <a href="https://knovay.com/privacy.html">Privacy</a> · Part of the Knovay learning labs</p>
+</div></footer>
+<script src="../knovay/uil-sync-core.js" defer></script>
+<script src="../knovay/uil-labs.js" defer></script>
+<script type="module" src="../knovay/uil-firebase.js"></script>
+<script type="module" src="../knovay/uil-sync.js"></script>
+<script type="module">
+import { db } from "../knovay/uil-firebase.js";
+import { doc, getDoc, setDoc, getDocs, deleteDoc, collection, query, where, runTransaction, arrayUnion }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const CONTESTS = [{"k": "ns", "name": "Number Sense", "short": "Number Sense", "path": "number-sense"}, {"k": "ca", "name": "Calculator Applications", "short": "Calculator", "path": "calculator-applications"}, {"k": "ma", "name": "Mathematics", "short": "Math", "path": "mathematics"}, {"k": "sc", "name": "Science", "short": "Science", "path": "science"}, {"k": "cs", "name": "Computer Science", "short": "CS", "path": "computer-science"}, {"k": "ac", "name": "Accounting", "short": "Accounting", "path": "accounting"}, {"k": "sv", "name": "Spelling & Vocabulary", "short": "Spelling", "path": "spelling-vocabulary"}, {"k": "lc", "name": "Literary Criticism", "short": "Lit Crit", "path": "literary-criticism"}, {"k": "ss", "name": "Social Studies", "short": "Social Studies", "path": "social-studies"}, {"k": "ci", "name": "Current Issues & Events", "short": "Current Issues", "path": "current-issues-events"}, {"k": "ce", "name": "Copy Editing", "short": "Copy Editing", "path": "copy-editing"}];          // [{k, name, short, path}]
+const TOPICS = {"ns": ["Arithmetic & mental math", "Powers & roots", "Fractions & decimals", "Functions & coordinate geometry", "Number bases", "Polynomials & roots", "Sequences & series", "Unit & money conversions", "Remainders & modular arithmetic", "Percents", "Number theory", "Algebra & equations", "Counting, probability & sets", "Repeating decimals", "Calculus", "Geometry", "Exponents & logs", "Trig & polar", "Statistics", "Complex numbers", "Roman numerals", "Matrices & determinants"], "ca": ["Arithmetic & powers", "Roots", "Logs & exponentials", "Trig functions", "Basic arithmetic in words", "Money, percent & interest", "Unit conversions & rates", "Motion, physics & science", "Measurement & shapes", "Statistics & data", "Equations & roots", "Calculus: slopes, areas & optimization", "Matrices & determinants", "Counting & integers", "Area", "Volume", "Surface area", "Lengths & perimeter", "Unknown marked in the drawing", "Angles", "Graphs & curves"], "ma": ["Algebra & functions", "Geometry", "Trigonometry", "Conics & polar", "Sequences & series", "Number theory", "Probability & counting", "Statistics", "Calculus", "Applied & consumer math"], "sc": ["Cell structure & function", "Biochemistry & enzymes", "Cellular respiration & photosynthesis", "Cell division", "Genetics & inheritance", "Molecular biology & biotechnology", "Evolution & population genetics", "Classification & diversity", "Ecology", "Anatomy & physiology", "Microbiology & disease", "General biology", "Atomic structure & periodicity", "Bonding & molecular structure", "Nomenclature & formulas", "Stoichiometry & reactions", "Gases", "Thermochemistry & thermodynamics", "Solutions & solubility", "Acids & bases", "Equilibrium", "Kinetics", "Electrochemistry & redox", "General chemistry", "Directed reading (P1–P3)", "Astronomy", "Measurement, units & sig figs", "Kinematics", "Forces", "Work, energy & momentum", "Circular & rotational motion", "Waves, sound & oscillation", "Thermodynamics & fluids", "DC circuits", "Electric fields & potential", "Magnetic fields & forces", "Induction, EM waves & AC", "Optics", "Modern & quantum physics", "Nuclear & particle physics"], "cs": ["Arithmetic & operators", "Data types & casting", "Conditionals & switch", "Loops", "Strings & characters", "Math class", "Output formatting", "Scanner & input", "Exceptions & errors", "Java language & API facts", "Arrays", "Lists & collections", "Maps & sets", "Stacks & queues", "Classes & inheritance", "Lambdas & streams", "Recursion", "Regular expressions", "Number systems & bases", "Bitwise operators", "Boolean logic", "Big-O & algorithms", "Trees", "Graphs", "Prefix/postfix expressions"], "ac": ["Accounting equation & transaction analysis", "Debits, credits & normal balances", "Account classification", "Special journals & subsidiary ledgers", "Work sheet & trial balance", "Adjusting entries & accruals/deferrals", "Closing entries", "Financial statements & owner’s equity", "Purchases, sales & discounts", "Cost of merchandise sold & gross profit", "Inventory costing", "Plant assets & depreciation", "Uncollectible accounts", "Notes & interest", "Bank reconciliation & checks", "Petty cash", "Payroll & payroll taxes", "Partnerships", "Corporations, stock & dividends", "Ratios, analysis & cash flow", "Accounting concepts, principles & ethics"], "sv": ["Part II words", "Tiebreaker words", "Capital letters", "Accent marks", "Spaces, hyphens and apostrophes", "Alternate spellings", "Outside words", "Wrong letters", "Doubled or single letters", "Spaces, hyphens and apostrophes", "Capitals and accents", "Words in context", "Meanings, synonyms and antonyms", "Origins and roots", "People, places and names"], "lc": ["Prize winners", "Authors and works", "Periods and movements", "Criticism and theory", "Verse: meter, rhyme and stanza", "Genres and forms", "Terms and devices", "Death of a Salesman", "Heart of Darkness", "Wordsworth's poems", "The Tragedy of Macbeth", "The Great Gatsby", "Browning's poems", "Our Town", "Frankenstein", "Shakespeare's sonnets", "The Glass Menagerie", "Silas Marner", "Yeats's poems", "Much Ado about Nothing", "The Sketch Book of Geoffrey Crayon", "Dickinson's poems", "The Iceman Cometh", "To Kill a Mockingbird", "Shakespeare's sonnets", "Meter and rhythm", "Rhyme and sound", "Form and structure", "Figures of speech", "Meaning, tone and theme"], "ss": ["The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire", "Nuclear Folly", "A Magnificent Catastrophe", "His Majesty’s Opponent", "New World Coming", "Rome 1960", "Honor in the Dust", "The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire"], "ci": ["War and conflict", "International", "Domestic", "Economics", "Science, technology and environment", "Education, awards, media and deaths", "Texas", "2025–26", "2024–25", "2023–24", "2022–23", "2021–22", "2020–21"], "ce": ["Numbers & measurements", "Dates & times", "Abbreviations & acronyms", "Capitalization", "Titles of people", "Spelling", "Commonly confused words", "Grammar & usage", "Hyphens & compound words", "Punctuation", "Sentence structure", "Wordiness & clarity", "Places & geography", "Inclusive & precise language", "Brands, titles of works & names"]};              // {k: [topic names]}
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const NAME = Object.fromEntries(CONTESTS.map(c => [c.k, c.name])), SHORTN = Object.fromEntries(CONTESTS.map(c => [c.k, c.short]));
+const pctOf = (r, a) => a ? Math.round(100 * r / a) : null;
+const pctHTML = (r, a) => { const p = pctOf(r, a); return p === null ? '<span class="dim">–</span>' : `<span class="pct${p >= 70 ? ' ok' : ''}">${p}%</span>`; };
+const LEVEL = {IA: 'Invitational A', IB: 'Invitational B', A: 'Invitational A', B: 'Invitational B', D: 'District', R: 'Region', S: 'State'};
+function testName(k){ const m = /^(\d{2})(IA|IB|A|B|D|R|S)$/.exec(k) || /^(IA|IB|A|B|D|R|S)(\d{2})$/.exec(k);
+  if (!m) return k; const [y, l] = /^\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]]; return `20${y} ${LEVEL[l]}`; }
+function ago(t){ if (!t) return 'not yet'; const s = (Date.now() - t) / 1000;
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  if (s < 86400 * 14) return Math.round(s / 86400) + (Math.round(s / 86400) === 1 ? ' day ago' : ' days ago');
+  return new Date(t).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); }
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const spaced = c => c.slice(0, 3) + ' ' + c.slice(3);
+
+let user = null, teams = [], cur = null, members = [], pick = 'all', open = null;
+function fail(e, what){
+  const denied = e && e.code === 'permission-denied';
+  $('#err').textContent = denied ? `Teams aren't switched on for this site yet, so ${what} didn't work. (For the site owner: add the team rules in Firebase.)`
+    : `Couldn't ${what}. Check your connection and try again.`;
+}
+function show(id, on){ $(id).hidden = !on; }
+
+async function loadTeams(){
+  $('#err').textContent = '';
+  try { const qs = await getDocs(query(collection(db, 'uilTeams'), where('coach', '==', user.uid)));
+    teams = qs.docs.map(d => ({code: d.id, ...d.data()})).sort((a, b) => (b.created || 0) - (a.created || 0)); }
+  catch (e) { teams = []; fail(e, 'loading your teams'); }
+  cur = (cur && teams.find(t => t.code === cur.code)) || teams[0] || null;   // always the full team record
+  drawTeams();
+  if (cur) await loadMembers(); else { show('#team', false); show('#codecard', false); show('#newteam', true); }
+}
+function drawTeams(){
+  $('#teams').innerHTML = (teams.length ? '<span class="dim" style="font-weight:600">Your teams</span>' : '')
+    + teams.map(t => `<button type="button" class="t" data-c="${esc(t.code)}" aria-pressed="${cur && cur.code === t.code}">${esc(t.name)}</button>`).join('')
+    + `<button type="button" class="btn lnk" id="newBtn">${teams.length ? 'Make another team' : ''}</button>`;
+  $('#newBtn').hidden = !teams.length;
+}
+async function loadMembers(){
+  show('#newteam', false); show('#team', true);
+  $('#ccName').textContent = cur.name; $('#ccCode').textContent = spaced(cur.code); show('#codecard', true);
+  $('#roster').innerHTML = '<p class="dim">Loading the roster…</p>'; $('#topics').innerHTML = ''; $('#facts').innerHTML = '';
+  try { const qs = await getDocs(collection(db, 'uilTeams', cur.code, 'members'));
+    members = qs.docs.map(d => ({uid: d.id, ...d.data()})).map(m => ({...m, c: m.c || {}}))
+      .sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, {sensitivity: 'base'})); }
+  catch (e) { members = []; fail(e, 'loading the roster'); }
+  drawTeam();
+}
+const lastOf = m => Math.max(0, ...Object.values(m.c).map(x => x.at || 0));
+const totOf = (m, k) => k === 'all' ? Object.values(m.c).reduce((s, x) => [s[0] + (x.a || 0), s[1] + (x.r || 0)], [0, 0]) : [m.c[k]?.a || 0, m.c[k]?.r || 0];
+function weakest(m, k, n = 3){
+  const t = (m.c[k] && m.c[k].t) || {}, names = TOPICS[k] || [];
+  return Object.entries(t).filter(([, v]) => v[0] >= 5).map(([i, v]) => ({name: names[i] || 'Topic ' + (+i + 1), a: v[0], p: pctOf(v[1], v[0])}))
+    .sort((x, y) => x.p - y.p || y.a - x.a).slice(0, n);
+}
+function drawTeam(){
+  const used = CONTESTS.filter(c => members.some(m => m.c[c.k] && m.c[c.k].a));
+  $('#pick').innerHTML = `<option value="all">All contests</option>` + CONTESTS.map(c => `<option value="${c.k}"${used.includes(c) ? '' : ' class="dim"'}>${esc(c.name)}${used.includes(c) ? '' : ' (no practice yet)'}</option>`).join('');
+  $('#pick').value = pick;
+  const week = Date.now() - 7 * 86400000;
+  const tot = members.reduce((s, m) => { const [a, r] = totOf(m, pick); return [s[0] + a, s[1] + r]; }, [0, 0]);
+  $('#facts').innerHTML = `<span><b>${members.length}</b>${members.length === 1 ? 'student' : 'students'}</span>`
+    + `<span><b>${members.filter(m => lastOf(m) > week && (pick === 'all' || (m.c[pick] && m.c[pick].at > week))).length}</b>practiced in the last 7 days</span>`
+    + `<span><b>${tot[0].toLocaleString()}</b>questions answered${pick === 'all' ? '' : ' in ' + esc(NAME[pick])}</span>`
+    + (tot[0] ? `<span><b>${pctOf(tot[1], tot[0])}%</b>right</span>` : '');
+  if (!members.length) {
+    $('#roster').innerHTML = `<div class="empty"><b>No students yet.</b> Give them the code <b>${esc(spaced(cur.code))}</b>. On UIL Practice they sign in, open the account menu at the top right and choose <b>Join a team</b>.</div>`;
+    $('#topics').innerHTML = ''; return;
+  }
+  const all = pick === 'all';
+  const head = all
+    ? `<tr><th scope="col">Student</th><th scope="col">Last practiced</th><th scope="col" class="num">Answered</th><th scope="col">Right</th>${used.map(c => `<th scope="col">${esc(c.short)}</th>`).join('')}</tr>`
+    : `<tr><th scope="col">Student</th><th scope="col">Last practiced</th><th scope="col" class="num">Answered</th><th scope="col">Right</th><th scope="col" class="num">To retry</th><th scope="col">Weakest topics (5+ answered)</th><th scope="col">Past tests</th></tr>`;
+  const cols = all ? 4 + used.length : 7;
+  const rows = members.map(m => {
+    const [a, r] = totOf(m, pick), x = m.c[pick] || {};
+    const last = all ? lastOf(m) : (x.at || 0);
+    let cells;
+    if (all) cells = used.map(c => { const y = m.c[c.k]; return `<td class="mini">${y && y.a ? `<span class="n">${y.a}</span>${pctHTML(y.r, y.a)}` : '<span class="dim">–</span>'}</td>`; }).join('');
+    else { const w = weakest(m, pick), mk = Object.values(x.mk || {});
+      cells = `<td class="num">${x.m ?? '–'}</td><td><div class="weak">${w.length ? w.map(t => `<span>${esc(t.name)} ${t.p}%</span>`).join('') : '<span class="dim" style="background:none;padding:0">–</span>'}</div></td>`
+        + `<td>${mk.length ? `${mk.length} taken, best ${Math.max(...mk)}` : '<span class="dim">–</span>'}</td>`; }
+    const isOpen = open === m.uid;
+    return `<tr class="st" data-u="${esc(m.uid)}" aria-expanded="${isOpen}"><td class="who"><button type="button" aria-expanded="${isOpen}">${esc(m.name || 'Unnamed student')}</button></td><td>${esc(ago(last))}</td><td class="num">${a.toLocaleString()}</td><td>${pctHTML(r, a)}</td>${cells}</tr>`
+      + (isOpen ? `<tr class="detail"><td colspan="${cols}">${detail(m)}</td></tr>` : '');
+  }).join('');
+  $('#roster').innerHTML = `<div class="sheet"><table class="book"><caption class="dim" style="text-align:left;padding:8px 12px;caption-side:bottom;font-size:13px">Select a student for their topics and past tests.</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+  drawTopics();
+}
+function detail(m){
+  const ks = CONTESTS.filter(c => m.c[c.k] && (m.c[c.k].a || Object.keys(m.c[c.k].mk || {}).length));
+  const cards = ks.map(c => { const x = m.c[c.k], names = TOPICS[c.k] || [];
+    const tps = Object.entries(x.t || {}).map(([i, v]) => ({n: names[i] || 'Topic ' + (+i + 1), a: v[0], p: pctOf(v[1], v[0])})).sort((p, q) => p.p - q.p || q.a - p.a);
+    const mk = Object.entries(x.mk || {}).sort((p, q) => q[1] - p[1]);
+    return `<div class="card"><h4>${esc(c.name)}</h4><p class="line">${x.a.toLocaleString()} answered · ${pctOf(x.r, x.a) ?? '–'}% right · ${x.m || 0} to retry · ${esc(ago(x.at))}</p>`
+      + (tps.length ? `<div class="tb">${tps.map(t => `<span>${esc(t.n)}</span><span class="b" aria-hidden="true"><i class="${t.p < 60 && t.a >= 5 ? 'low' : ''}" style="width:${t.p}%"></i></span><span class="v">${t.p}% <span class="dim">/${t.a}</span></span>`).join('')}</div>` : '')
+      + (mk.length ? `<p class="line" style="margin:10px 0 0">Past tests: ${mk.slice(0, 4).map(([k, v]) => `${esc(testName(k))} <b>${v}</b>`).join(' · ')}${mk.length > 4 ? ` and ${mk.length - 4} more` : ''}</p>` : '')
+      + '</div>'; }).join('');
+  return (cards ? `<div class="cards">${cards}</div>` : `<p class="dim">${esc(m.name)} joined ${esc(ago(m.joined))} and hasn't practiced since.</p>`)
+    + `<div class="remove"><button type="button" class="btn lnk danger" data-rm="${esc(m.uid)}">Remove ${esc(m.name || 'this student')} from the team</button></div>`;
+}
+function drawTopics(){
+  if (pick === 'all') { $('#topics').innerHTML = ''; return; }
+  const names = TOPICS[pick] || [], agg = {};
+  members.forEach(m => { const t = (m.c[pick] && m.c[pick].t) || {};
+    for (const [i, v] of Object.entries(t)) { const g = agg[i] ||= {a: 0, r: 0, who: 0, low: []}; g.a += v[0]; g.r += v[1]; g.who++;
+      if (v[0] >= 5 && pctOf(v[1], v[0]) < 60) g.low.push(`${m.name} ${pctOf(v[1], v[0])}%`); } });
+  const rows = Object.entries(agg).map(([i, g]) => ({n: names[i] || 'Topic ' + (+i + 1), ...g, p: pctOf(g.r, g.a)})).sort((x, y) => (x.a < 5) - (y.a < 5) || x.p - y.p || y.a - x.a);
+  if (!rows.length) { $('#topics').innerHTML = ''; return; }
+  $('#topics').innerHTML = `<h2>${esc(NAME[pick])} topics, weakest first</h2><div class="sheet"><table class="book tb2"><thead><tr><th scope="col">Topic</th><th scope="col">Team accuracy</th><th scope="col" class="num">Answered</th><th scope="col" class="num">Students</th><th scope="col">Below 60% (5+ answered)</th></tr></thead><tbody>`
+    + rows.map(g => `<tr><td>${esc(g.n)}</td><td class="mini"><span class="b" aria-hidden="true"><i class="${g.p < 60 ? 'low' : ''}" style="width:${g.p}%"></i></span>${g.p}%</td><td class="num">${g.a.toLocaleString()}</td><td class="num">${g.who}</td><td>${g.low.length ? esc(g.low.join(', ')) : '<span class="dim">–</span>'}</td></tr>`).join('')
+    + `</tbody></table></div><p class="note">Topics with fewer than 5 answers across the team come last: too few to tell.</p>`;
+}
+
+// ---------- actions
+$('#signIn').onclick = () => window.KVAccount && window.KVAccount.signIn();
+$('#teams').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'newBtn') { show('#newteam', true); show('#team', false); show('#codecard', false); $('#ntName').focus(); return; }
+  cur = teams.find(t => t.code === b.dataset.c); open = null; pick = 'all'; drawTeams(); loadMembers();
+};
+$('#ntCancel').onclick = () => { if (cur) { show('#newteam', false); show('#team', true); show('#codecard', true); } };
+$('#newteam').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#ntName').value.trim(), school = $('#ntSchool').value.trim(), coachName = $('#ntCoach').value.trim();
+  if (!name || !coachName) { $('#ntMsg').textContent = 'Type a team name and your name.'; return; }
+  $('#ntGo').disabled = true; $('#ntMsg').textContent = '';
+  try {
+    let code = null;
+    for (let tries = 0; tries < 6 && !code; tries++) {
+      const c = Array.from(crypto.getRandomValues(new Uint32Array(6)), v => CODE_CHARS[v % CODE_CHARS.length]).join('');
+      await runTransaction(db, async tx => { const s = await tx.get(doc(db, 'uilTeams', c)); if (s.exists()) return;
+        tx.set(doc(db, 'uilTeams', c), {name, school, coach: user.uid, coachName, created: Date.now(), blocked: []}); code = c; });
+    }
+    if (!code) throw new Error('no code');
+    $('#newteam').reset(); $('#ntCoach').value = coachName;
+    cur = {code}; await loadTeams();
+  } catch (err) { fail(err, 'making the team'); }
+  finally { $('#ntGo').disabled = false; }
+};
+$('#pick').onchange = () => { pick = $('#pick').value; drawTeam(); };
+$('#refresh').onclick = () => loadMembers();
+$('#ccCopy').onclick = async () => { try { await navigator.clipboard.writeText(cur.code); $('#ccCopy').textContent = 'Copied'; setTimeout(() => $('#ccCopy').textContent = 'Copy the code', 1500); } catch (e) {} };
+$('#roster').onclick = async e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) {
+    if (!rm.dataset.sure) { rm.dataset.sure = '1'; rm.textContent = 'Remove them? They can’t rejoin with this code. Select again to remove.'; return; }
+    rm.disabled = true;
+    try { await setDoc(doc(db, 'uilTeams', cur.code), {blocked: arrayUnion(rm.dataset.rm)}, {merge: true});
+      await deleteDoc(doc(db, 'uilTeams', cur.code, 'members', rm.dataset.rm)); open = null; await loadMembers(); }
+    catch (err) { fail(err, 'removing the student'); rm.disabled = false; }
+    return;
+  }
+  const tr = e.target.closest('tr.st'); if (!tr) return;
+  open = open === tr.dataset.u ? null : tr.dataset.u; drawTeam();
+  const again = document.querySelector(`tr.st[data-u="${CSS.escape(tr.dataset.u)}"] button`); if (again) again.focus();
+};
+$('#csv').onclick = () => {
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Student', 'Last practiced', ...CONTESTS.flatMap(c => [`${c.name} answered`, `${c.name} right`, `${c.name} accuracy`])].map(q).join(',')];
+  members.forEach(m => lines.push([m.name, lastOf(m) ? new Date(lastOf(m)).toISOString().slice(0, 10) : '',
+    ...CONTESTS.flatMap(c => { const x = m.c[c.k]; return x && x.a ? [x.a, x.r, pctOf(x.r, x.a) + '%'] : ['', '', '']; })].map(q).join(',')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv'}));
+  a.download = `${cur.name.replace(/[^\w\- ]+/g, '').trim() || 'team'} - UIL Practice.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#del').onclick = async () => {
+  const b = $('#del');
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = `Delete ${cur.name} and its roster? Select again to delete.`; return; }
+  b.disabled = true;
+  try { for (const m of members) await deleteDoc(doc(db, 'uilTeams', cur.code, 'members', m.uid));
+    await deleteDoc(doc(db, 'uilTeams', cur.code)); cur = null; await loadTeams(); }
+  catch (err) { fail(err, 'deleting the team'); }
+  finally { b.disabled = false; delete b.dataset.sure; b.textContent = 'Delete team'; }
+};
+
+function onUser(u){
+  user = u; show('#loading', false);
+  show('#out', !u); show('#in', !!u);
+  if (!u) { show('#codecard', false); return; }
+  if (!$('#ntCoach').value) $('#ntCoach').value = u.displayName || '';
+  loadTeams();
+}
+const wait = setInterval(() => { if (window.KVAccount) { clearInterval(wait); window.KVAccount.onChange(onUser); } }, 50);
+setTimeout(() => { if (!window.KVAccount) { clearInterval(wait); $('#loading').textContent = 'Sign-in couldn’t load. Check your connection and reload the page.'; } }, 15000);
+</script>
+</body>
+</html>

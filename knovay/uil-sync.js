@@ -15,14 +15,17 @@ import { app, db } from "./uil-firebase.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
          sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { doc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, runTransaction, getDoc, setDoc, deleteDoc, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 var K = window.KVSync;
 var ALL = K ? K.ALL : [], OWN = K ? K.OWN : null, HUB = !OWN;
 var uid = null, user = null, authKnown = false;
 var auth = null;
 try { if (K && app) auth = getAuth(app); } catch (e) {}
-var state = { busy: false, last: 0, error: "", pendingPull: false };
+var state = { busy: false, last: 0, error: "", pendingPull: false, teams: {}, at: {}, notice: "" };
+// short contest keys, as the coach view uses them
+var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "acct-practice-v1": "ac",
+  "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce" };
 var timer = null;
 function pending(){ return uid ? ALL.some(function(k){ return K.journal(k, uid).e.length; }) : false; }
 function schedule(){ clearTimeout(timer); timer = setTimeout(function(){ sync(null); }, 2500); render(); }
@@ -45,7 +48,7 @@ async function unpack(v){
 
 /* send every journal (all entries, so a tab closed before it sent is caught up too);
    returns {entry: the account's copy} for the entries `want` lists, or null if it failed */
-async function sync(want){
+async function sync(want, quiet){
   if (!uid || !db) return null;
   var me = uid, DEV = K.dev();
   var keys = ALL.filter(function(k){ return K.journal(k, me).e.length || (want && want.indexOf(k) >= 0); });
@@ -55,13 +58,14 @@ async function sync(want){
   try {
     await runTransaction(db, async function(tx){
       var ref = doc(db, "users", me), snap = await tx.get(ref);
-      var cloud = (snap.exists() && snap.data().uilSync) || {}, write = {};
+      var data = snap.exists() ? snap.data() : {}, cloud = data.uilSync || {}, write = {};
+      state.teams = Object.assign({}, data.uilTeams || {});
       sent = {}; out = {};
       for (var i = 0; i < keys.length; i++) {
         var k = keys[i], j = K.journal(k, me), c = cloud[k] || {}, seen = (c.dev && c.dev[DEV]) || 0;
         var m = await unpack(c.d), fresh = j.e.filter(function(e){ return e.s > seen; });
         fresh.forEach(function(e){ m = K.apply(m, e.d); });
-        out[k] = m; sent[k] = j.seq || 0;
+        out[k] = m; sent[k] = j.seq || 0; state.at[k] = fresh.length ? Date.now() : (c.at || 0);
         if (fresh.length) { var dv = Object.assign({}, c.dev || {}); dv[DEV] = j.seq; write[k] = { d: await pack(m), dev: dv, at: Date.now() }; }
       }
       if (Object.keys(write).length) tx.set(ref, { uilSync: write }, { merge: true });
@@ -69,11 +73,68 @@ async function sync(want){
     // the account has everything up to `sent`: drop those journal entries
     for (var k in sent) { var j = K.journal(k, me); j.e = j.e.filter(function(e){ return e.s > sent[k]; }); K.lset("kv-sync-j:" + me + ":" + k, JSON.stringify(j)); }
     state.last = Date.now(); K.lset("kv-sync-last:" + me, String(state.last));
+    if (!quiet && Object.keys(state.teams).length) shareTeams(false);
     return out;
   } catch (e) {
     state.error = (e && e.code === "permission-denied") ? "Your account refused the save (database rules)." : "Couldn't reach your account. Your progress is kept here and will be saved later.";
     return null;
   } finally { state.busy = false; render(); }
+}
+
+/* ---------- teams: the summary a student shares with each team's coach ---------- */
+// per contest: answered and right (overall and by topic number), retry-list length, best past-test scores, last practiced.
+// Never essays, drafts, settings or individual answers.
+function summarize(k, m){
+  var n = Array.isArray(m.n) ? m.n : null, a = 0, r = 0, j;
+  if (n) { if (k === "ce-practice-v1") { a = (+n[0] || 0) + (+n[2] || 0); r = (+n[1] || 0) + (+n[3] || 0); } else { a = +n[0] || 0; r = +n[1] || 0; } }
+  else for (j in m.t || {}) { a += +m.t[j][0] || 0; r += +m.t[j][1] || 0; }
+  var t = {}, mk = {};
+  for (j in m.t || {}) if (Array.isArray(m.t[j]) && +m.t[j][0]) t[j] = [+m.t[j][0] || 0, +m.t[j][1] || 0];
+  for (j in m.mk || {}) if (typeof m.mk[j] === "number") mk[j] = m.mk[j];
+  if (!a && !Object.keys(mk).length) return null;
+  return { a: a, r: r, m: Array.isArray(m.missed) ? m.missed.length : 0, t: t, mk: mk, at: state.at[k] || 0 };
+}
+var lastShare = 0, sharing = false, shareTimer = null;
+async function shareTeams(force){
+  if (!uid || !db || sharing || !Object.keys(state.teams).length) return;
+  var wait = 45000 - (Date.now() - lastShare);
+  if (!force && wait > 0) { clearTimeout(shareTimer); shareTimer = setTimeout(function(){ shareTeams(true); }, wait); return; }
+  sharing = true;
+  try {
+    var got = await sync(ALL, true);
+    if (!got) return;
+    var c = {};
+    ALL.forEach(function(k){ var x = summarize(k, got[k] || {}); if (x) c[SHORT[k]] = x; });
+    var codes = Object.keys(state.teams);
+    for (var i = 0; i < codes.length; i++) {
+      var code = codes[i], tm = state.teams[code];
+      try { await setDoc(doc(db, "uilTeams", code, "members", uid), { name: tm.as || "", joined: tm.joined || Date.now(), updated: Date.now(), c: c }); }
+      catch (e) { if (e && (e.code === "permission-denied" || e.code === "not-found")) await dropTeam(code, true); }
+    }
+    lastShare = Date.now();
+  } finally { sharing = false; render(); }
+}
+function cleanCode(v){ return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+async function findTeam(code){
+  var snap = await getDoc(doc(db, "uilTeams", code));
+  return snap.exists() ? snap.data() : null;
+}
+async function joinTeam(code, as, team){
+  var now = Date.now();
+  await setDoc(doc(db, "uilTeams", code, "members", uid), { name: as, joined: now, updated: now, c: {} });
+  var entry = {}; entry[code] = { team: team.name || code, as: as, joined: now };
+  await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true });
+  state.teams[code] = entry[code];
+  await shareTeams(true);
+}
+async function dropTeam(code, removed){
+  var name = (state.teams[code] && state.teams[code].team) || code;
+  if (!removed) { try { await deleteDoc(doc(db, "uilTeams", code, "members", uid)); } catch (e) {} }
+  var entry = {}; entry[code] = deleteField();
+  try { await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true }); } catch (e) {}
+  delete state.teams[code];
+  state.notice = removed ? "You're no longer on the team " + name + "." : "You left " + name + ".";
+  render();
 }
 
 function onHome(){ var v = document.body && document.body.dataset.v; return !v || v === "home"; }
@@ -97,8 +158,15 @@ async function pull(){
   } else { state.pendingPull = true; render(); }
 }
 
+var listeners = [];
+window.KVAccount = {
+  get user(){ return user; }, get known(){ return authKnown; }, db: db,
+  signIn: function(){ openSign(); },
+  onChange: function(f){ listeners.push(f); if (authKnown) f(user); }
+};
 if (auth) onAuthStateChanged(auth, async function(u){
   authKnown = true; user = u; uid = u ? u.uid : null;
+  listeners.forEach(function(f){ try { f(u); } catch (e) {} });
   if (uid && K.uid() !== uid) K.link(uid);           // first sign-in on this browser
   if (uid) state.last = +K.lget("kv-sync-last:" + uid) || 0;
   render();
@@ -141,6 +209,14 @@ function css(){
     + "#kv-sign .msg{min-height:18px;font-size:13px;color:#b42318;margin:8px 0 0}#kv-sign .msg.ok{color:#1e7a3c}"
     + "#kv-sign .x{float:right;background:none;border:0;font-size:22px;line-height:1;color:#6b7280;cursor:pointer;margin:-6px -6px 0 0;padding:6px}"
     + "#kv-sign .fine{font-size:12px;color:#6b7280;margin:14px 0 0}#kv-sign .fine a{color:inherit}"
+    + ".kv-tm{border-top:1px solid #eceef1;border-bottom:1px solid #eceef1;margin:6px 0 8px;padding:6px 0}"
+    + ".kv-tm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;font-size:13.5px}.kv-tm-row small{color:#6b7280}"
+    + ".kv-menu .kv-leave{width:auto;display:inline-block;border:1px solid #c9ccd3;border-radius:999px;padding:6px 11px;font-size:12.5px;flex:none}"
+    + ".kv-menu a.kv-mlink{display:block;padding:9px 10px;border-radius:9px;color:#1a1a1a!important;font-weight:600;text-decoration:none}.kv-mlink:hover{background:#f2f2f4}"
+    + ".kv-notice{margin:2px 10px 6px;color:#1e5a32}"
+    + "#kv-sign .team{border:2px solid #141518;border-radius:10px;padding:12px 14px;margin:0 0 14px;background:#fff8d6}#kv-sign .team b{font-size:17px}"
+    + "#kv-sign .share{font-size:13px;color:#374151;background:#f4f5f7;border-radius:10px;padding:10px 12px;margin:0 0 14px}"
+    + "#kv-code{text-transform:uppercase;letter-spacing:.18em;font-weight:700}"
     + "body[data-v=exam] .kv-acct{display:none!important}"
     + "@media(max-width:600px){.kv-acct-btn .lg{display:none}.kv-acct{margin-left:10px}}";
   document.head.appendChild(s);
@@ -169,16 +245,30 @@ function render(){
     + '<div class="kv-menu" role="menu"' + (open ? "" : " hidden") + '><div class="em">' + esc(user.email || name) + '</div>'
     + '<div class="st' + (state.error ? " err" : "") + '">' + (state.error ? esc(state.error) : (state.busy || pend) ? "Saving to your account…" : "Progress saved to your account " + ago(state.last) + ".") + '</div>'
     + (state.pendingPull ? '<button type="button" role="menuitem" data-a="reload">Load progress from your other devices</button><div class="note">Opens this page again. Do it when you aren\'t in the middle of a set.</div>' : "")
+    + teamsHTML()
     + '<button type="button" role="menuitem" data-a="now">Sync now</button>'
     + '<button type="button" role="menuitem" data-a="out">Sign out</button><div class="note">Signing out removes your progress from this browser. It stays in your account.</div></div>';
   menu = box.querySelector(".kv-menu");
+}
+function teamsHTML(){
+  var codes = Object.keys(state.teams), h = '<div class="kv-tm">';
+  if (state.notice) h += '<div class="note kv-notice">' + esc(state.notice) + '</div>';
+  codes.forEach(function(c){ var t = state.teams[c];
+    h += '<div class="kv-tm-row"><span><b>' + esc(t.team || c) + '</b><br><small>Your coach sees your totals as ' + esc(t.as || "") + '</small></span><button type="button" class="kv-leave" data-a="leave" data-c="' + esc(c) + '">Leave</button></div>'; });
+  h += '<button type="button" role="menuitem" data-a="join">' + (codes.length ? "Join another team" : "Join a team") + '</button>'
+    + '<a class="kv-mlink" role="menuitem" href="/coach/">Coach view (for coaches)</a></div>';
+  return h;
 }
 async function onClick(e){
   var b = e.target.closest("button[data-a]"); if (!b) return;
   var a = b.dataset.a;
   if (a === "sign") return openSign();
   if (a === "menu") { if (menu) { menu.hidden = !menu.hidden; b.setAttribute("aria-expanded", String(!menu.hidden)); } return; }
-  if (a === "now") { await pull(); if (menu) menu.hidden = false; return; }
+  if (a === "now") { await pull(); await shareTeams(true); if (menu) menu.hidden = false; return; }
+  if (a === "join") { openJoin(); return; }
+  if (a === "leave") { var c = b.dataset.c, t = state.teams[c];
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Leave " + ((t && t.team) || c) + "?"; return; }
+    b.disabled = true; await dropTeam(c, false); if (menu) menu.hidden = false; return; }
   if (a === "reload") { location.reload(); return; }
   if (a === "out") {
     b.disabled = true; b.textContent = "Saving your progress first…";
@@ -235,6 +325,42 @@ function drawSign(msg, ok){
     go.disabled = true;
     (make ? createUserWithEmailAndPassword(auth, em, pw) : signInWithEmailAndPassword(auth, em, pw))
       .then(closeSign).catch(function(err){ drawSign(why(err)); var e2 = dlg.querySelector("#kv-em"); e2.value = em; });
+  };
+}
+function openJoin(){
+  if (menu) menu.hidden = true;
+  openSign(); drawJoin();
+}
+function drawJoin(found, msg){
+  var name = (user && (user.displayName || "")) || "";
+  dlg.innerHTML = '<div class="card"><button type="button" class="x" aria-label="Close">&times;</button>'
+    + '<h3 id="kv-sign-h">Join your team</h3>'
+    + (found ? '<div class="team"><b>' + esc(found.t.name) + '</b><br>' + (found.t.school ? esc(found.t.school) + ' · ' : '') + 'Coach: ' + esc(found.t.coachName || "your coach") + '</div>'
+      : '<p>Your coach gives you a six-letter team code.</p>')
+    + '<form novalidate>' + (found ? '' : '<label for="kv-code">Team code</label><input id="kv-code" autocomplete="off" spellcheck="false" maxlength="9" required>')
+    + '<label for="kv-as">Your name, as your coach will see it</label><input id="kv-as" autocomplete="name" maxlength="60" required value="' + esc(found ? found.as : name) + '">'
+    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores and when you last practiced. Not your essays, drafts or individual answers. You can leave the team at any time from this menu.</div>'
+    + '<button class="go" type="submit">' + (found ? "Join " + esc(found.t.name) : "Find my team") + '</button></form>'
+    + '<div class="msg" role="status">' + (msg ? esc(msg) : "") + '</div></div>';
+  dlg.querySelector(".x").onclick = closeSign;
+  setTimeout(function(){ var f = dlg.querySelector(found ? "#kv-as" : "#kv-code"); if (f) f.focus(); }, 0);
+  dlg.querySelector("form").onsubmit = async function(ev){
+    ev.preventDefault();
+    var go = dlg.querySelector(".go"), as = dlg.querySelector("#kv-as").value.trim().slice(0, 60);
+    if (!as && found) return drawJoin(found, "Type your name so your coach knows who you are.");
+    go.disabled = true;
+    if (!found) {
+      var code = cleanCode(dlg.querySelector("#kv-code").value);
+      if (code.length !== 6) { go.disabled = false; return drawJoin(null, "A team code has six letters and numbers."); }
+      if (state.teams[code]) return drawJoin(null, "You're already on that team.");
+      try { var t = await findTeam(code); }
+      catch (err) { return drawJoin(null, err && err.code === "permission-denied" ? "Teams aren't switched on yet. Ask your coach." : "Couldn't check the code. Check your connection and try again."); }
+      if (!t) return drawJoin(null, "No team has the code " + code + ". Check it with your coach.");
+      return drawJoin({ code: code, t: t, as: as });
+    }
+    try { await joinTeam(found.code, as, found.t); }
+    catch (err) { return drawJoin(found, err && err.code === "permission-denied" ? "This team isn't taking you right now. Ask your coach." : "Couldn't join. Check your connection and try again."); }
+    closeSign(); state.notice = "You joined " + found.t.name + "."; render(); if (menu) menu.hidden = false;
   };
 }
 function why(err){

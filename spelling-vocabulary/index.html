@@ -1265,6 +1265,7 @@ fetch('bank.json').then(r => r.json()).then(data => {
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else route();
   if (VO.ok) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
 }).catch(() => { $('#loading').textContent = 'The word file did not load. Reload the page to try again.'; });
+try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 }
 </script>
 <script src="../knovay/uil-sync-core.js" defer></script>

@@ -1368,6 +1368,7 @@ fetch('bank.json').then(r => r.json()).then(data => {
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else route();
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
+try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 }
 </script>
 <script src="../knovay/uil-sync-core.js" defer></script>
