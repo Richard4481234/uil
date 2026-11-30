@@ -191,7 +191,7 @@ function render() {
       <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">Mock test</a><a class="btn lnk" href="${c.path}#test-guide">How the test works</a></div>
     </article>`;
   }).join('');
-  try { if (window.UILPlan) UILPlan.hub($('#kvp-hub'), C.map(c => ({path: c.path, name: c.name, store: c.store, noun: c.noun}))); } catch (e) {}
+  try { if (window.UILPlan) UILPlan.hub($('#kvp-hub'), C.map(c => ({k: c.k, path: c.path, name: c.name, label: c.name.replace(/&amp;/g, '&'), store: c.store, noun: c.noun}))); } catch (e) {}
   $('#sAns').textContent = A.toLocaleString(); $('#sRight').textContent = R.toLocaleString(); $('#sAcc').textContent = A ? Math.round(100 * R / A) + '%' : '–';
 }
 render();

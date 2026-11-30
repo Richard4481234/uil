@@ -1177,6 +1177,9 @@ window.UIL_PAGE = {
   count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
   review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i),
+  mixed: () => start('mixed'),
+  mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
+    for (const [id, v] of [['#mYear', y], ['#mLevel', l]]) { const e = document.querySelector(id); if (e) { e.value = String(v); e.dispatchEvent(new Event('change', {bubbles: true})); } } } catch (e) {} },
   mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
   mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
 };

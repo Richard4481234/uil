@@ -113,6 +113,37 @@ table.book{border-collapse:collapse;width:100%;font-size:14.5px}
 .topics .tb2 td .b i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
 .topics .tb2 td .b i.low{background:var(--red)}
 .note{color:var(--soft);font-size:14px;margin:10px 0 0}
+/* assignments: each one a slip with a red-pencil margin line; students as chips */
+.asg{margin:0 0 24px}
+.asg-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 10px}
+.asg-h h2{margin:0}
+.asg-list{display:grid;gap:12px}
+.slip{border:2px solid var(--ink);border-radius:10px;padding:12px 16px 14px 22px;box-shadow:inset 6px 0 0 var(--red);background:var(--bg)}
+.slip.past{box-shadow:inset 6px 0 0 var(--rule)}
+.slip .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.slip .top b{font:700 20px/1.2 Tinos,"Times New Roman",serif}
+.slip .top .meta{color:var(--soft);font-size:14px}
+.slip .top .late{color:var(--red);font-weight:700}
+.slip .top .sp{flex:1}
+.slip .sum{margin:4px 0 8px;font-size:14px;color:var(--soft)}
+.slip .sum b{font:700 24px/1 Caveat,cursive;color:var(--red);margin-right:3px}
+.slip .nt{font-style:italic;font-size:14px;margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--rule);border-radius:999px;padding:3px 10px;font-size:13.5px;white-space:nowrap}
+.chip.ok{border-color:var(--ink);font-weight:600}
+.chip.ok::before{content:"✓";font:700 18px/0 Caveat,cursive;color:var(--red)}
+.chip.no{color:var(--soft);border-style:dashed}
+.chip i{font-style:normal;color:var(--soft)}
+.asgform{max-width:720px;margin:0 0 16px}
+.asgform .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.asgform select,.asgform input[type=number],.asgform input[type=date]{width:100%;border:1.5px solid var(--rule);border-radius:8px;padding:9px 10px;font:16px/1.3 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0 0 12px;min-height:44px}
+.asgform fieldset{border:0;padding:0;margin:0 0 12px}
+.asgform legend{font-size:14px;font-weight:600;margin:0 0 6px;padding:0}
+.asgform .kinds{display:flex;flex-wrap:wrap;gap:8px}
+.asgform .kinds label{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--rule);border-radius:999px;padding:7px 13px;margin:0;cursor:pointer;font-weight:600}
+.asgform .kinds label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.asgform .kinds input{accent-color:var(--yel)}
+@media(max-width:760px){.asgform .grid{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--rule);padding-block:22px 92px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
 footer a{color:inherit}
@@ -183,6 +214,7 @@ footer a{color:inherit}
           <button class="btn lnk danger" type="button" id="del">Delete team</button>
         </div>
         <div class="facts" id="facts"></div>
+        <section class="asg" id="asg" aria-labelledby="asgH"></section>
         <div id="roster"></div>
         <div class="topics" id="topics"></div>
       </div>
@@ -194,23 +226,28 @@ footer a{color:inherit}
   <p>Totals come from each student's own practice on UIL Practice and update a minute or so after they practice. Accuracy counts only questions they answered, not ones they skipped.</p>
   <p><a href="../">UIL Practice</a> · <a href="https://knovay.com/privacy.html">Privacy</a> · <a href="https://knovay.com/settings/">Settings</a> · Part of the Knovay learning labs</p>
 </div></footer>
+<script src="../knovay/uil-plan.js"></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>
 <script type="module" src="../knovay/uil-sync.js"></script>
 <script type="module">
 import { db } from "../knovay/uil-firebase.js";
-import { doc, getDoc, setDoc, getDocs, deleteDoc, collection, query, where, runTransaction, arrayUnion }
+import { doc, getDoc, setDoc, getDocs, deleteDoc, collection, query, where, runTransaction, arrayUnion, deleteField }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const CONTESTS = [{"k": "ns", "name": "Number Sense", "short": "Number Sense", "path": "number-sense"}, {"k": "ca", "name": "Calculator Applications", "short": "Calculator", "path": "calculator-applications"}, {"k": "ma", "name": "Mathematics", "short": "Math", "path": "mathematics"}, {"k": "sc", "name": "Science", "short": "Science", "path": "science"}, {"k": "cs", "name": "Computer Science", "short": "CS", "path": "computer-science"}, {"k": "ac", "name": "Accounting", "short": "Accounting", "path": "accounting"}, {"k": "sv", "name": "Spelling & Vocabulary", "short": "Spelling", "path": "spelling-vocabulary"}, {"k": "lc", "name": "Literary Criticism", "short": "Lit Crit", "path": "literary-criticism"}, {"k": "ss", "name": "Social Studies", "short": "Social Studies", "path": "social-studies"}, {"k": "ci", "name": "Current Issues & Events", "short": "Current Issues", "path": "current-issues-events"}, {"k": "ce", "name": "Copy Editing", "short": "Copy Editing", "path": "copy-editing"}];          // [{k, name, short, path}]
 const TOPICS = {"ns": ["Arithmetic & mental math", "Powers & roots", "Fractions & decimals", "Functions & coordinate geometry", "Number bases", "Polynomials & roots", "Sequences & series", "Unit & money conversions", "Remainders & modular arithmetic", "Percents", "Number theory", "Algebra & equations", "Counting, probability & sets", "Repeating decimals", "Calculus", "Geometry", "Exponents & logs", "Trig & polar", "Statistics", "Complex numbers", "Roman numerals", "Matrices & determinants"], "ca": ["Arithmetic & powers", "Roots", "Logs & exponentials", "Trig functions", "Basic arithmetic in words", "Money, percent & interest", "Unit conversions & rates", "Motion, physics & science", "Measurement & shapes", "Statistics & data", "Equations & roots", "Calculus: slopes, areas & optimization", "Matrices & determinants", "Counting & integers", "Area", "Volume", "Surface area", "Lengths & perimeter", "Unknown marked in the drawing", "Angles", "Graphs & curves"], "ma": ["Algebra & functions", "Geometry", "Trigonometry", "Conics & polar", "Sequences & series", "Number theory", "Probability & counting", "Statistics", "Calculus", "Applied & consumer math"], "sc": ["Cell structure & function", "Biochemistry & enzymes", "Cellular respiration & photosynthesis", "Cell division", "Genetics & inheritance", "Molecular biology & biotechnology", "Evolution & population genetics", "Classification & diversity", "Ecology", "Anatomy & physiology", "Microbiology & disease", "General biology", "Atomic structure & periodicity", "Bonding & molecular structure", "Nomenclature & formulas", "Stoichiometry & reactions", "Gases", "Thermochemistry & thermodynamics", "Solutions & solubility", "Acids & bases", "Equilibrium", "Kinetics", "Electrochemistry & redox", "General chemistry", "Directed reading (P1–P3)", "Astronomy", "Measurement, units & sig figs", "Kinematics", "Forces", "Work, energy & momentum", "Circular & rotational motion", "Waves, sound & oscillation", "Thermodynamics & fluids", "DC circuits", "Electric fields & potential", "Magnetic fields & forces", "Induction, EM waves & AC", "Optics", "Modern & quantum physics", "Nuclear & particle physics"], "cs": ["Arithmetic & operators", "Data types & casting", "Conditionals & switch", "Loops", "Strings & characters", "Math class", "Output formatting", "Scanner & input", "Exceptions & errors", "Java language & API facts", "Arrays", "Lists & collections", "Maps & sets", "Stacks & queues", "Classes & inheritance", "Lambdas & streams", "Recursion", "Regular expressions", "Number systems & bases", "Bitwise operators", "Boolean logic", "Big-O & algorithms", "Trees", "Graphs", "Prefix/postfix expressions"], "ac": ["Accounting equation & transaction analysis", "Debits, credits & normal balances", "Account classification", "Special journals & subsidiary ledgers", "Work sheet & trial balance", "Adjusting entries & accruals/deferrals", "Closing entries", "Financial statements & owner’s equity", "Purchases, sales & discounts", "Cost of merchandise sold & gross profit", "Inventory costing", "Plant assets & depreciation", "Uncollectible accounts", "Notes & interest", "Bank reconciliation & checks", "Petty cash", "Payroll & payroll taxes", "Partnerships", "Corporations, stock & dividends", "Ratios, analysis & cash flow", "Accounting concepts, principles & ethics"], "sv": ["Part II words", "Tiebreaker words", "Capital letters", "Accent marks", "Spaces, hyphens and apostrophes", "Alternate spellings", "Outside words", "Wrong letters", "Doubled or single letters", "Spaces, hyphens and apostrophes", "Capitals and accents", "Words in context", "Meanings, synonyms and antonyms", "Origins and roots", "People, places and names"], "lc": ["Prize winners", "Authors and works", "Periods and movements", "Criticism and theory", "Verse: meter, rhyme and stanza", "Genres and forms", "Terms and devices", "Death of a Salesman", "Heart of Darkness", "Wordsworth's poems", "The Tragedy of Macbeth", "The Great Gatsby", "Browning's poems", "Our Town", "Frankenstein", "Shakespeare's sonnets", "The Glass Menagerie", "Silas Marner", "Yeats's poems", "Much Ado about Nothing", "The Sketch Book of Geoffrey Crayon", "Dickinson's poems", "The Iceman Cometh", "To Kill a Mockingbird", "Shakespeare's sonnets", "Meter and rhythm", "Rhyme and sound", "Form and structure", "Figures of speech", "Meaning, tone and theme"], "ss": ["The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire", "Nuclear Folly", "A Magnificent Catastrophe", "His Majesty’s Opponent", "New World Coming", "Rome 1960", "Honor in the Dust", "The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire"], "ci": ["War and conflict", "International", "Domestic", "Economics", "Science, technology and environment", "Education, awards, media and deaths", "Texas", "2025–26", "2024–25", "2023–24", "2022–23", "2021–22", "2020–21"], "ce": ["Numbers & measurements", "Dates & times", "Abbreviations & acronyms", "Capitalization", "Titles of people", "Spelling", "Commonly confused words", "Grammar & usage", "Hyphens & compound words", "Punctuation", "Sentence structure", "Wordiness & clarity", "Places & geography", "Inclusive & precise language", "Brands, titles of works & names"]};              // {k: [topic names]}
+const META = {"ns": {"levels": ["Invitational A", "Invitational B", "District", "Regional", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ca": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ma": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "sc": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "cs": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ac": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "sv": {"levels": ["District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2022, 0], [2022, 1], [2022, 2], [2023, 0], [2023, 1], [2023, 2], [2024, 0], [2024, 1], [2024, 2], [2025, 0], [2025, 1], [2025, 2], [2026, 0], [2026, 1], [2026, 2]]}, "lc": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ss": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ci": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 3], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}, "ce": {"levels": ["Invitational A", "Invitational B", "District", "Region", "State"], "tests": [[2021, 0], [2021, 1], [2021, 2], [2021, 3], [2021, 4], [2022, 0], [2022, 1], [2022, 2], [2022, 3], [2022, 4], [2023, 0], [2023, 1], [2023, 2], [2023, 4], [2024, 0], [2024, 1], [2024, 2], [2024, 3], [2024, 4], [2025, 0], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 0], [2026, 1], [2026, 2], [2026, 3], [2026, 4]]}};                  // {k: {levels: [names], tests: [[year, level], …]}}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const NAME = Object.fromEntries(CONTESTS.map(c => [c.k, c.name])), SHORTN = Object.fromEntries(CONTESTS.map(c => [c.k, c.short]));
 const pctOf = (r, a) => a ? Math.round(100 * r / a) : null;
 const pctHTML = (r, a) => { const p = pctOf(r, a); return p === null ? '<span class="dim">–</span>' : `<span class="pct${p >= 70 ? ' ok' : ''}">${p}%</span>`; };
 const LEVEL = {IA: 'Invitational A', IB: 'Invitational B', A: 'Invitational A', B: 'Invitational B', D: 'District', R: 'Region', S: 'State'};
-function testName(k){ const m = /^(\d{2})(IA|IB|A|B|D|R|S)$/.exec(k) || /^(IA|IB|A|B|D|R|S)(\d{2})$/.exec(k);
+function testName(k, c){
+  const y = /^(\d{4})-(\d)$/.exec(k); if (y) { const lv = (META[c] && META[c].levels) || []; return `${y[1]} ${lv[+y[2]] || 'test ' + y[2]}`; }
+  return testName2(k); }
+function testName2(k){ const m = /^(\d{2})(IA|IB|A|B|D|R|S)$/.exec(k) || /^(IA|IB|A|B|D|R|S)(\d{2})$/.exec(k);
   if (!m) return k; const [y, l] = /^\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]]; return `20${y} ${LEVEL[l]}`; }
 function ago(t){ if (!t) return 'not yet'; const s = (Date.now() - t) / 1000;
   if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago';
@@ -259,7 +296,95 @@ function weakest(m, k, n = 3){
   return Object.entries(t).filter(([, v]) => v[0] >= 5).map(([i, v]) => ({name: names[i] || 'Topic ' + (+i + 1), a: v[0], p: pctOf(v[1], v[0])}))
     .sort((x, y) => x.p - y.p || y.a - x.a).slice(0, n);
 }
+// ---------- assignments: cur.asg = {id: {c, k: topic|any|test, t, n, y, l, due, note, title, by, at}}
+let asgForm = false, asgSure = null;
+const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dueDate(a){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a.due || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function dueLabel(a){ const d = dueDate(a); if (!d) return 'no due date'; return `due ${DAYN[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; }
+function isPast(a){ const d = dueDate(a); return d && d.getTime() + 86400000 <= Date.now(); }
+function ymd(d){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function drawAsg(){
+  const list = Object.entries(cur.asg || {}).map(([id, a]) => ({...a, id})).sort((x, y) => (dueDate(x) || 9e15) - (dueDate(y) || 9e15) || (x.at || 0) - (y.at || 0));
+  const head = `<div class="asg-h"><h2 id="asgH">Assignments</h2>${asgForm ? '' : '<button class="btn" type="button" id="asgNew">New assignment</button>'}</div>`;
+  const slips = list.map(a => {
+    const prog = members.map(m => ({m, g: m.g && m.g[a.id]}));
+    const done = prog.filter(x => x.g && x.g[3]).length;
+    const chips = prog.map(({m, g}) => {
+      const name = esc(m.name || 'Unnamed');
+      if (g && g[3]) return `<span class="chip ok">${name}${a.k === 'test' ? ` <i>${String(g[2]).replace('-', '−')} pts</i>` : ''}</span>`;
+      if (g && g[4] && a.k !== 'test') return `<span class="chip">${name} <i>${g[0]}/${a.n}</i></span>`;
+      return `<span class="chip no">${name} <i>not started</i></span>`;
+    }).join('');
+    const sure = asgSure === a.id;
+    return `<article class="slip${isPast(a) ? ' past' : ''}"><div class="top"><b>${esc(a.title)}</b><span class="meta">${esc(NAME[a.c] || a.c)}, <span class="${isPast(a) && done < members.length ? 'late' : ''}">${esc(dueLabel(a))}</span></span><span class="sp"></span>`
+      + `<button class="btn lnk danger" type="button" data-rmasg="${esc(a.id)}">${sure ? 'Remove it for everyone? Select again' : 'Remove'}</button></div>`
+      + (a.note ? `<p class="nt">“${esc(a.note)}”</p>` : '')
+      + `<p class="sum"><b>${done}</b>of ${members.length} ${members.length === 1 ? 'student' : 'students'} done</p>`
+      + (members.length ? `<div class="chips">${chips}</div>` : '') + '</article>';
+  }).join('');
+  $('#asg').innerHTML = head + (asgForm ? asgFormHTML() : '')
+    + (list.length ? `<div class="asg-list">${slips}</div>` : (asgForm ? '' : '<p class="dim" style="margin:0">Give your team something to practice: questions in a topic, any questions in a contest, or a past test. It shows at the top of each student’s practice page, and their progress shows here.</p>'));
+  if (asgForm) wireAsgForm();
+}
+function asgFormHTML(){
+  const due = new Date(Date.now() + 7 * 86400000);
+  return `<form class="asgform panel" id="asgF" novalidate><h3>New assignment</h3>
+    <div class="grid"><div><label for="aC">Contest</label><select id="aC">${CONTESTS.map(c => `<option value="${c.k}"${c.k === (pick !== 'all' ? pick : 'ns') ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+    <div><label for="aDue">Due (optional)</label><input type="date" id="aDue" value="${ymd(due)}"></div></div>
+    <fieldset><legend>What to do</legend><div class="kinds">
+      <label><input type="radio" name="aK" value="topic" checked>Questions in a topic</label>
+      <label><input type="radio" name="aK" value="any">Questions in any topic</label>
+      <label><input type="radio" name="aK" value="test">A past test, timed</label></div></fieldset>
+    <div class="grid"><div id="aTw"><label for="aT">Topic</label><select id="aT"></select></div>
+    <div id="aNw"><label for="aN">How many questions</label><input type="number" id="aN" min="5" max="200" step="5" value="20"></div>
+    <div id="aXw" hidden><label for="aX">Test</label><select id="aX"></select></div></div>
+    <label for="aNote">Note to students (optional)</label><input type="text" id="aNote" maxlength="140" placeholder="e.g. Before Saturday’s meet">
+    <button class="btn pri" type="submit" id="aGo">Give the assignment</button> <button class="btn lnk" type="button" id="aCancel">Cancel</button>
+    <div class="msg" id="aMsg" role="status"></div></form>`;
+}
+function wireAsgForm(){
+  const f = $('#asgF');
+  const fill = () => {
+    const c = $('#aC').value, k = f.querySelector('input[name=aK]:checked').value, names = TOPICS[c] || [], tests = (META[c] && META[c].tests) || [];
+    $('#aT').innerHTML = names.map((n, i) => n ? `<option value="${i}">${esc(n)}</option>` : '').join('');
+    $('#aX').innerHTML = tests.slice().sort((p, q) => q[0] - p[0] || p[1] - q[1]).map(([y, l]) => `<option value="${y}-${l}">${esc(testName(y + '-' + l, c))}</option>`).join('');
+    $('#aTw').hidden = k !== 'topic'; $('#aNw').hidden = k === 'test'; $('#aXw').hidden = k !== 'test';
+  };
+  $('#aC').onchange = fill; f.querySelectorAll('input[name=aK]').forEach(r => r.onchange = fill); fill();
+  $('#aCancel').onclick = () => { asgForm = false; drawAsg(); $('#asgNew').focus(); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const c = $('#aC').value, k = f.querySelector('input[name=aK]:checked').value, n = Math.round(+$('#aN').value);
+    const a = {c, k, due: $('#aDue').value || '', note: $('#aNote').value.trim().slice(0, 140), by: cur.coachName || '', at: Date.now()};
+    if (k === 'test') { const [y, l] = $('#aX').value.split('-').map(Number); if (!y) { $('#aMsg').textContent = 'Choose a test.'; return; } Object.assign(a, {y, l, title: testName(y + '-' + l, c) + ' test'}); }
+    else {
+      if (!(n >= 1 && n <= 500)) { $('#aMsg').textContent = 'Type how many questions, from 1 to 500.'; return; }
+      a.n = n;
+      if (k === 'topic') { a.t = +$('#aT').value; a.title = `${(TOPICS[c] || [])[a.t] || 'Topic'}: ${n} ${n === 1 ? 'question' : 'questions'}`; }
+      else a.title = `${n} ${n === 1 ? 'question' : 'questions'}, any topic`;
+    }
+    if (Object.keys(cur.asg || {}).length >= 40) { $('#aMsg').textContent = 'A team can have 40 assignments. Remove some old ones first.'; return; }
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(8)), v => CODE_CHARS[v % CODE_CHARS.length]).join('');
+    $('#aGo').disabled = true;
+    try { await setDoc(doc(db, 'uilTeams', cur.code), {asg: {[id]: a}}, {merge: true});
+      cur.asg = {...(cur.asg || {}), [id]: a}; asgForm = false; drawAsg(); }
+    catch (err) { $('#aGo').disabled = false; fail(err, 'saving the assignment'); }
+  };
+  $('#aC').focus();
+}
+$('#asg').onclick = async e => {
+  if (e.target.closest('#asgNew')) { asgForm = true; asgSure = null; drawAsg(); return; }
+  const rm = e.target.closest('[data-rmasg]'); if (!rm) return;
+  const id = rm.dataset.rmasg;
+  if (asgSure !== id) { asgSure = id; drawAsg(); return; }
+  rm.disabled = true;
+  try { await setDoc(doc(db, 'uilTeams', cur.code), {asg: {[id]: deleteField()}}, {merge: true});
+    const next = {...(cur.asg || {})}; delete next[id]; cur.asg = next; asgSure = null; drawAsg(); }
+  catch (err) { rm.disabled = false; fail(err, 'removing the assignment'); }
+};
+
 function drawTeam(){
+  drawAsg();
   const used = CONTESTS.filter(c => members.some(m => m.c[c.k] && m.c[c.k].a));
   $('#pick').innerHTML = `<option value="all">All contests</option>` + CONTESTS.map(c => `<option value="${c.k}"${used.includes(c) ? '' : ' class="dim"'}>${esc(c.name)}${used.includes(c) ? '' : ' (no practice yet)'}</option>`).join('');
   $('#pick').value = pick;
@@ -300,7 +425,7 @@ function detail(m){
     const mk = Object.entries(x.mk || {}).sort((p, q) => q[1] - p[1]);
     return `<div class="card"><h4>${esc(c.name)}</h4><p class="line">${x.a.toLocaleString()} answered · ${pctOf(x.r, x.a) ?? '–'}% right · ${x.m || 0} to retry · ${esc(ago(x.at))}</p>`
       + (tps.length ? `<div class="tb">${tps.map(t => `<span>${esc(t.n)}</span><span class="b" aria-hidden="true"><i class="${t.p < 60 && t.a >= 5 ? 'low' : ''}" style="width:${t.p}%"></i></span><span class="v">${t.p}% <span class="dim">/${t.a}</span></span>`).join('')}</div>` : '')
-      + (mk.length ? `<p class="line" style="margin:10px 0 0">Past tests: ${mk.slice(0, 4).map(([k, v]) => `${esc(testName(k))} <b>${v}</b>`).join(' · ')}${mk.length > 4 ? ` and ${mk.length - 4} more` : ''}</p>` : '')
+      + (mk.length ? `<p class="line" style="margin:10px 0 0">Past tests: ${mk.slice(0, 4).map(([k, v]) => `${esc(testName(k, c.k))} <b>${v}</b>`).join(' · ')}${mk.length > 4 ? ` and ${mk.length - 4} more` : ''}</p>` : '')
       + '</div>'; }).join('');
   return (cards ? `<div class="cards">${cards}</div>` : `<p class="dim">${esc(m.name)} joined ${esc(ago(m.joined))} and hasn't practiced since.</p>`)
     + `<div class="remove"><button type="button" class="btn lnk danger" data-rm="${esc(m.uid)}">Remove ${esc(m.name || 'this student')} from the team</button></div>`;

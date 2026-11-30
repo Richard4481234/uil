@@ -108,11 +108,42 @@ async function shareTeams(force){
     var codes = Object.keys(state.teams);
     for (var i = 0; i < codes.length; i++) {
       var code = codes[i], tm = state.teams[code];
-      try { await setDoc(doc(db, "uilTeams", code, "members", uid), { name: tm.as || "", joined: tm.joined || Date.now(), updated: Date.now(), c: c }); }
+      var row = { name: tm.as || "", joined: tm.joined || Date.now(), updated: Date.now(), c: c }, g = asgProgress(got, code);
+      if (g) row.g = g;
+      try { await setDoc(doc(db, "uilTeams", code, "members", uid), row); }
       catch (e) { if (e && (e.code === "permission-denied" || e.code === "not-found")) await dropTeam(code, true); }
     }
     lastShare = Date.now();
   } finally { sharing = false; render(); }
+}
+/* coach assignments: each team's uilTeams/{code}.asg, kept in this browser ("uil-asg") for knovay/uil-plan.js */
+async function loadAsg(){
+  if (!uid || !db) return;
+  var codes = Object.keys(state.teams), list = [];
+  for (var i = 0; i < codes.length; i++) {
+    var code = codes[i];
+    try {
+      var t = await findTeam(code); if (!t) continue;
+      var a = t.asg && typeof t.asg === "object" ? t.asg : {};
+      Object.keys(a).forEach(function(id){ var x = a[id];
+        if (x && typeof x === "object" && x.c) list.push(Object.assign({}, x, { id: id, team: code, teamName: t.name || code, by: x.by || t.coachName || "" })); });
+    } catch (e) { return; }                         // offline: keep what this browser has
+  }
+  var prev = K.parse(K.lget("uil-asg"));
+  K.lset("uil-asg", JSON.stringify({ at: Date.now(), uid: uid, list: list }));
+  if (!K.same(prev.list || [], list)) {
+    try { if (window.UILPlan && window.UIL_PAGE) window.UILPlan.draw(window.UIL_PAGE); else window.dispatchEvent(new StorageEvent("storage", { key: "uil-asg" })); } catch (e) {}
+    if (Object.keys(state.teams).length) shareTeams(true);
+  }
+}
+function asgProgress(got, code){             // what each of this team's assignments shows, for the coach
+  var g = {}, list = K.parse(K.lget("uil-asg")).list || [], rev = {};
+  if (!window.UILPlan) return null;
+  for (var k in SHORT) rev[SHORT[k]] = k;
+  list.forEach(function(a){ if (a.team !== code || !rev[a.c]) return;
+    var p = window.UILPlan.asgProgress(got[rev[a.c]] || {}, a);
+    g[a.id] = [p.n, p.r, p.score == null ? -1 : p.score, p.done ? 1 : 0, p.started ? 1 : 0]; });
+  return g;
 }
 function cleanCode(v){ return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 async function findTeam(code){
@@ -126,6 +157,7 @@ async function joinTeam(code, as, team){
   await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true });
   state.teams[code] = entry[code];
   await shareTeams(true);
+  loadAsg();
 }
 async function dropTeam(code, removed){
   var name = (state.teams[code] && state.teams[code].team) || code;
@@ -133,6 +165,8 @@ async function dropTeam(code, removed){
   var entry = {}; entry[code] = deleteField();
   try { await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true }); } catch (e) {}
   delete state.teams[code];
+  var cached = K.parse(K.lget("uil-asg"));
+  if (Array.isArray(cached.list)) { cached.list = cached.list.filter(function(a){ return a.team !== code; }); K.lset("uil-asg", JSON.stringify(cached)); }
   state.notice = removed ? "You're no longer on the team " + name + "." : "You left " + name + ".";
   render();
 }
@@ -170,7 +204,8 @@ if (auth) onAuthStateChanged(auth, async function(u){
   if (uid && K.uid() !== uid) K.link(uid);           // first sign-in on this browser
   if (uid) state.last = +K.lget("kv-sync-last:" + uid) || 0;
   render();
-  if (uid) await pull();
+  if (uid) { var u0 = K.parse(K.lget("uil-asg")); if (u0.uid && u0.uid !== uid) K.ldel("uil-asg"); await pull(); loadAsg(); }
+  else K.ldel("uil-asg");
 });
 
 // last chance to send what's waiting when the page is hidden or closed
@@ -265,7 +300,7 @@ async function onClick(e){
   var a = b.dataset.a;
   if (a === "sign") return openSign();
   if (a === "menu") { if (menu) { menu.hidden = !menu.hidden; b.setAttribute("aria-expanded", String(!menu.hidden)); } return; }
-  if (a === "now") { await pull(); await shareTeams(true); if (menu) menu.hidden = false; return; }
+  if (a === "now") { await pull(); await loadAsg(); await shareTeams(true); if (menu) menu.hidden = false; return; }
   if (a === "join") { openJoin(); return; }
   if (a === "leave") { var c = b.dataset.c, t = state.teams[c];
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Leave " + ((t && t.team) || c) + "?"; return; }
@@ -276,7 +311,7 @@ async function onClick(e){
     clearTimeout(timer);
     var ok = await sync(null);
     if (!ok && pending()) { b.disabled = false; b.textContent = "Sign out"; state.error = "Couldn't save your latest progress, so you're still signed in. Check your connection and try again."; render(); if (menu) menu.hidden = false; return; }
-    K.unlink(uid);
+    K.unlink(uid); K.ldel("uil-asg");
     try { await signOut(auth); } catch (err) {}
     location.reload();
   }
@@ -340,7 +375,7 @@ function drawJoin(found, msg){
       : '<p>Your coach gives you a six-letter team code.</p>')
     + '<form novalidate>' + (found ? '' : '<label for="kv-code">Team code</label><input id="kv-code" autocomplete="off" spellcheck="false" maxlength="9" required>')
     + '<label for="kv-as">Your name, as your coach will see it</label><input id="kv-as" autocomplete="name" maxlength="60" required value="' + esc(found ? found.as : name) + '">'
-    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores and when you last practiced. Not your essays, drafts or individual answers. You can leave the team at any time from this menu.</div>'
+    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores, when you last practiced, and your progress on the team’s assignments. Not your essays, drafts or individual answers. You can leave the team at any time from this menu.</div>'
     + '<button class="go" type="submit">' + (found ? "Join " + esc(found.t.name) : "Find my team") + '</button></form>'
     + '<div class="msg" role="status">' + (msg ? esc(msg) : "") + '</div></div>';
   dlg.querySelector(".x").onclick = closeSign;

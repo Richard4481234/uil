@@ -59,6 +59,52 @@
   function answeredOn(s, d) { var c = obj(s && s.dy) ? s.dy[d] : null; return Array.isArray(c) ? +c[0] || 0 : 0; }
   function goalOf(s) { var g = +(s && s.pg), d = +prefs().goal; return GOALS.indexOf(g) >= 0 ? g : GOALS.indexOf(d) >= 0 ? d : GOAL; }
 
+  /* ---------- coach assignments (uilTeams/{code}.asg, cached by uil-sync.js in "uil-asg": {at, list}).
+     Kinds: topic (n questions in topic t), any (n questions in the contest), test (the y/l past test as a mock).
+     Progress counts from a baseline saved the first time this contest page shows the assignment: s.ab[id] = [answered, right]. */
+  var TESTK = { ac: "ABDRS", sv: "DRS" };   // Accounting and Spelling save past-test scores as "25D"; the rest as "2025-2"
+  function testKey(c, y, l) { return TESTK[c] ? String(y % 100) + TESTK[c].charAt(l) : y + "-" + l; }
+  function num(v) { v = +v; return isFinite(v) ? v : 0; }
+  function asgAll() { try { var a = JSON.parse(localStorage.getItem("uil-asg") || "null"); return obj(a) && Array.isArray(a.list) ? a.list.filter(function (x) { return obj(x) && x.id && x.c; }) : []; } catch (e) { return []; } }
+  function dueOf(a) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a && a.due || ""); return m ? day(new Date(+m[1], +m[2] - 1, +m[3]).getTime()) : null; }
+  function dueText(a, today) {
+    var d = dueOf(a); if (d == null) return "";
+    if (d === today) return "due today"; if (d === today + 1) return "due tomorrow";
+    var t = new Date(d * 86400000), w = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][t.getUTCDay()], mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][t.getUTCMonth()];
+    return (d < today ? "was due " : "due ") + w + ", " + mo + " " + t.getUTCDate();
+  }
+  function answeredAll(s, c) {
+    var n = Array.isArray(s.n) ? s.n : null;
+    if (n) return c === "ce" ? [num(n[0]) + Math.round(num(n[2]) / 4), num(n[1]) + Math.round(num(n[3]) / 4)] : [num(n[0]), num(n[1])];
+    var a = 0, r = 0; for (var j in s.t || {}) { a += num(s.t[j][0]); r += num(s.t[j][1]); } return [a, r];
+  }
+  function current(s, a) { if (a.k === "topic") { var c = obj(s.t) && Array.isArray(s.t[a.t]) ? s.t[a.t] : [0, 0]; return [num(c[0]), num(c[1])]; } return answeredAll(s, a.c); }
+  function asgProgress(s, a) {
+    s = obj(s) ? s : {};
+    if (a.k === "test") { var mk = obj(s.mk) ? s.mk[testKey(a.c, a.y, a.l)] : undefined, ok = typeof mk === "number"; return { done: ok, score: ok ? mk : null, n: ok ? 1 : 0, r: 0, goal: 1, started: ok }; }
+    var base = obj(s.ab) && Array.isArray(s.ab[a.id]) ? s.ab[a.id] : null, cur = current(s, a), goal = Math.max(1, num(a.n) || 20);
+    var n = base ? Math.max(0, cur[0] - num(base[0])) : 0, r = base ? Math.max(0, cur[1] - num(base[1])) : 0;
+    return { done: n >= goal, n: n, r: r, goal: goal, started: !!base };
+  }
+  function asgShown(a, s, today) { var d = dueOf(a); return d == null || today <= d + 7; }   // gone a week after the due date
+  function ensureBase(s, list) {
+    var changed = false;
+    list.forEach(function (a) { if (a.k === "test") return; if (!obj(s.ab)) s.ab = {}; if (!Array.isArray(s.ab[a.id])) { s.ab[a.id] = current(s, a); changed = true; } });
+    return changed;
+  }
+  function asgItem(a, p, today, tag, href) {
+    var due = dueText(a, today), late = dueOf(a) != null && dueOf(a) < today && !p.done;
+    var what = a.k === "test" ? (p.done ? "Done: best score " + p.score : "Take it as a timed mock test")
+      : p.done ? "Done: " + p.n + " answered, " + Math.round(100 * p.r / Math.max(1, p.n)) + "% right" : p.n + " of " + p.goal + " answered";
+    var bar = a.k === "test" ? "" : '<i class="kvp-pb" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(100 * p.n / p.goal)) + '%"></i></i>';
+    var attrs = href ? 'href="' + href + '"' : 'type="button" data-a="asg" data-id="' + esc(a.id) + '"';
+    return "<" + (href ? "a" : "button") + ' class="kvp-it kvp-asg' + (p.done ? " done" : "") + '" ' + attrs + ">"
+      + '<span class="kvp-from">' + esc(tag) + (due ? ", " + '<span class="' + (late ? "late" : "") + '">' + due + "</span>" : "") + "</span>"
+      + "<b>" + (p.done ? '<span class="kvp-tick" aria-hidden="true">✓</span>' : "") + esc(a.title || "Assignment") + "</b>"
+      + "<span>" + what + "</span>" + bar + (a.note ? '<span class="kvp-note">“' + esc(a.note) + "”</span>" : "")
+      + "</" + (href ? "a" : "button") + ">";
+  }
+
   /* ---------- look: the contest pages' test-sheet style (ink rules, Tinos, red-pencil Caveat, #2-pencil yellow) */
   var CSS = ".kvp{margin:0 0 26px}"
     + ".kvp-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px}"
@@ -93,7 +139,15 @@
     + ".kvp-list.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}"
     + ".kvp-list.sm .kvp-it{min-height:0;padding:9px 12px}.kvp-list.sm .kvp-it b{font-size:18px}"
     + ".kvp-why{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px}"
-    + ".kvp-why a,.kvp-done a{color:inherit;text-underline-offset:2px}";
+    + ".kvp-why a,.kvp-done a{color:inherit;text-underline-offset:2px}"
+    + ".kvp-asg{border-style:solid;border-color:var(--ink);box-shadow:inset 6px 0 0 var(--red);padding-left:20px}"
+    + ".kvp-asg .kvp-from{font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.01em}"
+    + ".kvp-asg .kvp-from .late{text-decoration:underline;text-decoration-thickness:2px}"
+    + ".kvp-asg.done{box-shadow:inset 6px 0 0 var(--ink)}.kvp-asg.done .kvp-from{color:var(--soft)}"
+    + ".kvp-tick{font:700 24px/0 Caveat,cursive;color:var(--red);margin-right:6px;vertical-align:-2px}"
+    + ".kvp-pb{display:block;height:5px;border-radius:3px;background:var(--tint);border:1px solid var(--rule);overflow:hidden;margin-top:4px}"
+    + ".kvp-pb i{display:block;height:100%;background:var(--red)}"
+    + ".kvp-asg .kvp-note{font-style:italic;font-size:13.5px}";
   function style() {
     if (document.getElementById("kvp-css")) return;
     var st = document.createElement("style"); st.id = "kvp-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -132,6 +186,12 @@
       .sort(function (x, y) { return (x.r + 1) / (x.a + 2) - (y.r + 1) / (y.a + 2); }).filter(avail);
     var fresh = stats.filter(function (x) { return x.a === 0; }).filter(avail);
     var mock = api.mockName(), items = [];
+    var asg = asgAll().filter(function (a) { return a.c === api.key && asgShown(a, s, today); });
+    if (asg.length && ensureBase(s, asg)) api.save();
+    asg.sort(function (x, y) { return (dueOf(x) == null ? 1e9 : dueOf(x)) - (dueOf(y) == null ? 1e9 : dueOf(y)) || num(x.at) - num(y.at); });
+    var open = asg.map(function (a) { return [a, asgProgress(s, a)]; });
+    open.sort(function (x, y) { return x[1].done - y[1].done; });
+    open.forEach(function (x) { items.push(asgItem(x[0], x[1], today, "From " + (x[0].by || "your coach"))); });
     if (q.length) {
       var k = Math.min(q.length, CAP);
       items.push('<button type="button" class="kvp-it due" data-a="review"><b><span class="n">' + k + "</span> to review</b><span>"
@@ -139,7 +199,7 @@
     }
     var topicItem = function (x, why) { return '<button type="button" class="kvp-it" data-a="topic" data-t="' + x.i + '"><b>' + esc(x.n) + "</b><span>" + why + "</span></button>"; };
     var mockItem = function (why) { return mock ? '<button type="button" class="kvp-it" data-a="mock"><b>' + esc(mock) + "</b><span>" + why + "</span></button>" : ""; };
-    if (!total && !q.length) {
+    if (!total && !q.length && !open.length) {
       items.push(mockItem("See where you stand. Your plan builds from your answers."));
       if (fresh[0]) items.push(topicItem(fresh[0], "Or start with one topic"));
     } else {
@@ -167,6 +227,8 @@
       if (b.dataset.a === "review") api.review(queue(api.store(), day(), api.has).slice(0, CAP));
       else if (b.dataset.a === "topic") api.topic(+b.dataset.t);
       else if (b.dataset.a === "mock") api.mock();
+      else if (b.dataset.a === "asg") { var a = asgAll().filter(function (x) { return x.id === b.dataset.id; })[0]; if (!a) return;
+        if (a.k === "topic") api.topic(+a.t); else if (a.k === "test") api.mockTest(+a.y, +a.l); else api.mixed(); }
     };
     box.querySelector("#kvp-goal").onchange = function (e) { api.store().pg = +e.target.value; api.save(); draw(api); };
   }
@@ -176,7 +238,11 @@
     if (!root) return;
     style();
     var today = day(), stores = contests.map(function (c) { var s = null; try { s = JSON.parse(localStorage.getItem(c.store) || "null"); } catch (e) {} return obj(s) ? s : {}; });
-    var ever = stores.some(function (s) { return (Array.isArray(s.n) && s.n.some(function (x) { return +x > 0; })) || (Array.isArray(s.missed) && s.missed.length) || obj(s.dy); });
+    var asgs = [];
+    contests.forEach(function (c, i) { asgAll().filter(function (a) { return a.c === c.k && asgShown(a, stores[i], today); }).forEach(function (a) {
+      var pr = asgProgress(stores[i], a); if (!pr.done) asgs.push([a, pr, c]); }); });
+    asgs.sort(function (x, y) { return (dueOf(x[0]) == null ? 1e9 : dueOf(x[0])) - (dueOf(y[0]) == null ? 1e9 : dueOf(y[0])); });
+    var ever = asgs.length > 0 || stores.some(function (s) { return (Array.isArray(s.n) && s.n.some(function (x) { return +x > 0; })) || (Array.isArray(s.missed) && s.missed.length) || obj(s.dy); });
     if (!ever) { root.hidden = true; root.innerHTML = ""; return; }
     var count = function (d) { return stores.reduce(function (t, s) { return t + answeredOn(s, d); }, 0); };
     var n = count(today), due = [], rev = reviewOn();
@@ -184,19 +250,20 @@
     root.hidden = false;
     root.className = "kvp";
     root.setAttribute("aria-labelledby", "kvp-h");
-    root.innerHTML = '<div class="kvp-h"><h2 id="kvp-h">Today</h2><p>' + (!rev ? "Review schedule is off" : due.length ? "Reviews due in " + due.length + (due.length === 1 ? " contest" : " contests") : "Nothing due for review today") + "</p></div>"
+    root.innerHTML = '<div class="kvp-h"><h2 id="kvp-h">Today</h2><p>' + (asgs.length ? asgs.length + (asgs.length === 1 ? " assignment" : " assignments") + " from your coach" + (rev && due.length ? "; reviews due in " + due.length + (due.length === 1 ? " contest" : " contests") : "") : !rev ? "Review schedule is off" : due.length ? "Reviews due in " + due.length + (due.length === 1 ? " contest" : " contests") : "Nothing due for review today") + "</p></div>"
       + '<div class="kvp-box"><div class="kvp-day">'
       + '<p class="kvp-num"><b>' + n + "</b>answered today across your contests</p>"
       + week(count, 0, today)
       + "</div>"
-      + (due.length ? '<div class="kvp-list sm">' + due.map(function (x) {
+      + (asgs.length ? '<div class="kvp-list">' + asgs.map(function (x) { return asgItem(x[0], x[1], today, (x[2].label || x[2].name) + ", from " + (x[0].by || "your coach"), x[2].path); }).join("") + "</div>" : "")
+      + (due.length ? '<div class="kvp-list sm"' + (asgs.length ? ' style="grid-column:2"' : "") + ">" + due.map(function (x) {
           var c = x[0], k = x[1];
           return '<a class="kvp-it" href="' + c.path + '#review"><b><span class="n">' + Math.min(k, CAP) + "</span> to review</b><span>" + c.name + (k > CAP ? ": " + k + " " + c.noun + " due" : "") + "</span></a>";
         }).join("") + "</div>"
-        : '<p class="kvp-done">' + (rev ? "Missed questions come back here the next day, then 4 and 14 days after you get them right." : 'The review schedule is off. Turn it on in <a href="https://knovay.com/settings/#practice">Knovay settings</a>.') + "</p>")
+        : asgs.length ? "" : '<p class="kvp-done">' + (rev ? "Missed questions come back here the next day, then 4 and 14 days after you get them right." : 'The review schedule is off. Turn it on in <a href="https://knovay.com/settings/#practice">Knovay settings</a>.') + "</p>")
       + "</div>";
   }
 
-  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, prefs: prefs, reviewOn: reviewOn, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
+  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, prefs: prefs, reviewOn: reviewOn, testKey: testKey, asgAll: asgAll, asgProgress: asgProgress, ensureBase: ensureBase, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
   if (window.UIL_PAGE) try { draw(window.UIL_PAGE); } catch (e) {}
 })();

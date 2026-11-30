@@ -1240,7 +1240,7 @@ $('#mStart').addEventListener('click', () => {
     const y = +$('#mYear').value, l = +$('#mLevel').value;
     list = BANK.filter(p => p.y === y && p.l === l).sort((a, b) => secOrder(a) - secOrder(b)); label = `${y} ${LEVELS[l]} test`;
   } else { list = mixedTest(); label = 'Mixed mock test'; }
-  M = {label, ids: list.map(p => p.id), i: 0, ans: list.map(() => -1), flag: list.map(() => false), start: Date.now(), deadline: Date.now() + MOCK_MS};
+  M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, ans: list.map(() => -1), flag: list.map(() => false), start: Date.now(), deadline: Date.now() + MOCK_MS};
   for (const p of list) for (const f of p.f || []) { const im = new Image(); im.src = `fig/${f}.png`; }
   show('exam'); xRender(); xSheet();
   clearInterval(xTimer); xTimer = setInterval(xTick, 250); xTick();
@@ -1384,9 +1384,15 @@ window.UIL_PAGE = {
   count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
   review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i),
+  mixed: () => start('mixed'),
+  mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
+    for (const [id, v] of [['#mYear', y], ['#mLevel', l]]) { const e = document.querySelector(id); if (e) { e.value = String(v); e.dispatchEvent(new Event('change', {bubbles: true})); } } } catch (e) {} },
   mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
   mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
 };
+function planMockScore(key) { const t = (document.querySelector('#rScore') || {}).textContent || '', v = parseInt(t.replace(/−/g, '-').replace(/[^0-9-]/g, ''), 10);
+  if (!isFinite(v)) return; if (!store.mk || typeof store.mk !== 'object') store.mk = {}; store.mk[key] = key in store.mk ? Math.max(store.mk[key], v) : v; save(); }
+finishMock = (f => function () { const m = M, was = !!(m && !m.done); const r = f.apply(this, arguments); try { if (was && m.done && m.key) planMockScore(m.key); } catch (e) {} return r; })(finishMock);
 function planReviewNow() {
   history.replaceState(null, '', location.pathname + location.search);
   if (!window.UILPlan || !UILPlan.reviewOn()) return false;
