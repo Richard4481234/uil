@@ -138,6 +138,21 @@ sup .fx,sub .fx{font-size:.9em}
 .fb{min-height:44px;margin-top:14px;font:700 26px/1.25 Caveat,cursive;color:var(--red)}
 .fb.ok{color:var(--green)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
+/* the fast way and the topic's shortcuts, after a problem is checked (steps from scripts/ns_steps.py, lessons from scripts/ns_tricks.py) */
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 12px 36px}
+.how li{margin:4px 0}
+.how .tk{padding:0 14px 10px}
+.how .tk h4{margin:10px 0 2px;font:700 17px Tinos,serif}
+.how .tk p{margin:0 0 4px;max-width:72ch}
+.how .tk .ex{color:var(--soft)}
+.how sup,.how sub{font-size:.7em;line-height:0}
+#tricksAll .how{margin:8px 0}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:18px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -281,7 +296,7 @@ footer{padding-bottom:92px}
     </div>
     <div class="specials" id="specials"></div>
     <div class="sheethead"><h2>Practice by topic</h2><span class="muted" id="matchNote"></span></div>
-    <p class="muted tphint">Choose a topic for a set picked at random, or See all to look through every problem in it and choose your own.</p>
+    <p class="muted tphint">Choose a topic for a set picked at random, or See all to look through every problem in it and choose your own. <a href="#shortcuts">Shortcuts for every topic</a></p>
     <div class="topics" id="topics"></div>
   </section>
 
@@ -306,6 +321,7 @@ footer{padding-bottom:92px}
           <form id="ansForm" autocomplete="off"><p class="prob" id="prob"></p></form>
           <svg class="mark" id="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>
           <div class="fb" id="fb" role="status" aria-live="polite"></div>
+          <div id="how"></div>
           <div class="pace" id="pace"><i></i></div>
           <div class="tim"><span id="tNow">0.0 s</span><span>Test pace: 7.5 s a problem</span></div>
           <div class="acts" id="acts"></div>
@@ -418,6 +434,12 @@ footer{padding-bottom:92px}
         <li>Unusual units: Texas land measures (varas, labors, leagues) in 2025, Egyptian cubits in 2026, fathoms in 2024–2025.</li>
       </ul>
       <p>None of the first three appears in the table of contents of Bryant Heath's Number Sense Tricks (2018 revision), so they need another source.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Shortcuts for every topic</h2>
+      <p>The tricks that save the most time on this test, each with an example. In practice, after you check a problem, its topic’s shortcuts appear under the answer, and for many problems the fast way to that exact problem, checked against UIL’s key.</p>
+      <div id="tricksAll"></div>
     </section>
 
     <section class="src">
@@ -762,6 +784,8 @@ const LEVELS = ['Invitational A','Invitational B','District','Regional','State']
 const YEARS = [2021,2022,2023,2024,2025,2026];
 const QUARTERS = [[1,20],[21,40],[41,60],[61,80]];
 const TOPICS = ['Arithmetic & mental math','Powers & roots','Fractions & decimals','Functions & coordinate geometry','Number bases','Polynomials & roots','Sequences & series','Unit & money conversions','Remainders & modular arithmetic','Percents','Number theory','Algebra & equations','Counting, probability & sets','Repeating decimals','Calculus','Geometry','Exponents & logs','Trig & polar','Statistics','Complex numbers','Roman numerals','Matrices & determinants'];
+const TRICKS = [{"t": 0, "items": [{"n": "Times 11", "h": "Write the first and last digits with the sums of neighbouring digits between them, carrying any 10s.", "e": ["73×11: 7 | 7+3 | 3 = 803", "486×11: 4 | 4+8 | 8+6 | 6 = 4 | 12 | 14 | 6 → 5,346"]}, {"n": "Same front, last digits add to 10", "h": "Multiply the front by one more than itself, then write the last digits’ product as two digits.", "e": ["43×47: 4×5 = 20, 3×7 = 21 → 2,021", "62×68: 6×7 = 42, 2×8 = 16 → 4,216"]}, {"n": "Either side of a middle number", "h": "If the numbers are equally far from an easy number m, the product is m² minus the distance squared.", "e": ["38×42 = 40² − 2² = 1,600 − 4 = 1,596"]}, {"n": "Times 25 and times 125", "h": "×25 is ×100 ÷ 4; ×125 is ×1000 ÷ 8.", "e": ["36×25 = 3,600 ÷ 4 = 900", "48×125 = 48,000 ÷ 8 = 6,000"]}, {"n": "Both near 100", "h": "Take one number minus the other’s distance below 100, then add the product of the two distances as the last two digits.", "e": ["97×94: 97 − 6 = 91, 3×6 = 18 → 9,118"]}]}, {"t": 1, "items": [{"n": "Squares ending in 5", "h": "The front times one more, then 25.", "e": ["65²: 6×7 = 42 → 4,225", "115²: 11×12 = 132 → 13,225"]}, {"n": "Squares near 50", "h": "For 50 + d: 25 + d hundreds, plus d².", "e": ["53²: 25 + 3 = 28, 3² = 09 → 2,809", "47²: 25 − 3 = 22, 3² = 09 → 2,209"]}, {"n": "Difference of squares", "h": "a² − b² = (a − b)(a + b).", "e": ["51² − 49² = 2×100 = 200", "24² − 25² = (−1)×49 = −49"]}, {"n": "Cube roots of perfect cubes", "h": "The last digit of a cube fixes the root’s last digit (2↔8, 3↔7, the rest match). The digits left of the last three give the front.", "e": ["∛2744: 2 is between 1³ and 2³, so the front is 1; 4 ends in 4, so 14", "∛79507: 79 → 4 (64 ≤ 79 < 125); 7 ends a cube of 3 → 43"]}]}, {"t": 2, "items": [{"n": "A fraction plus its flip", "h": "a/b + b/a = 2 + (a − b)²/(ab).", "e": ["5/7 + 7/5 = 2 + 4/35 = 2 4/35"]}, {"n": "Same whole number, fractions add to 1", "h": "n a/b × n c/b with a + c = b: n×(n + 1) plus the fractions multiplied.", "e": ["6 1/4 × 6 3/4 = 6×7 + 3/16 = 42 3/16"]}, {"n": "Decimals you should know as fractions", "h": "Eighths: .125, .375, .625, .875. Sixteenths: .0625. Thirds and sixths repeat.", "e": ["0.875 = 7/8", "0.0625 = 1/16", "0.1666… = 1/6"]}, {"n": "Whole number times a fraction", "h": "Multiply the top, then divide to get a mixed number.", "e": ["12×14/17 = 168/17 = 9 15/17"]}]}, {"t": 3, "items": [{"n": "Inverse at a value", "h": "f⁻¹(k) is the x that makes f(x) = k: solve, no need to find the whole inverse.", "e": ["f(x) = (2 − 3x)/4, f⁻¹(5): (2 − 3x)/4 = 5 → 2 − 3x = 20 → x = −6"]}, {"n": "Vertex of a parabola", "h": "y = ax² + bx + c turns at x = −b/(2a); put that x back in for the minimum or maximum.", "e": ["y = x² − 6x + 5: x = 6/2 = 3, y = 9 − 18 + 5 = −4"]}, {"n": "Inside out", "h": "For h(g(x)), work out g first.", "e": ["h(x) = x² − 3, g(x) = x − 1: g(0) = −1, h(−1) = 1 − 3 = −2"]}, {"n": "Floor and ceiling", "h": "⌊x⌋ rounds down, ⌈x⌉ rounds up, also for negatives.", "e": ["⌊2.8⌋ − ⌈−2.5⌉ = 2 − (−2) = 4"]}]}, {"t": 4, "items": [{"n": "To base b", "h": "Divide by b again and again; the remainders, read from the last up, are the digits.", "e": ["95 in base 6: 95 = 15×6 + 5, 15 = 2×6 + 3, 2 → 235₆"]}, {"n": "From base b", "h": "Multiply each digit by its place value: 1, b, b², …", "e": ["235₆ = 2×36 + 3×6 + 5 = 95", "1408₉ = 729 + 4×81 + 0 + 8 = 1,061"]}, {"n": "Add in base b", "h": "Work as usual, but carry when a column reaches b.", "e": ["45₇ + 36₇: 5 + 6 = 11 = 1×7 + 4 (write 4, carry 1); 4 + 3 + 1 = 8 = 1×7 + 1 → 114₇"]}]}, {"t": 5, "items": [{"n": "Sum and product of roots", "h": "For ax² + bx + c = 0 the roots add to −b/a and multiply to c/a. Move everything to one side first.", "e": ["2x² + 7x = 8 → 2x² + 7x − 8 = 0: product = −8/2 = −4"]}, {"n": "Cubics", "h": "For x³ + bx² + cx + d = 0: sum −b, sum of products two at a time c, product −d.", "e": ["x³ + 6x² + 12x + 8 = 0: two at a time = 12"]}, {"n": "Sum of the coefficients", "h": "Put 1 in for every variable.", "e": ["(4x − 2y)³: (4 − 2)³ = 8"]}, {"n": "Build what is asked from what is given", "h": "x² + y² = ((x + y)² + (x − y)²)/2; x³ + y³ = (x + y)³ − 3xy(x + y).", "e": ["x + y = 15, x − y = 5: (225 + 25)/2 = 125", "xy = 2, x + y = 8: 512 − 3×2×8 = 464"]}]}, {"t": 6, "items": [{"n": "Arithmetic series", "h": "Number of terms × (first + last) ÷ 2.", "e": ["2 + 4 + … + 40: 20 terms × 42 ÷ 2 = 420"]}, {"n": "Squares and cubes", "h": "1² + … + n² = n(n + 1)(2n + 1)/6; 1³ + … + n³ = (n(n + 1)/2)².", "e": ["1² + … + 10² = 10×11×21/6 = 385", "1³ + … + 5³ = 15² = 225"]}, {"n": "Geometric series", "h": "If the ratio r is between −1 and 1, the whole series adds to first ÷ (1 − r).", "e": ["16 + 4 + 1 + 1/4 + …: 16 ÷ (3/4) = 64/3"]}, {"n": "Triangular reciprocals", "h": "1/1 + 1/3 + 1/6 + … + 1/Tₙ = 2n/(n + 1), because 1/Tₖ = 2(1/k − 1/(k + 1)).", "e": ["1/3 + 1/6 + … + 1/36: from 1/1 to 1/36 (n = 8) is 16/9; minus 1/1 gives 7/9"]}]}, {"t": 7, "items": [{"n": "Square and cubic units", "h": "Square the conversion factor for areas and cube it for volumes.", "e": ["12 sq ft = 12×144 = 1,728 sq in", "2 cu yd = 2×27 = 54 cu ft"]}, {"n": "Temperature", "h": "C = (F − 32)×5/9 and F = C×9/5 + 32.", "e": ["95°F: 63×5/9 = 35°C"]}, {"n": "Unit chains", "h": "Write the factors so the units cancel: 1 bushel = 4 pecks, 1 mile = 5,280 ft, 1 gallon = 4 quarts = 16 cups.", "e": ["521 pecks ÷ 4 = 130.25 bushels", "3 gallons = 48 cups"]}, {"n": "Rates and prices", "h": "Set up a proportion and simplify before multiplying.", "e": ["9 dits cost $12; 6 dits: 12×6/9 = $8.00"]}]}, {"t": 8, "items": [{"n": "÷ 3 and ÷ 9", "h": "The remainder is the same as the digit sum’s.", "e": ["13,025 ÷ 9: 1+3+0+2+5 = 11 → remainder 2"]}, {"n": "÷ 11", "h": "From the right, add and subtract digits in turn; the remainder is that result ÷ 11 (add 11 if it is negative).", "e": ["207,308: 8 − 0 + 3 − 7 + 0 − 2 = 2 → remainder 2"]}, {"n": "÷ 4, 8, 25", "h": "Only the last two digits matter for 4 and 25, the last three for 8.", "e": ["2,738 ÷ 4: 38 ÷ 4 leaves 2"]}, {"n": "Powers", "h": "Replace the base by its remainder. If that is 1 less than the divisor, it acts like −1; otherwise powers cycle.", "e": ["12²⁵ ÷ 13: 12 acts like −1, (−1)²⁵ = −1 → 12", "(7⁷ + 3⁷ + 4) ÷ 10: last digits cycle 7, 9, 3, 1 and 3, 9, 7, 1: 3 + 7 + 4 = 14 → 4"]}]}, {"t": 9, "items": [{"n": "Percents as fractions", "h": "12.5% = 1/8, 37.5% = 3/8, 62.5% = 5/8, 87.5% = 7/8, 16 2/3% = 1/6, 33 1/3% = 1/3, 66 2/3% = 2/3, 83 1/3% = 5/6.", "e": ["66 2/3% of 891 = 891 ÷ 3 × 2 = 594"]}, {"n": "Swap them", "h": "x% of y = y% of x; use whichever is easier.", "e": ["8% of 25 = 25% of 8 = 2", "18% of 50 = 50% of 18 = 9"]}, {"n": "Percent change", "h": "Change ÷ the starting amount, × 100.", "e": ["50 is what percent greater than 40: 10/40 = 25%", "17 is what percent less than 20: 3/20 = 15%"]}]}, {"t": 10, "items": [{"n": "How many divisors", "h": "Factor into primes, add 1 to each exponent, multiply.", "e": ["72 = 2³×3²: 4×3 = 12 divisors"]}, {"n": "Sum of divisors", "h": "Multiply (1 + p + p² + … + pᵉ) for each prime.", "e": ["12 = 2²×3: (1 + 2 + 4)(1 + 3) = 28"]}, {"n": "LCM and GCD", "h": "From prime factors: GCD takes the lowest powers of shared primes, LCM the highest of all. For two numbers, LCM×GCD = their product.", "e": ["12 and 18: GCD 6, so LCM = 216 ÷ 6 = 36"]}, {"n": "Relatively prime numbers below n", "h": "φ(n) = n × (1 − 1/p) for each prime p dividing n.", "e": ["φ(60) = 60 × 1/2 × 2/3 × 4/5 = 16"]}]}, {"t": 11, "items": [{"n": "Add or subtract the equations", "h": "Combine them to get the variable (or the expression) asked for directly.", "e": ["x − y = 6 and 3x + y = 4: adding gives 4x = 10, x = 2.5, y = −3.5, so 5y = −17.5"]}, {"n": "Inverse variation", "h": "xy stays the same.", "e": ["y = 12 when x = 7; when x = 11, y = 84/11 = 7 7/11"]}, {"n": "Ratios", "h": "Divide by the total number of parts, then multiply.", "e": ["24 in the ratio 1:2:3:4: 24 ÷ 10 = 2.4 per part, the largest is 4×2.4 = 9.6"]}]}, {"t": 12, "items": [{"n": "Combinations", "h": "nCr = n!/(r!(n − r)!), and nCr = nC(n − r).", "e": ["₅C₃ = ₅C₂ = 10"]}, {"n": "Subsets", "h": "A set with n elements has 2ⁿ subsets; for “at least k” subtract the small ones.", "e": ["{T, E, X, A, S}, at least 3: 32 − (1 + 5 + 10) = 16"]}, {"n": "Coin tosses", "h": "Exactly k heads in n tosses: nCk ÷ 2ⁿ.", "e": ["2 heads in 3 tosses: 3/8 = 37.5%"]}]}, {"t": 13, "items": [{"n": "Pure repeats", "h": "0.ababab… = ab/99 (as many 9s as repeating digits).", "e": ["0.5151… = 51/99 = 17/33", "0.555… = 5/9"]}, {"n": "A start, then a repeat", "h": "All the digits through one repeat, minus the digits before the repeat, over 9s (one per repeating digit) then 0s (one per other digit).", "e": ["0.58333… = (583 − 58)/900 = 525/900 = 7/12", "0.1545454… = (154 − 1)/990 = 17/110"]}, {"n": "Know these", "h": "1/11 = 0.0909…, 1/6 = 0.1666…, 5/6 = 0.8333…, 1/12 = 0.08333…, 1/7 = 0.142857…", "e": ["0.08333… = 1/12"]}]}, {"t": 14, "items": [{"n": "Power rule", "h": "The derivative of xⁿ is n xⁿ⁻¹; then substitute.", "e": ["f(x) = 4x³ + 3x² + 2x: f′(x) = 12x² + 6x + 2, f′(−2) = 48 − 12 + 2 = 38"]}, {"n": "A constant slope", "h": "If f′(x) = k, then f(t) = f(a) + k(t − a).", "e": ["f′(x) = −2, f(1) = 3: f(−2) = 3 + (−2)(−3) = 9"]}, {"n": "Definite integrals", "h": "Antiderivative, then top minus bottom. Odd parts over −a to a cancel.", "e": ["∫ from −3 to 3 of (2x − 1) dx: the 2x part cancels, −1 × 6 = −6", "∫ from 0 to 2 of 3x² dx = 2³ − 0 = 8"]}]}, {"t": 15, "items": [{"n": "Polygons", "h": "Diagonals: n(n − 3)/2. Interior angles add to (n − 2)×180.", "e": ["A nonagon: 9×6/2 = 27 diagonals", "A heptagon: 5×180 = 900°"]}, {"n": "Pythagorean triples", "h": "3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples.", "e": ["Legs 9 and 12: 3×(3-4-5), so the hypotenuse is 15"]}, {"n": "Circles from equations", "h": "Complete the square to find the radius.", "e": ["x² + y² = 6x → (x − 3)² + y² = 9: area 9π"]}, {"n": "Equilateral triangles", "h": "Altitude = side × √3/2; area = side² × √3/4.", "e": ["Perimeter 510: side 170, altitude ≈ 170 × 0.866 ≈ 147"]}]}, {"t": 16, "items": [{"n": "Same base", "h": "Multiply → add exponents; divide → subtract; power of a power → multiply.", "e": ["A^k × A⁵ ÷ A² = A⁻¹: k + 5 − 2 = −1, k = −4"]}, {"n": "Logs undo powers", "h": "log_b(bⁿ) = n; work from the inside out.", "e": ["log₃(log₃ 27) = log₃ 3 = 1", "log₄ 16 = 2, so 2×16 − log₄ 16 = 30"]}, {"n": "Roots as exponents", "h": "ⁿ√(aᵐ) = a^(m/n).", "e": ["√(a⁶) × ∛(a³) = a³ × a = a⁴"]}]}, {"t": 17, "items": [{"n": "Reference angles and signs", "h": "Find the angle to the x-axis, use the special value, then the quadrant’s sign (positive: all in I, sine in II, tangent in III, cosine in IV).", "e": ["cos 330° = +cos 30° = √3/2", "sin(−120°) = −sin 60° = −√3/2"]}, {"n": "Identities that collapse", "h": "cos A cos B − sin A sin B = cos(A + B); 2cos²θ − 1 = cos 2θ; sin²θ + cos²θ = 1.", "e": ["(cos π/6)(cos π/3) − (sin π/6)(sin π/3) = cos(π/2) = 0", "2cos²(π/4) − 1 = cos(π/2) = 0"]}, {"n": "Polar to x and y", "h": "x = r cos θ, y = r sin θ.", "e": ["(1, 5π/6): y = sin(5π/6) = 1/2"]}]}, {"t": 18, "items": [{"n": "A missing value", "h": "Mean × count = total; subtract the values you know.", "e": ["5, 18, 19, 20 and ___ have mean 26: 130 − 62 = 68"]}, {"n": "Other means", "h": "Geometric mean √(ab); harmonic mean 2ab/(a + b). For two numbers, AM × HM = GM².", "e": ["4 and 9: geometric mean 6", "10 and 8: harmonic mean 160/18 = 80/9"]}, {"n": "Median and mode", "h": "Sort; the median is the middle (or the mean of the two middle ones); the mode is the most common.", "e": ["{1, 1, 0, 2, 5, 1, 3, 0, 2, 5}: median (1 + 2)/2 = 1.5, mode 1, sum 2.5"]}]}, {"t": 19, "items": [{"n": "Multiply like binomials", "h": "Then replace i² by −1.", "e": ["(3 − 4i)(1 + 2i) = 3 + 6i − 4i − 8i² = 11 + 2i, so a + b = 13"]}, {"n": "Conjugates", "h": "(a + bi)(a − bi) = a² + b².", "e": ["(7 + 4i)(7 − 4i) = 49 + 16 = 65"]}, {"n": "Powers of i", "h": "They repeat every 4: i, −1, −i, 1. Use the exponent’s remainder ÷ 4.", "e": ["i²⁶: 26 leaves 2 → −1"]}]}, {"t": 20, "items": [{"n": "Reading Roman numerals", "h": "I 1, V 5, X 10, L 50, C 100, D 500, M 1000. A smaller one before a larger one subtracts (IV 4, IX 9, XL 40, XC 90, CD 400, CM 900). A bar over a numeral multiplies it by 1,000.", "e": ["MCMXLVII = 1,000 + 900 + 40 + 7 = 1,947", "V̅ = 5,000"]}, {"n": "Do the arithmetic in ordinary numbers", "h": "Convert each numeral, compute, and give the answer as the problem asks.", "e": ["MCCLV × II = 1,255 × 2 = 2,510"]}]}, {"t": 21, "items": [{"n": "2×2 determinants", "h": "ad − bc.", "e": ["|1 9; −2 7| = 7 − (−18) = 25"]}, {"n": "3×3 determinants", "h": "Expand along a row with a zero: each entry times its 2×2 minor, signs + − +.", "e": ["[1 0 1; 2 3 5; 4 6 8] = 1(24 − 30) − 0 + 1(12 − 12) = −6"]}, {"n": "Solve for an unknown", "h": "Write ad − bc with the unknown and solve.", "e": ["|1 3k; 4 12| = 6: 12 − 12k = 6, k = 1/2"]}]}, {"t": "est", "items": [{"n": "Round one number, keep the other", "h": "Every tenth problem only needs to be within 5%. Round one factor to two significant digits.", "e": ["518 × 7,491 ≈ 518 × 7,500 = 3,885,000 (exact 3,880,338)"]}, {"n": "Roots by digit groups", "h": "Group digits in 2s (square root), 3s (cube root) or 4s from the right: one answer digit per group; the first group gives the first digit.", "e": ["∛202325203: 3 groups, 202 is a bit under 6³ = 216, so about 587"]}, {"n": "Division", "h": "Round the divisor, not the dividend.", "e": ["420,212 ÷ 223 ≈ 420,212 ÷ 220 ≈ 1,910 (exact 1,884)"]}, {"n": "Numbers to know", "h": "π ≈ 3.14, √2 ≈ 1.414, √3 ≈ 1.732, 1 mile = 5,280 feet, 1 inch = 2.54 cm.", "e": ["Circumference 424: area = C²/(4π) ≈ 179,776 ÷ 12.57 ≈ 14,300"]}]}];             // shortcut lessons, one per topic and one for estimation (scripts/ns_tricks.py)
+const TRICK = Object.fromEntries(TRICKS.map(l => [l.t, l]));
 // A problem can belong to several topics: t is its main topic, x its other topics.
 const topsOf = p => p.x ? [p.t, ...p.x] : [p.t];
 const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
@@ -935,7 +959,7 @@ function ask() {
   const before = fmt(parts[0]), after = parts.length > 1 ? fmt(parts.slice(1).join('___')) : '';
   $('#prob').innerHTML = `<span class="pn">(${p.n})</span>${before}${input}${after}`;
   $('#mark').innerHTML = ''; $('#mark').classList.remove('draw', 'ok');
-  $('#fb').innerHTML = ''; $('#fb').className = 'fb';
+  $('#fb').innerHTML = ''; $('#fb').className = 'fb'; $('#how').innerHTML = '';
   setActs('ask');
   $('#ans').focus({preventScroll:true});
   t0 = performance.now(); clearInterval(timer);
@@ -958,6 +982,17 @@ function record(p, ok) {
 }
 const CHECK = '<path d="M18 54 L40 76 L84 22"/>', CROSS = '<path d="M24 24 L76 76 M76 24 L24 76"/>';
 function mark(ok) { const m = $('#mark'); m.innerHTML = ok ? CHECK : CROSS; m.classList.toggle('ok', ok); m.classList.remove('draw'); void m.getBoundingClientRect(); m.classList.add('draw'); }
+function lessonHTML(l) {
+  return '<div class="tk">' + l.items.map(it => `<h4>${esc(it.n)}</h4><p>${fmt(it.h)}</p>` + it.e.map(x => `<p class="ex">${fmt(x)}</p>`).join('')).join('') + '</div>';
+}
+function lessonName(t) { return t === 'est' ? 'Estimation (every 10th problem)' : TOPICS[t]; }
+function howHTML(p, ok) {
+  let h = '';
+  if (p.w) h += `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'The fast way' : 'How to do it'}: ${esc(p.wm)}</summary><ol>${p.w.map(x => `<li>${fmt(x)}</li>`).join('')}</ol></details>`;
+  const t = p.r ? 'est' : topsOf(p)[0], l = TRICK[t];
+  if (l) h += `<details class="how"><summary>Shortcuts for ${esc(lessonName(t))}</summary>${lessonHTML(l)}</details>`;
+  return h;
+}
 function check(reveal) {
   if (!S || S.graded) return;
   const p = BYID[S.ids[S.i]], given = reveal ? '' : $('#ans').value;
@@ -973,6 +1008,7 @@ function check(reveal) {
   $('#fb').innerHTML = g.ok
     ? `Right. <small>${(ms / 1000).toFixed(1)} s${p.r ? `. Accepted range ${fmt(p.a)}` : p.f.length > 1 ? `. Also accepted: ${fmt(p.a)}` : ''}</small>`
     : `${reveal ? 'Answer' : 'Key'}: ${fmt(p.a)}${g.form ? '<small>Same value, but the key wants it in one of the forms shown.</small>' : ''}`;
+  $('#how').innerHTML = howHTML(p, g.ok);
   setActs(g.ok ? 'right' : 'wrong');
   $('#nextBtn').focus({preventScroll:true});
   renderGraded();
@@ -987,7 +1023,7 @@ $('#acts').addEventListener('click', e => {
   else if (a === 'override') {
     const r = S.res[S.res.length - 1], p = BYID[r.id]; r.ok = true; r.over = true;
     store.n[1]++; for (const i of topsOf(p)) { const t = store.t[i]; if (t) t[1]++; } store.missed = store.missed.filter(id => id !== p.id); hist()[p.id] = 1; try { if (window.UILPlan) UILPlan.undo(store, planTok, p.id); } catch (e) {} save(); totals();
-    mark(true); $('#fb').className = 'fb ok'; $('#fb').innerHTML = 'Counted as right.<small>Thanks. A few keys list only one form of an answer.</small>'; setActs('right'); renderGraded();
+    mark(true); $('#fb').className = 'fb ok'; $('#fb').innerHTML = 'Counted as right.<small>Thanks. A few keys list only one form of an answer.</small>'; $('#how').innerHTML = howHTML(p, true); setActs('right'); renderGraded();
   }
 });
 function gradedItems(list, showKey) {
@@ -1125,6 +1161,7 @@ const SLOTS = [[10,'Big addition and subtraction',21,'multiplication (8)'],[20,'
 let guideDone = false;
 function renderGuide() {
   if (guideDone) return; guideDone = true;
+  $('#tricksAll').innerHTML = [...TOPICS.map((_, i) => i), 'est'].filter(t => TRICK[t]).map(t => `<details class="how"><summary>${esc(lessonName(t))}</summary>${lessonHTML(TRICK[t])}</details>`).join('');
   const rows = TOPICS.map((t, i) => {
     const ps = BANK.filter(p => hasT(p, i)), q = [0, 0, 0, 0];
     for (const p of ps) q[Math.min(3, Math.floor((p.n - 1) / 20))]++;
@@ -1146,10 +1183,10 @@ function calc() {
 }
 $('#cLast').addEventListener('input', calc); $('#cRight').addEventListener('input', calc); calc();
 function route() {
-  const g = location.hash === '#test-guide';
+  const g = location.hash === '#test-guide' || location.hash === '#shortcuts';
   $('#navGuide').toggleAttribute('aria-current', false); $('#navPractice').toggleAttribute('aria-current', false);
   (g ? $('#navGuide') : $('#navPractice')).setAttribute('aria-current', 'page');
-  if (g) { clearInterval(timer); renderGuide(); show('guide'); return; }
+  if (g) { clearInterval(timer); renderGuide(); show('guide'); if (location.hash === '#shortcuts') $('#shortcuts').scrollIntoView(); return; }
   if (M && !M.done) { show('exam'); xTick(); return; }
   if (M && M.done) { show('results'); return; }
   if (S && S.done) show('results');
