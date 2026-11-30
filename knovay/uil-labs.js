@@ -73,17 +73,24 @@
     /* nothing floats over a timed mock test */
     + "body[data-v=exam] #uxsw,body[data-v=exam] #kv-report-btn{display:none!important}"
     /* the gear in the graphite contest strip: Knovay settings */
+    + "nav.contests #kv-find{flex:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;width:36px;height:36px;min-height:0;margin-left:12px;padding:0;border:0;border-radius:50%;color:#a5a8ae}"
+    + "nav.contests #kv-find:hover{color:#fff;background:rgba(255,255,255,.1)}"
+    + "nav.contests #kv-find[aria-current]{color:#f7c600}"
+    + "nav.contests #kv-find:focus-visible{outline:3px solid #f7c600;outline-offset:1px}"
+    + "nav.contests #kv-find+#kv-gear{margin-left:2px!important}"
+    + "body[data-v=exam] #kv-find{display:none!important}"
     + "nav.contests #kv-gear{flex:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;width:36px;height:36px;min-height:0;margin-left:12px;padding:0;border:0;border-radius:50%;color:#a5a8ae}"
     + "nav.contests #kv-gear:hover{color:#fff;background:rgba(255,255,255,.1)}"
     + "nav.contests #kv-gear[aria-current]{color:#f7c600}"
     + "nav.contests #kv-gear:focus-visible{outline:3px solid #f7c600;outline-offset:1px}"
     + "body[data-v=exam] #kv-gear{display:none!important}"
     + "nav.contests #kv-off{flex:none;align-self:center;margin-left:12px;padding:4px 10px;border-radius:999px;background:#3a3b40;color:#ecebe6;font-size:12.5px;font-weight:700;white-space:nowrap}"
-    + "@media(max-width:600px){nav.contests #kv-gear{margin-left:8px;width:34px;height:34px}}";
+    + "@media(max-width:600px){nav.contests #kv-gear,nav.contests #kv-find{margin-left:8px;width:34px;height:34px}}";
     document.head.appendChild(s);
   }
 
   var GEAR = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg>';
+  var FIND = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" style="display:block"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.4 15.4 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
   function buildGear(){
     var nav = document.querySelector("nav.contests");
     if (!nav || document.getElementById("kv-gear")) return;
@@ -91,6 +98,12 @@
     a.id = "kv-gear"; a.href = "https://knovay.com/settings/"; a.title = "Settings"; a.setAttribute("aria-label", "Settings");
     a.innerHTML = GEAR;
     nav.insertBefore(a, nav.querySelector(".kv-acct"));   /* the sign-in button (uil-sync.js) stays at the end */
+    /* search every question (/search/), starting in this page's contest */
+    var f = document.createElement("a"), pg = window.UIL_PAGE;
+    f.id = "kv-find"; f.href = "/search/" + (pg && pg.key ? "?c=" + pg.key : ""); f.title = "Search questions"; f.setAttribute("aria-label", "Search questions");
+    if (/^\/search\/?$/.test(location.pathname)) f.setAttribute("aria-current", "page");
+    f.innerHTML = FIND;
+    nav.insertBefore(f, a);
     /* "Offline" beside the gear while there's no connection (the site keeps working: see sw.js) */
     var off = document.createElement("span"); off.id = "kv-off"; off.textContent = "Offline"; off.setAttribute("role", "status");
     off.title = "No connection. Practice works; your progress is saved here and sent to your account later.";

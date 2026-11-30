@@ -1265,7 +1265,7 @@ window.SVQ = {grade, gradeWord, byId: id => BYID[id], all: () => ALL, start, sta
 fetch('bank.json').then(r => r.json()).then(data => {
   ALL = [...data.p, ...data.v, ...data.w];
   for (const q of ALL) { BYID[q.id] = q; (TEST[testKey(q)] || (TEST[testKey(q)] = [])).push(q); }
-  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow())) route();
+  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   if (VO.ok) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
 }).catch(() => { $('#loading').textContent = 'The word file did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
@@ -1280,7 +1280,7 @@ window.UIL_PAGE = {
   has: id => !!BYID[id],
   topics: () => TOPICS.map((_, topic) => { try { return String(TOPICS[topic].n); } catch (e) { return ''; } }),
   count: topic => { const pool = ALL.filter(passes); return pool.filter(TOPICS[topic].f).length; },
-  review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
+  review: (ids, label) => { if (!ids.length) return; PLAN_LABEL = label || 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i),
   mixed: () => start('mixed'),
   mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
@@ -1288,6 +1288,12 @@ window.UIL_PAGE = {
   mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
   mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
 };
+function planSearchNow() {   // #q=<id>,<id>…: questions opened from /search/
+  let ids = []; try { ids = decodeURIComponent(location.hash.slice(3)).split(',').filter(id => BYID[id]); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!ids.length) return false;
+  window.UIL_PAGE.review(ids.slice(0, 60), ids.length === 1 ? 'From search' : 'Search results'); return true;
+}
 function planReviewNow() {
   history.replaceState(null, '', location.pathname + location.search);
   if (!window.UILPlan || !UILPlan.reviewOn()) return false;

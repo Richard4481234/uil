@@ -1162,7 +1162,7 @@ window.CIEQ = {byId: id => BYID[id], all: () => BANK, essays: () => ES, start, m
 fetch('bank.json').then(r => r.json()).then(data => {
   BANK = data.q; for (const p of BANK) BYID[p.id] = p;
   ES = data.e; for (const e of ES) ESBY[e.id] = e;
-  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow())) route();
+  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
@@ -1176,7 +1176,7 @@ window.UIL_PAGE = {
   has: id => !!BYID[id],
   topics: () => TOPICS.map((_, topic) => { try { return String(tileLabel(topic)); } catch (e) { return ''; } }),
   count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
-  review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
+  review: (ids, label) => { if (!ids.length) return; PLAN_LABEL = label || 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i),
   mixed: () => start('mixed'),
   mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
@@ -1184,6 +1184,12 @@ window.UIL_PAGE = {
   mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
   mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
 };
+function planSearchNow() {   // #q=<id>,<id>…: questions opened from /search/
+  let ids = []; try { ids = decodeURIComponent(location.hash.slice(3)).split(',').filter(id => BYID[id]); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!ids.length) return false;
+  window.UIL_PAGE.review(ids.slice(0, 60), ids.length === 1 ? 'From search' : 'Search results'); return true;
+}
 function planReviewNow() {
   history.replaceState(null, '', location.pathname + location.search);
   if (!window.UILPlan || !UILPlan.reviewOn()) return false;

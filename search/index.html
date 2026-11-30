@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search every question | UIL Practice | Knovay</title>
+<meta name="description" content="Search all eleven UIL Practice contests by words, or by test and number (2023 District 13), and open any question to practice it.">
+<meta name="theme-color" content="#f7c600">
+<link rel="canonical" href="https://uil.knovay.com/search/">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2Y3YzYwMCIvPjxwYXRoIGQ9Ik04LjUgMjMuNSBMMjAuNSAxMS41IEwyMy41IDE0LjUgTDExLjUgMjYuNSBMNy41IDI3LjUgWiIgZmlsbD0iIzE0MTUxOCIvPjxwYXRoIGQ9Ik0yMS44IDEwLjIgTDIzLjMgOC43IEwyNi4zIDExLjcgTDI0LjggMTMuMiBaIiBmaWxsPSIjZDExMjFmIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Public+Sans:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Search every question: the query is written on the yellow header like an answer on its blank;
+   results are lines of an answer sheet, with matches marked in highlighter. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#141518,#ecebe6);--soft:light-dark(#5d6068,#a5a8ae);--rule:light-dark(#d8dade,#33353b);--tint:light-dark(#f4f5f7,#1f2024);--yel:#f7c600;--yelink:#141518;--red:light-dark(#d1121f,#ff5c61);--mark:light-dark(#ffe46b,rgba(247,198,0,.34))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+
+.contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
+.contests[hidden]{display:none}
+.contests .wrap{display:flex;align-items:stretch;gap:0 26px;overflow-x:auto;scrollbar-width:none}
+.contests .wrap::-webkit-scrollbar{display:none}
+.contests a{display:flex;flex:none;align-items:center;min-height:44px;color:#a5a8ae;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
+.contests a:hover{color:#fff}
+.contests a[aria-current=page]{color:#fff;border-bottom-color:#f7c600}
+.contests a.all{color:#ecebe6;margin-right:8px}
+.contests a.all::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 9px 0 3px}
+.contests a:focus-visible{outline:3px solid #f7c600;outline-offset:-3px}
+.contests .sh{display:none}
+@media(max-width:1700px){.contests a:not(.all) .lg{display:none}.contests .sh{display:inline}}
+@media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.head{background:var(--yel);color:var(--yelink);padding-block:clamp(24px,3.6vw,46px)}
+h1{font:700 clamp(32px,4.6vw,52px)/1.04 Tinos,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 8px}
+.head p{margin:0;max-width:66ch;font-size:17px}
+.find{display:flex;gap:10px;margin-top:20px;max-width:820px}
+.find input{flex:1;min-width:0;height:58px;padding:6px 16px;border:2px solid #141518;border-radius:8px;background:#fff;color:#141518;font:400 clamp(21px,2.4vw,26px)/1.2 Tinos,"Times New Roman",serif}
+.find input::placeholder{color:#7a7d84}
+.find input::-webkit-search-cancel-button{cursor:pointer}
+.find button{height:58px;padding:0 22px;border:2px solid #141518;border-radius:8px;background:#141518;color:#fff;font:700 16px "Public Sans",sans-serif;cursor:pointer}
+.find input:focus-visible,.find button:focus-visible{outline:3px solid #141518;outline-offset:3px}
+.try{margin-top:12px!important;font-size:15px!important}
+.try a{color:inherit;text-underline-offset:3px}
+main{padding-block:22px 40px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:baseline;gap:7px;min-height:40px;padding:7px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:600 14.5px "Public Sans",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .ct{font:700 19px/1 Caveat,cursive;color:var(--red)}
+.chip[aria-pressed=true] .ct{color:var(--yel)}
+.chip.zero{color:var(--soft)}.chip.zero .ct{color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+#st{margin:0;font-size:16px}
+#st b{font:700 25px/1 Caveat,cursive;color:var(--red);margin-right:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}
+.btn.sec{background:var(--bg);color:var(--ink)}
+.btn:hover{filter:brightness(.95)}
+#res{list-style:none;margin:0;padding:0}
+#res li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:14px 4px 14px 0;border-bottom:1px solid var(--rule)}
+#res li:hover{background:var(--tint)}
+.r-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.r-t{font:700 19px/1.25 Tinos,"Times New Roman",serif;color:var(--ink);text-decoration:none}
+.r-t::after{content:"";position:absolute;inset:0}
+.r-t:focus-visible{outline:none}
+#res li:has(.r-t:focus-visible){outline:3px solid var(--ink);outline-offset:-3px}
+.r-c{font-size:13.5px;font-weight:700}
+.r-tp{font-size:13.5px;color:var(--soft)}
+.r-x{grid-column:1;margin:4px 0 0;max-width:78ch;overflow-wrap:anywhere}
+.r-m{grid-column:1;margin:2px 0 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.r-go{grid-column:2;grid-row:1/span 3;align-self:center;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.more{margin-top:18px}
+.empty{margin:18px 0 0;max-width:70ch;color:var(--soft)}
+.empty b{color:var(--ink)}
+.how{margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px 34px;font-size:15px;color:var(--soft)}
+.how p{margin:0}.how b{color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding-block:22px 92px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px}
+footer a{color:inherit}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.chips::-webkit-scrollbar{display:none}.chips li{flex:none}.find{flex-direction:column}.find button{height:50px}#res li{grid-template-columns:minmax(0,1fr)}.r-go{display:none}.chip{min-height:38px;padding:6px 12px}}
+</style>
+</head>
+<body>
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../number-sense/">Number Sense</a><a href="../calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="../mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="../science/">Science</a><a href="../computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="../accounting/">Accounting</a><a href="../spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="../literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="../social-studies/">Social Studies</a><a href="../current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="../copy-editing/">Copy Editing</a></div></nav>
+<header class="band head">
+  <div class="wrap">
+    <h1>Search every question</h1>
+    <p>Find a question in any of the eleven contests by its words, or by test and number. Open one to practice it.</p>
+    <form class="find" role="search" id="form" action="./">
+      <label class="sr" for="q">Search the questions</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Words, or a test and number">
+      <button type="submit">Search</button>
+    </form>
+    <p class="try">Try <a href="?q=derivative">derivative</a>, <a href="?q=2023+District+13">2023 District 13</a>, <a href="?q=Shakespeare">Shakespeare</a>, <a href="?q=Number+Sense+2024+State+40">Number Sense 2024 State 40</a> or <a href="?q=%22balance+sheet%22">"balance sheet"</a>.</p>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <ul class="chips" id="chips" aria-label="Contests"></ul>
+    <div class="bar"><p id="st" role="status" aria-live="polite">Loading the questions…</p><span id="all"></span></div>
+    <ol id="res"></ol>
+    <div class="more" id="more"></div>
+    <div class="how">
+      <p><b>Words.</b> Every word you type must appear in the question or its answer choices, in any order. Put a phrase in quotes to keep it together.</p>
+      <p><b>Tests.</b> A year with a level or a number finds a past test: <i>2022 Region</i>, <i>State 42</i>, <i>2025 Inv A #7</i>. Science numbers take their section: <i>2024 District C12</i>.</p>
+      <p><b>One contest.</b> Pick a contest above, or name it: <i>Calculator 2023 District 61</i>. Then practice all the questions you found at once.</p>
+    </div>
+  </div>
+</main>
+<footer class="band"><div class="wrap">
+  <p>Questions: UIL High School academic contest tests, 2021–2026. <a href="../">All contests</a> · <a href="https://knovay.com/privacy.html">Privacy</a> · <a href="https://knovay.com/settings/">Settings</a></p>
+</div></footer>
+<script>
+{
+const $ = s => document.querySelector(s);
+const CONTESTS = [{"k": "ns", "name": "Number Sense", "short": "Number Sense", "path": "number-sense", "levels": ["Invitational A", "Invitational B", "District", "Regional", "State"]}, {"k": "ca", "name": "Calculator Applications", "short": "Calculator", "path": "calculator-applications", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "ma", "name": "Mathematics", "short": "Math", "path": "mathematics", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "sc", "name": "Science", "short": "Science", "path": "science", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "cs", "name": "Computer Science", "short": "CS", "path": "computer-science", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "ac", "name": "Accounting", "short": "Accounting", "path": "accounting", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "sv", "name": "Spelling & Vocabulary", "short": "Spelling", "path": "spelling-vocabulary", "levels": ["District", "Region", "State"]}, {"k": "lc", "name": "Literary Criticism", "short": "Lit Crit", "path": "literary-criticism", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "ss", "name": "Social Studies", "short": "Social Studies", "path": "social-studies", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "ci", "name": "Current Issues & Events", "short": "Current Issues", "path": "current-issues-events", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}, {"k": "ce", "name": "Copy Editing", "short": "Copy Editing", "path": "copy-editing", "levels": ["Invitational A", "Invitational B", "District", "Region", "State"]}];   // [{k, name, short, path, levels}], the order of the contest strip
+const TOPICS = {"ns": ["Arithmetic & mental math", "Powers & roots", "Fractions & decimals", "Functions & coordinate geometry", "Number bases", "Polynomials & roots", "Sequences & series", "Unit & money conversions", "Remainders & modular arithmetic", "Percents", "Number theory", "Algebra & equations", "Counting, probability & sets", "Repeating decimals", "Calculus", "Geometry", "Exponents & logs", "Trig & polar", "Statistics", "Complex numbers", "Roman numerals", "Matrices & determinants"], "ca": ["Arithmetic & powers", "Roots", "Logs & exponentials", "Trig functions", "Basic arithmetic in words", "Money, percent & interest", "Unit conversions & rates", "Motion, physics & science", "Measurement & shapes", "Statistics & data", "Equations & roots", "Calculus: slopes, areas & optimization", "Matrices & determinants", "Counting & integers", "Area", "Volume", "Surface area", "Lengths & perimeter", "Unknown marked in the drawing", "Angles", "Graphs & curves"], "ma": ["Algebra & functions", "Geometry", "Trigonometry", "Conics & polar", "Sequences & series", "Number theory", "Probability & counting", "Statistics", "Calculus", "Applied & consumer math"], "sc": ["Cell structure & function", "Biochemistry & enzymes", "Cellular respiration & photosynthesis", "Cell division", "Genetics & inheritance", "Molecular biology & biotechnology", "Evolution & population genetics", "Classification & diversity", "Ecology", "Anatomy & physiology", "Microbiology & disease", "General biology", "Atomic structure & periodicity", "Bonding & molecular structure", "Nomenclature & formulas", "Stoichiometry & reactions", "Gases", "Thermochemistry & thermodynamics", "Solutions & solubility", "Acids & bases", "Equilibrium", "Kinetics", "Electrochemistry & redox", "General chemistry", "Directed reading (P1–P3)", "Astronomy", "Measurement, units & sig figs", "Kinematics", "Forces", "Work, energy & momentum", "Circular & rotational motion", "Waves, sound & oscillation", "Thermodynamics & fluids", "DC circuits", "Electric fields & potential", "Magnetic fields & forces", "Induction, EM waves & AC", "Optics", "Modern & quantum physics", "Nuclear & particle physics"], "cs": ["Arithmetic & operators", "Data types & casting", "Conditionals & switch", "Loops", "Strings & characters", "Math class", "Output formatting", "Scanner & input", "Exceptions & errors", "Java language & API facts", "Arrays", "Lists & collections", "Maps & sets", "Stacks & queues", "Classes & inheritance", "Lambdas & streams", "Recursion", "Regular expressions", "Number systems & bases", "Bitwise operators", "Boolean logic", "Big-O & algorithms", "Trees", "Graphs", "Prefix/postfix expressions"], "ac": ["Accounting equation & transaction analysis", "Debits, credits & normal balances", "Account classification", "Special journals & subsidiary ledgers", "Work sheet & trial balance", "Adjusting entries & accruals/deferrals", "Closing entries", "Financial statements & owner’s equity", "Purchases, sales & discounts", "Cost of merchandise sold & gross profit", "Inventory costing", "Plant assets & depreciation", "Uncollectible accounts", "Notes & interest", "Bank reconciliation & checks", "Petty cash", "Payroll & payroll taxes", "Partnerships", "Corporations, stock & dividends", "Ratios, analysis & cash flow", "Accounting concepts, principles & ethics"], "sv": ["Part II words", "Tiebreaker words", "Capital letters", "Accent marks", "Spaces, hyphens and apostrophes", "Alternate spellings", "Outside words", "Wrong letters", "Doubled or single letters", "Spaces, hyphens and apostrophes", "Capitals and accents", "Words in context", "Meanings, synonyms and antonyms", "Origins and roots", "People, places and names"], "lc": ["Prize winners", "Authors and works", "Periods and movements", "Criticism and theory", "Verse: meter, rhyme and stanza", "Genres and forms", "Terms and devices", "Death of a Salesman", "Heart of Darkness", "Wordsworth's poems", "The Tragedy of Macbeth", "The Great Gatsby", "Browning's poems", "Our Town", "Frankenstein", "Shakespeare's sonnets", "The Glass Menagerie", "Silas Marner", "Yeats's poems", "Much Ado about Nothing", "The Sketch Book of Geoffrey Crayon", "Dickinson's poems", "The Iceman Cometh", "To Kill a Mockingbird", "Shakespeare's sonnets", "Meter and rhythm", "Rhyme and sound", "Form and structure", "Figures of speech", "Meaning, tone and theme"], "ss": ["The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire", "Nuclear Folly", "A Magnificent Catastrophe", "His Majesty’s Opponent", "New World Coming", "Rome 1960", "Honor in the Dust", "The Global Cold War", "Factionalism in the early U.S.", "Modern South Asia", "The 1920s", "The Modern Olympics", "American Empire"], "ci": ["War and conflict", "International", "Domestic", "Economics", "Science, technology and environment", "Education, awards, media and deaths", "Texas", "2025–26", "2024–25", "2023–24", "2022–23", "2021–22", "2020–21"], "ce": ["Numbers & measurements", "Dates & times", "Abbreviations & acronyms", "Capitalization", "Titles of people", "Spelling", "Commonly confused words", "Grammar & usage", "Hyphens & compound words", "Punctuation", "Sentence structure", "Wordiness & clarity", "Places & geography", "Inclusive & precise language", "Brands, titles of works & names"]};       // each contest's topic names (src/coach_topics.json)
+const BYK = Object.fromEntries(CONTESTS.map(c => [c.k, c]));
+const PAGE = 60, BATCH = 40;     // results shown at a time; the most questions one "Practice these" opens
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[−–—]/g, '-').replace(/[’‘ʼ]/g, "'").replace(/[“”]/g, '"');
+const LCODE = {'invitational a': 0, 'invitational b': 1, 'district': 2, 'region': 3, 'regional': 3, 'state': 4};
+const LNAME = ['Invitational A', 'Invitational B', 'District', 'Region', 'State'];
+const STOP = new Set(['a', 'an', 'the', 'of', 'and', 'or', 'in', 'on', 'to', 'is', 'for', 'by', 'at', 'with']);
+let ITEMS = [], IDS = {}, COUNT = {}, loaded = false, failed = [];
+const url = new URLSearchParams(location.search);
+let Q = url.get('q') || '', C = BYK[url.get('c')] ? url.get('c') : '', shown = PAGE;
+
+// ---------- the questions: one small index per contest (<contest>/search.json, written by the build)
+async function load() {
+  const got = await Promise.allSettled(CONTESTS.map(c => fetch(`../${c.path}/search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+  got.forEach((r, i) => {
+    const c = CONTESTS[i];
+    if (r.status !== 'fulfilled') { failed.push(c.name); return; }
+    COUNT[c.k] = r.value.v.length;
+    for (const [id, y, l, n, lab, text, more, t] of r.value.v) {
+      const it = {k: c.k, id, y, l, lc: LCODE[norm(c.levels[l] || '')] ?? l, n, lab, text, more, t, h: norm(text), m: norm(more), sec: c.k === 'sc' ? lab[0].toLowerCase() : ''};
+      ITEMS.push(it); (IDS[norm(id)] || (IDS[norm(id)] = [])).push(it);   // several contests number their questions alike (26A01)
+    }
+  });
+  loaded = true; render();
+}
+
+// ---------- reading the query: words, or a test (year, level, number) and maybe a contest
+const LEVEL_RX = [[/\b(?:invitational|inv\.?)\s*a\b|\bi-?a\b/, 0], [/\b(?:invitational|inv\.?)\s*b\b|\bi-?b\b/, 1], [/\b(?:district|dist\.?)(?![a-z])/, 2], [/\b(?:regional|region|reg\.?)(?![a-z])/, 3], [/\bstate\b/, 4]];
+const CONTEST_RX = [[/\bnumber sense\b|\bns\b/, 'ns'], [/\bcalculator(?: applications)?\b|\bcalc\b/, 'ca'], [/\bcomputer science\b|\bcomp sci\b|\bcs\b/, 'cs'], [/\bmathematics\b|\bmath\b/, 'ma'],
+  [/\bscience\b|\bsci\b/, 'sc'], [/\baccounting\b|\bacct\b/, 'ac'], [/\bspelling(?: (?:and|&) vocabulary)?\b|\bvocabulary\b|\bvocab\b/, 'sv'], [/\bliterary criticism\b|\blit ?crit\b/, 'lc'],
+  [/\bsocial studies\b/, 'ss'], [/\bcurrent (?:issues(?: (?:and|&) events)?|events)\b/, 'ci'], [/\bcopy ?editing\b/, 'ce']];
+function parse(raw) {
+  let s = ' ' + norm(raw).trim() + ' ';
+  const f = {y: null, l: null, n: null, sec: '', k: '', words: [], test: false, id: IDS[norm(raw).trim()] || null};
+  const take = rx => { const m = s.match(rx); if (m) s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length); return m; };
+  const phrases = []; s = s.replace(/"([^"]*)"?/g, (_, p) => { if (p.trim()) phrases.push(p.trim()); return ' '; });
+  let m, lev = null, levText = '', yText = '';
+  if ((m = take(/\b(202\d)\s*-?\s*([abdrs])(?![a-z])/))) { f.y = +m[1]; lev = 'abdrs'.indexOf(m[2]); }   // 2023A, 2024-D
+  else if ((m = take(/\b(202\d)\b/))) { f.y = +m[1]; yText = m[1]; }
+  if (lev === null) for (const [rx, l] of LEVEL_RX) if ((m = take(rx))) { lev = l; levText = m[0].trim(); break; }
+  let explicit = !!(m = take(/(?:#\s*|\bno\.?\s*|\bnumber\s+|\bproblem\s+|\bquestion\s+|\bitem\s+|\bword\s+|\bq)(\d{1,3})\b/));
+  if (m) f.n = +m[1];
+  else if ((m = take(/\b([bcp])(\d{1,2})\b/))) { f.sec = m[1]; f.n = +m[2]; explicit = true; }
+  // a test needs two of year, level and number, or a marked number; a lone level is a word ("state")
+  f.test = explicit || (f.y !== null && lev !== null);
+  if (!f.test && f.y !== null) { const rest = s.replace(/[^a-z0-9]+/g, ' ').trim(); f.test = !rest || CONTEST_RX.some(([rx]) => rx.test(' ' + rest + ' ') && !rest.replace(rx, '').trim()); }
+  if (!f.test && lev !== null && (m = s.match(/\b(\d{1,3})\b/))) f.test = true;
+  if (f.test) {
+    f.l = lev;
+    if (f.n === null && (m = take(/\b(\d{1,3})\b/))) f.n = +m[1];
+    for (const [rx, k] of CONTEST_RX) if (take(rx)) { f.k = k; break; }
+  } else {
+    if (lev !== null) s += ' ' + levText;
+    if (yText) s += ' ' + yText;
+  }
+  for (const w of s.split(/\s+/)) { const t = w.replace(/^[^\w#$%]+|[^\w%]+$/g, ''); if (t && !STOP.has(t) && (t.length > 1 || /\d/.test(t))) f.words.push(t); }
+  f.words.push(...phrases);
+  return f;
+}
+
+// ---------- matching and ranking
+function score(it, words) {
+  let s = 0;
+  for (const w of words) {
+    const i = it.h.indexOf(w);
+    if (i >= 0) s += (i === 0 || !/[a-z0-9]/.test(it.h[i - 1])) ? 4 : 2;
+    else if (it.m.includes(w)) s += 1;
+    else return -1;
+  }
+  return s;
+}
+function search(f) {
+  if (f.id) return f.id;
+  if (!f.test && !f.words.length) return [];
+  const out = [];
+  for (const it of ITEMS) {
+    if (f.k && it.k !== f.k) continue;
+    if (f.y !== null && it.y !== f.y) continue;
+    if (f.l !== null && it.lc !== f.l) continue;
+    if (f.n !== null && it.n !== f.n) continue;
+    if (f.sec && it.sec !== f.sec) continue;
+    const s = f.words.length ? score(it, f.words) : 0;
+    if (s >= 0) out.push([s, it]);
+  }
+  out.sort((a, b) => b[0] - a[0] || (f.test && !f.words.length ? 0 : b[1].y - a[1].y || b[1].lc - a[1].lc));
+  return out.map(x => x[1]);
+}
+
+// ---------- showing results
+function normMap(text) {   // the query's matches are found in norm(text); this maps them back to text
+  let n = '', map = [];
+  for (let i = 0; i < text.length; i++) { const c = norm(text[i]); for (let j = 0; j < c.length; j++) { n += c[j]; map.push(i); } }
+  map.push(text.length); return [n, map];
+}
+function marked(text, words, lead) {
+  if (!words.length) return esc(text);
+  const [n, map] = normMap(text), R = [];
+  for (const w of words) { let i = n.indexOf(w); while (i >= 0 && R.length < 40) { R.push([map[i], map[i + w.length - 1] + 1]); i = n.indexOf(w, i + w.length); } }
+  if (!R.length) return esc(text);
+  R.sort((a, b) => a[0] - b[0]);
+  let from = 0, h = '';
+  if (lead && R[0][0] > 110) { from = text.lastIndexOf(' ', R[0][0] - 50) + 1; h = '…'; }
+  let at = from;
+  for (const [a, b] of R) { if (b <= at) continue; const s = Math.max(a, at); h += esc(text.slice(at, s)) + '<mark>' + esc(text.slice(s, b)) + '</mark>'; at = b; }
+  return h + esc(text.slice(at));
+}
+const testName = it => `${it.y} ${BYK[it.k].levels[it.l] || ''}`;
+const link = (k, ids) => `../${BYK[k].path}/#q=${ids.map(encodeURIComponent).join(',')}`;
+function describe(f) {
+  if (f.id) return '';
+  const parts = [];
+  if (f.k) parts.push(BYK[f.k].name);
+  if (f.y !== null || f.l !== null) parts.push([f.y, f.l !== null ? LNAME[f.l] : ''].filter(x => x !== null && x !== '').join(' ') + (f.y !== null && f.l === null ? ' tests' : f.y === null ? ' tests' : ''));
+  if (f.n !== null) parts.push((f.sec ? f.sec.toUpperCase() : 'number ') + f.n);
+  const t = parts.join(', '), w = f.words.length ? `“${f.words.join(' ')}”` : '';
+  return [t, w].filter(Boolean).join(' with ');
+}
+function render() {
+  $('#q').value === Q || ($('#q').value = Q);
+  const f = loaded ? parse(Q) : null;
+  const all = f ? search(f) : [];
+  const per = {}; for (const it of all) per[it.k] = (per[it.k] || 0) + 1;
+  const active = !!(f && (f.id || f.test || f.words.length));
+  const k = (f && f.k) || C;   // a contest named in the query wins over the chip
+  const list = k ? all.filter(it => it.k === k) : all;
+  // the contest chips: how many matches each has (or how many questions, before a search)
+  const n = c => active ? (per[c] || 0) : (COUNT[c] || 0);
+  $('#chips').innerHTML = [`<li><button type="button" class="chip" data-k="" aria-pressed="${!k}">All contests${loaded ? `<span class="ct">${active ? all.length.toLocaleString() : ITEMS.length.toLocaleString()}</span>` : ''}</button></li>`]
+    .concat(CONTESTS.map(c => `<li><button type="button" class="chip${loaded && !n(c.k) ? ' zero' : ''}" data-k="${c.k}" aria-pressed="${k === c.k}">${esc(c.short)}${loaded ? `<span class="ct">${n(c.k).toLocaleString()}</span>` : ''}</button></li>`)).join('');
+  const st = $('#st');
+  if (!loaded) { st.textContent = 'Loading the questions…'; return; }
+  const where = k ? ` in ${BYK[k].name}` : '';
+  const note = failed.length ? ` ${failed.join(', ')} couldn’t load${navigator.onLine === false ? ' offline' : ''}.` : '';
+  $('#all').innerHTML = ''; $('#more').innerHTML = '';
+  if (!active) {
+    st.innerHTML = esc(`Type some words, or a test and number${where}.` + note);
+    $('#res').innerHTML = ''; return;
+  }
+  const what = describe(f);
+  st.innerHTML = list.length
+    ? `<b>${list.length.toLocaleString()}</b> ${list.length === 1 ? 'question' : 'questions'}${what ? ` for ${esc(what)}` : ''}${esc(where)}${!k && Object.keys(per).length > 1 ? ` in ${Object.keys(per).length} contests` : ''}.${esc(note)}`
+    : esc(`No questions${what ? ` for ${what}` : ''}${where}. ${f.words.length > 1 ? 'Try fewer words, or ' : 'Try '}${k && all.length ? 'All contests' : 'another spelling'}.` + note);
+  // practice them all at once when they're in one contest
+  const ks = Object.keys(per), one = k || (ks.length === 1 ? ks[0] : '');
+  if (one && list.length > 1) {
+    const ids = list.slice(0, BATCH).map(it => it.id);
+    $('#all').innerHTML = `<a class="btn" href="${link(one, ids)}">${list.length > BATCH ? `Practice the first ${BATCH}` : `Practice these ${list.length}`}</a>`;
+  }
+  $('#res').innerHTML = list.slice(0, shown).map(it => {
+    const c = BYK[it.k], tp = it.t >= 0 && TOPICS[it.k] ? TOPICS[it.k][it.t] : '';
+    const inMore = f.words.length && f.words.some(w => !it.h.includes(w) && it.m.includes(w));
+    return `<li><div class="r-h"><a class="r-t" href="${link(it.k, [it.id])}">${esc(testName(it))}, ${esc(it.lab)}</a>${k ? '' : `<span class="r-c">${esc(c.name)}</span>`}${tp ? `<span class="r-tp">${esc(tp)}</span>` : ''}</div>`
+      + `<p class="r-x">${marked(it.text, f.words, true)}</p>${inMore ? `<p class="r-m">${marked(it.more, f.words, true)}</p>` : ''}<span class="r-go" aria-hidden="true">Practice</span></li>`;
+  }).join('');
+  if (list.length > shown) $('#more').innerHTML = `<button type="button" class="btn sec" id="moreBtn">Show ${Math.min(PAGE, list.length - shown)} more</button>`;
+}
+function remember() {
+  const p = new URLSearchParams(); if (Q.trim()) p.set('q', Q.trim()); if (C) p.set('c', C);
+  const s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+}
+let tm = 0;
+$('#q').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { Q = e.target.value; shown = PAGE; remember(); render(); }, 160); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(tm); Q = $('#q').value; shown = PAGE; remember(); render(); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; C = b.dataset.k; shown = PAGE; remember(); render(); });
+$('#more').addEventListener('click', e => { if (!e.target.closest('#moreBtn')) return; const at = shown; shown += PAGE; render(); const li = $('#res').children[at]; if (li) li.querySelector('.r-t').focus(); });
+for (const a of document.querySelectorAll('.try a')) a.addEventListener('click', e => { e.preventDefault(); Q = new URLSearchParams(a.getAttribute('href').slice(1)).get('q'); shown = PAGE; remember(); render(); $('#q').focus(); });
+window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+render(); load();
+if (!Q) $('#q').focus({preventScroll: true});
+}
+</script>
+<script src="../knovay/uil-sync-core.js" defer></script>
+<script src="../knovay/uil-labs.js" defer></script>
+<script type="module" src="../knovay/uil-firebase.js"></script>
+<script type="module" src="../knovay/uil-sync.js"></script>
+</body>
+</html>
