@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://uil.knovay.com/og-image.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2Y3YzYwMCIvPjxwYXRoIGQ9Ik04LjUgMjMuNSBMMjAuNSAxMS41IEwyMy41IDE0LjUgTDExLjUgMjYuNSBMNy41IDI3LjUgWiIgZmlsbD0iIzE0MTUxOCIvPjxwYXRoIGQ9Ik0yMS44IDEwLjIgTDIzLjMgOC43IEwyNi4zIDExLjcgTDI0LjggMTMuMiBaIiBmaWxsPSIjZDExMjFmIi8+PC9zdmc+">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -95,6 +96,23 @@ main{padding-block:clamp(26px,3.4vw,44px)}
 .notes{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px;font-size:15px;color:var(--soft);max-width:1100px}
 .notes p{margin:0}
 .notes b{color:var(--ink)}
+/* practice offline: one ruled line per contest, like an answer sheet */
+.offline{margin-top:34px;border-top:2px solid var(--ink);padding-top:18px;scroll-margin-top:20px}
+.offline .off-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.offline h2{font:700 clamp(26px,2.6vw,32px)/1.1 Tinos,"Times New Roman",serif;margin:0}
+.offline .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.off-note{margin:10px 0 14px;color:var(--soft);font-size:15px;max-width:76ch}
+.off-note b{color:var(--ink)}
+.off-err{margin:0 0 12px;color:var(--red);font-size:15px}
+.off-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px}
+.off-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;border-bottom:1px solid var(--rule);padding:6px 0}
+.off-name{font-weight:600}.off-name small{color:var(--soft);font-weight:400;margin-left:4px}
+.off-ok{font:700 20px/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.off-list .btn{min-height:38px;padding:6px 14px}
+.off-list .btn.lnk{padding-inline:4px}
+.off-list li>span:last-child,.off-list li .off-ok{margin-left:auto}
+.off-bar{display:block;width:120px;height:8px;border-radius:4px;background:var(--tint);border:1px solid var(--rule);overflow:hidden}
+.off-bar i{display:block;height:100%;background:var(--ink)}
 footer{border-top:1px solid var(--rule);padding-block:22px 92px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
 footer a{color:inherit}
@@ -119,6 +137,7 @@ footer a{color:inherit}
   <div class="wrap">
     <section id="kvp-hub" hidden></section>
     <div class="grid" id="cards"></div>
+    <section class="offline" id="offline" aria-labelledby="offH"></section>
     <div class="notes">
       <p><b>Graded the way UIL grades.</b> Number Sense answer forms, Calculator Applications significant digits, the +6/−2 of Mathematics, Science and Computer Science, the typed short answers that end the Computer Science test, Accounting's amounts, letter codes, DR/CR and bracketed losses, Spelling's capitals and accent marks, the 1-, 2- and 3-point parts of Literary Criticism and Social Studies, the 2-point questions of Current Issues and Events, and the first four corrections of Copy Editing, each by its contest's rules.</p>
       <p><b>No account needed.</b> Your totals, missed problems and study plan are saved in this browser. Sign in (top right) to keep them on every device, or to join your team.</p>
@@ -200,6 +219,7 @@ window.addEventListener('pageshow', render);
 window.addEventListener('storage', render);
 }
 </script>
+<script src="knovay/uil-offline.js" defer></script>
 <script src="knovay/uil-sync-core.js" defer></script>
 <script src="knovay/uil-labs.js" defer></script>
 <script type="module" src="knovay/uil-firebase.js"></script>

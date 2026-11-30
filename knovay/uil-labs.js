@@ -78,6 +78,7 @@
     + "nav.contests #kv-gear[aria-current]{color:#f7c600}"
     + "nav.contests #kv-gear:focus-visible{outline:3px solid #f7c600;outline-offset:1px}"
     + "body[data-v=exam] #kv-gear{display:none!important}"
+    + "nav.contests #kv-off{flex:none;align-self:center;margin-left:12px;padding:4px 10px;border-radius:999px;background:#3a3b40;color:#ecebe6;font-size:12.5px;font-weight:700;white-space:nowrap}"
     + "@media(max-width:600px){nav.contests #kv-gear{margin-left:8px;width:34px;height:34px}}";
     document.head.appendChild(s);
   }
@@ -90,6 +91,20 @@
     a.id = "kv-gear"; a.href = "https://knovay.com/settings/"; a.title = "Settings"; a.setAttribute("aria-label", "Settings");
     a.innerHTML = GEAR;
     nav.insertBefore(a, nav.querySelector(".kv-acct"));   /* the sign-in button (uil-sync.js) stays at the end */
+    /* "Offline" beside the gear while there's no connection (the site keeps working: see sw.js) */
+    var off = document.createElement("span"); off.id = "kv-off"; off.textContent = "Offline"; off.setAttribute("role", "status");
+    off.title = "No connection. Practice works; your progress is saved here and sent to your account later.";
+    nav.insertBefore(off, a);
+    function net(){ off.hidden = navigator.onLine !== false; }
+    window.addEventListener("online", net); window.addEventListener("offline", net); net();
+  }
+  /* the service worker that keeps the site working offline (sw.js) */
+  function registerSW(){
+    try {
+      if (!("serviceWorker" in navigator)) return;
+      if (location.protocol !== "https:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    } catch (e) {}
   }
 
   function buildSwitcher(){
@@ -177,5 +192,5 @@
     var d = card.querySelector(".kv-done"); d.addEventListener("click", closeModal); d.focus();
   }
 
-  ready(function(){ css(); buildButton(); buildSwitcher(); buildGear(); });
+  ready(function(){ css(); buildButton(); buildSwitcher(); buildGear(); registerSW(); });
 })();

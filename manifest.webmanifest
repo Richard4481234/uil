@@ -1,0 +1,48 @@
+{
+ "name": "UIL Practice",
+ "short_name": "UIL Practice",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "description": "Practice for eleven UIL High School academic contests with every question from the 2021–2026 tests.",
+ "background_color": "#f7c600",
+ "theme_color": "#141518",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Number Sense",
+   "url": "/number-sense/"
+  },
+  {
+   "name": "Calculator Applications",
+   "url": "/calculator-applications/"
+  },
+  {
+   "name": "Mathematics",
+   "url": "/mathematics/"
+  },
+  {
+   "name": "Science",
+   "url": "/science/"
+  }
+ ]
+}
