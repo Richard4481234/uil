@@ -32,7 +32,7 @@
       get: function (read) {
         var p = read(PREFS), sv = read(SV), s = obj(sv) && obj(sv.s) ? sv.s : {};
         p = obj(p) ? p : {};
-        return { goal: GOALS.indexOf(+p.goal) >= 0 ? +p.goal : 20, plan: p.plan !== false, review: p.review !== false,
+        return { goal: GOALS.indexOf(+p.goal) >= 0 ? +p.goal : 20, plan: p.plan !== false, review: p.review !== false, at: +p.at || 0,
                  sv: { rate: RATES.indexOf(+s.rate) >= 0 ? +s.rate : 0.85, readDef: s.readDef !== false, showDef: s.showDef !== false, auto: s.auto !== false, voice: typeof s.voice === "string" ? s.voice : "" } };
       },
       set: function (set, read) {
@@ -43,6 +43,7 @@
         }
         if ("plan" in set) p.plan = !!set.plan;
         if ("review" in set) p.review = !!set.review;
+        if ("goal" in set || "plan" in set || "review" in set) p.at = +set.at > 0 ? +set.at : Date.now();   // the account's copy keeps its own time
         localStorage.setItem(PREFS, JSON.stringify(p));
         if (obj(set.sv)) {
           var sv = read(SV); sv = obj(sv) ? sv : {}; var s = obj(sv.s) ? sv.s : {}, v = set.sv;

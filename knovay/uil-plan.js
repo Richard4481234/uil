@@ -55,9 +55,17 @@
   }
   /* options from knovay.com/settings/ (saved in this browser): {goal, plan: false = hide the plan, review: false = no review schedule} */
   function prefs() { try { var p = JSON.parse(localStorage.getItem("uil-prefs") || "null"); return obj(p) ? p : {}; } catch (e) { return {}; } }
+  /* practice options (daily goal, Today's plan, review schedule): one set for every contest, the same that knovay.com/settings/
+     changes; "at" says when, so the newer copy wins when uil-sync.js keeps them with the account */
+  function setPrefs(patch) {
+    var p = prefs(); for (var k in patch) p[k] = patch[k]; p.at = Math.max(Date.now(), (+p.at || 0) + 1);   // newer than any copy seen, whatever the clocks say
+    try { localStorage.setItem("uil-prefs", JSON.stringify(p)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("kv-prefs", { detail: p })); } catch (e) {}
+    return p;
+  }
   function reviewOn() { return prefs().review !== false; }
   function answeredOn(s, d) { var c = obj(s && s.dy) ? s.dy[d] : null; return Array.isArray(c) ? +c[0] || 0 : 0; }
-  function goalOf(s) { var g = +(s && s.pg), d = +prefs().goal; return GOALS.indexOf(g) >= 0 ? g : GOALS.indexOf(d) >= 0 ? d : GOAL; }
+  function goalOf(s) { var g = +(s && s.pg), d = +prefs().goal; return GOALS.indexOf(d) >= 0 ? d : GOALS.indexOf(g) >= 0 ? g : GOAL; }   // a contest's own old goal (pg) only until one is set for all
 
   /* ---------- coach assignments (uilTeams/{code}.asg, cached by uil-sync.js in "uil-asg": {at, list}).
      Kinds: topic (n questions in topic t), any (n questions in the contest), test (the y/l past test as a mock).
@@ -216,7 +224,7 @@
       + '<p class="kvp-num' + (met ? " met" : "") + '"><b>' + n + "</b>" + (met ? "answered today. Goal met." : "of " + goal + " answered today") + "</p>"
       + '<div class="kvp-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(100 * n / goal)) + '%"></i></div>'
       + week(function (d) { return answeredOn(s, d); }, goal, today)
-      + '<label class="kvp-goal">Daily goal <select id="kvp-goal">' + GOALS.map(function (g) { return '<option value="' + g + '"' + (g === goal ? " selected" : "") + ">" + g + " " + many + "</option>"; }).join("") + "</select></label>"
+      + '<label class="kvp-goal">Daily goal, every contest <select id="kvp-goal">' + GOALS.map(function (g) { return '<option value="' + g + '"' + (g === goal ? " selected" : "") + ">" + g + " " + many + "</option>"; }).join("") + "</select></label>"
       + "</div>"
       + (items.length ? '<div class="kvp-list">' + items.join("") + "</div>" : '<p class="kvp-done">Nothing to suggest yet.</p>')
       + '<p class="kvp-why">' + (rev ? many.charAt(0).toUpperCase() + many.slice(1) + " you miss come back the next day. Get one right when it’s due and it comes back 4 days later, then 14, then it’s done."
@@ -230,7 +238,7 @@
       else if (b.dataset.a === "asg") { var a = asgAll().filter(function (x) { return x.id === b.dataset.id; })[0]; if (!a) return;
         if (a.k === "topic") api.topic(+a.t); else if (a.k === "test") api.mockTest(+a.y, +a.l); else api.mixed(); }
     };
-    box.querySelector("#kvp-goal").onchange = function (e) { api.store().pg = +e.target.value; api.save(); draw(api); };
+    box.querySelector("#kvp-goal").onchange = function (e) { var st = api.store(); if ("pg" in st) { delete st.pg; api.save(); } setPrefs({ goal: +e.target.value }); draw(api); };
   }
 
   /* ---------- the start page: answered today across the contests, reviews due, links straight into them */
@@ -264,6 +272,6 @@
       + "</div>";
   }
 
-  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, prefs: prefs, reviewOn: reviewOn, testKey: testKey, asgAll: asgAll, asgProgress: asgProgress, ensureBase: ensureBase, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
+  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, prefs: prefs, setPrefs: setPrefs, reviewOn: reviewOn, testKey: testKey, asgAll: asgAll, asgProgress: asgProgress, ensureBase: ensureBase, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
   if (window.UIL_PAGE) try { draw(window.UIL_PAGE); } catch (e) {}
 })();

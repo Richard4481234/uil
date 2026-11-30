@@ -192,6 +192,33 @@ async function pull(){
   } else { state.pendingPull = true; render(); }
 }
 
+/* ---------- practice options (uil-prefs: daily goal, Today's plan, review schedule) follow the account as users/{uid}.uilPrefs;
+   whichever copy was changed last wins (uil-plan.js and knovay.com/settings/ stamp "at") */
+var GOALS = [10, 20, 30, 50], prefsBusy = false;
+function cleanPrefs(p){ var o = {}; if (GOALS.indexOf(+p.goal) >= 0) o.goal = +p.goal; if (typeof p.plan === "boolean") o.plan = p.plan;
+  if (typeof p.review === "boolean") o.review = p.review; o.at = +p.at || 0; return o; }
+function redrawPrefs(){
+  try { if (window.UILPlan && window.UIL_PAGE) UILPlan.draw(window.UIL_PAGE); } catch (e) {}
+  try { window.dispatchEvent(new StorageEvent("storage", { key: "uil-prefs" })); } catch (e) {}   // the start page redraws on this
+}
+async function syncPrefs(){
+  if (!uid || !db || prefsBusy) return;
+  prefsBusy = true;
+  try {
+    var me = uid, ref = doc(db, "users", me), snap = await getDoc(ref);
+    if (me !== uid) return;
+    var cloud = snap.exists() && snap.data().uilPrefs ? cleanPrefs(snap.data().uilPrefs) : null, mine = cleanPrefs(K.parse(K.lget("uil-prefs")));
+    if (cloud && cloud.at > mine.at) { K.lset("uil-prefs", JSON.stringify(Object.assign(K.parse(K.lget("uil-prefs")), cloud))); redrawPrefs(); }
+    else if (mine.at > (cloud ? cloud.at : 0)) await setDoc(ref, { uilPrefs: mine }, { merge: true });
+  } catch (e) {} finally { prefsBusy = false; }
+}
+window.addEventListener("kv-prefs", function(){ if (uid) syncPrefs(); });
+window.addEventListener("storage", function(e){                 // changed in another tab, or by knovay.com/settings/
+  if (e.key !== "uil-prefs" || !e.isTrusted) return;
+  try { if (window.UILPlan && window.UIL_PAGE) UILPlan.draw(window.UIL_PAGE); } catch (x) {}
+  if (uid) syncPrefs();
+});
+
 var listeners = [];
 window.KVAccount = {
   get user(){ return user; }, get known(){ return authKnown; }, db: db,
@@ -204,7 +231,7 @@ if (auth) onAuthStateChanged(auth, async function(u){
   if (uid && K.uid() !== uid) K.link(uid);           // first sign-in on this browser
   if (uid) state.last = +K.lget("kv-sync-last:" + uid) || 0;
   render();
-  if (uid) { var u0 = K.parse(K.lget("uil-asg")); if (u0.uid && u0.uid !== uid) K.ldel("uil-asg"); await pull(); loadAsg(); }
+  if (uid) { var u0 = K.parse(K.lget("uil-asg")); if (u0.uid && u0.uid !== uid) K.ldel("uil-asg"); await pull(); loadAsg(); syncPrefs(); }
   else K.ldel("uil-asg");
 });
 
@@ -300,7 +327,7 @@ async function onClick(e){
   var a = b.dataset.a;
   if (a === "sign") return openSign();
   if (a === "menu") { if (menu) { menu.hidden = !menu.hidden; b.setAttribute("aria-expanded", String(!menu.hidden)); } return; }
-  if (a === "now") { await pull(); await loadAsg(); await shareTeams(true); if (menu) menu.hidden = false; return; }
+  if (a === "now") { await pull(); await loadAsg(); await syncPrefs(); await shareTeams(true); if (menu) menu.hidden = false; return; }
   if (a === "join") { openJoin(); return; }
   if (a === "leave") { var c = b.dataset.c, t = state.teams[c];
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Leave " + ((t && t.team) || c) + "?"; return; }
