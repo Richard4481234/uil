@@ -987,6 +987,7 @@ root.CA = {parseAns, grade, POINTS, renderExpr, renderText, esc, tokenize};
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script src="../knovay/uil-plan.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -1142,7 +1143,7 @@ let S = null, timer = null, t0 = 0;
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function start(mode, topic, ids, opt) {
   let list, label;
-  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : 'Retry of missed problems'; }
+  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : (PLAN_LABEL || 'Retry of missed problems'); }
   else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Problems you missed'; }
   else {
     const pool = BANK.filter(passes);
@@ -1228,7 +1229,7 @@ $('#acts').addEventListener('click', e => {
   else if (a === 'end') finish();
   else if (a === 'override') {
     const r = S.res[S.res.length - 1], p = BYID[r.id]; r.ok = true; r.sd = false; r.over = true;
-    store.n[1]++; for (const i of topsOf(p)) { const t = store.t[i]; if (t) t[1]++; } store.missed = store.missed.filter(id => id !== p.id); hist()[p.id] = 1; save(); totals();
+    store.n[1]++; for (const i of topsOf(p)) { const t = store.t[i]; if (t) t[1]++; } store.missed = store.missed.filter(id => id !== p.id); hist()[p.id] = 1; try { if (window.UILPlan) UILPlan.undo(store, planTok, p.id); } catch (e) {} save(); totals();
     mark('ok'); $('#fb').className = 'fb ok'; $('#fb').innerHTML = 'Counted as right.<small>Thanks. A few keys were printed in only one form.</small>'; setActs('right'); renderGraded();
   }
 });
@@ -1430,9 +1431,33 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 // ---------- load
 fetch('bank.json').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p;
-  $('#loading').remove(); if (location.hash === '#mock') openMock(); else route();
+  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow())) route();
 }).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+// ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
+let PLAN_LABEL = null, planTok = null;
+record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);
+renderHome = (f => function () { const r = f.apply(this, arguments); try { if (window.UILPlan) UILPlan.draw(window.UIL_PAGE); } catch (e) {} return r; })(renderHome);
+window.UIL_PAGE = {
+  key: 'ca', noun: ['problem', 'problems'],
+  store: () => store, save: () => save(),
+  ready: () => { for (const id in BYID) return true; return false; },
+  has: id => !!BYID[id],
+  topics: () => TOPICS.map((_, topic) => { try { return String(TOPICS[topic]); } catch (e) { return ''; } }),
+  count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
+  review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
+  topic: i => start('t', i),
+  mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
+  mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
+};
+function planReviewNow() {
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!window.UILPlan) return false;
+  const q = UILPlan.queue(store, UILPlan.day(), id => !!BYID[id]).slice(0, 20);
+  if (!q.length) return false;
+  window.UIL_PAGE.review(q); return true;
+}
+
 }
 </script>
 <script src="../knovay/uil-sync-core.js" defer></script>

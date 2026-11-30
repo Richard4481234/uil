@@ -27,9 +27,9 @@
     return JSON.stringify(v === undefined ? null : v); }
   function same(a, b){ return canon(a) === canon(b); }
 
-  /* the difference between two saves: counters (n, t) as amounts added, best scores (mk) as bests,
-     the missed list as ids added/removed, other maps (h, ed, es, br, p2, f, s) entry by entry */
-  var COUNTERS = { n: 1 }, COUNTER_MAPS = { t: 1 }, BEST = { mk: 1 }, LISTS = { missed: 1 };
+  /* the difference between two saves: counters (n, t, and dy = answered per day) as amounts added, best scores (mk) as bests,
+     the missed list as ids added/removed, other maps (h, ed, es, br, p2, f, s, rv = review schedule) entry by entry */
+  var COUNTERS = { n: 1 }, COUNTER_MAPS = { t: 1, dy: 1 }, BEST = { mk: 1 }, LISTS = { missed: 1 };
   function numDelta(a, b){ a = Array.isArray(a) ? a : []; b = Array.isArray(b) ? b : []; var d = [], nz = false;
     for (var i = 0; i < Math.max(a.length, b.length); i++) { var x = (+b[i] || 0) - (+a[i] || 0); d.push(x); if (x) nz = true; }
     return nz ? d : null; }

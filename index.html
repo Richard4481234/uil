@@ -83,6 +83,7 @@ main{padding-block:clamp(26px,3.4vw,44px)}
 .bank{margin:0;font-size:15px}
 .mine{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0;min-height:34px;font-size:14px;color:var(--soft)}
 .mine b{font:700 26px/1 Caveat,cursive;color:var(--red);margin-right:3px}
+.mine a{color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none}
 .btn.pri{background:var(--ink);color:var(--bg)}
@@ -114,10 +115,11 @@ footer a{color:inherit}
 </header>
 <main class="band">
   <div class="wrap">
+    <section id="kvp-hub" hidden></section>
     <div class="grid" id="cards"></div>
     <div class="notes">
       <p><b>Graded the way UIL grades.</b> Number Sense answer forms, Calculator Applications significant digits, the +6/−2 of Mathematics, Science and Computer Science, the typed short answers that end the Computer Science test, Accounting's amounts, letter codes, DR/CR and bracketed losses, Spelling's capitals and accent marks, the 1-, 2- and 3-point parts of Literary Criticism and Social Studies, the 2-point questions of Current Issues and Events, and the first four corrections of Copy Editing, each by its contest's rules.</p>
-      <p><b>No account needed.</b> Your totals and missed problems are saved in this browser. Sign in (top right) to keep them on every device, or to join your team.</p>
+      <p><b>No account needed.</b> Your totals, missed problems and study plan are saved in this browser. Sign in (top right) to keep them on every device, or to join your team.</p>
       <p><b>Coaches.</b> Make a team and follow your students’ practice in the <a href="coach/">coach view</a>.</p>
       <p><b>Straight from past tests.</b> Every problem links to its page in UIL's original PDF.</p>
     </div>
@@ -127,6 +129,7 @@ footer a{color:inherit}
   <p>Problems, figures, answer keys, Science worked solutions and Computer Science explanations: UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (Invitational A and B, District, Region and State), 2021–2026. Spelling definitions written for the site; poems printed only where in the public domain, and news reporting quoted in essay prompts or adapted into Copy Editing news briefs not reprinted.</p>
   <p>Part of the Knovay learning labs: <a href="https://knovay.com/">Knovay home</a>, <a href="https://geoproof.knovay.com/">GeoProof</a>, <a href="https://physica.knovay.com/">Physica</a>, <a href="https://calculo.knovay.com/">Calculo</a>, <a href="https://knovay.com/games/">Math Games</a>, <a href="https://knovay.com/dashboard.html">Visit stats</a>, <a href="https://knovay.com/privacy.html">Privacy</a>.</p>
 </div></footer>
+<script src="knovay/uil-plan.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -167,15 +170,16 @@ const C = [
    facts: [['Sentences', '15 + 5'], ['Time', '15 min'], ['Points', '15 + 20']], tests: 29},
 ];
 function progress(c) {
-  let a = 0, r = 0, miss = 0;
-  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; } } catch (e) {}
-  return {a, r, miss};
+  let a = 0, r = 0, miss = 0, due = 0;
+  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; if (window.UILPlan) due = UILPlan.queue(s).length; } } catch (e) {}
+  return {a, r, miss, due};
 }
 function render() {
   let A = 0, R = 0;
   $('#cards').innerHTML = C.map(c => {
     const p = progress(c); A += p.a; R += p.r;
-    const mine = p.a ? `<span><b>${p.a.toLocaleString()}</b>answered</span><span><b>${Math.round(100 * p.r / p.a)}%</b>right</span>${p.miss ? `<span><b>${p.miss}</b>to retry</span>` : ''}` : 'Not started on this device yet.';
+    const mine = (p.a ? `<span><b>${p.a.toLocaleString()}</b>answered</span><span><b>${Math.round(100 * p.r / p.a)}%</b>right</span>` : '')
+      + (p.due ? `<a href="${c.path}#review"><b>${p.due}</b>due for review</a>` : '') || 'Not started on this device yet.';
     return `<article class="contest" aria-labelledby="h-${c.k}">
       <h2 id="h-${c.k}"><a href="${c.path}">${c.name}</a></h2>
       <p class="what">${c.what}</p>
@@ -185,6 +189,7 @@ function render() {
       <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">Mock test</a><a class="btn lnk" href="${c.path}#test-guide">How the test works</a></div>
     </article>`;
   }).join('');
+  try { if (window.UILPlan) UILPlan.hub($('#kvp-hub'), C.map(c => ({path: c.path, name: c.name, store: c.store, noun: c.noun}))); } catch (e) {}
   $('#sAns').textContent = A.toLocaleString(); $('#sRight').textContent = R.toLocaleString(); $('#sAcc').textContent = A ? Math.round(100 * R / A) + '%' : '–';
 }
 render();

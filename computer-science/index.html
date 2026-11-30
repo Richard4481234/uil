@@ -603,6 +603,7 @@ footer{padding-bottom:92px}
   </div>
 </footer>
 
+<script src="../knovay/uil-plan.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -900,7 +901,7 @@ function units(list) {
 function take(us, len) { if (!len) return us; const out = []; let n = 0; for (const u of us) { if (n >= len) break; out.push(u); n += u.length; } return out; }
 function start(mode, topic, ids, opt) {
   let list, label;
-  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : 'Retry of missed questions'; }
+  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : (PLAN_LABEL || 'Retry of missed questions'); }
   else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Questions you missed'; }
   else if (mode === 'num') { list = BANK.filter(p => p.n === topic && filt.lv.includes(p.l) && filt.yr.includes(p.y)); label = `Question ${topic} from every test`; }
   else {
@@ -1280,9 +1281,33 @@ fetch('bank.json').then(r => r.json()).then(data => {
   for (const g in GRP) GRP[g].sort((a, b) => a.n - b.n);
   for (const p of data) if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p);
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
-  $('#loading').remove(); if (location.hash === '#mock') openMock(); else route();
+  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow())) route();
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+// ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
+let PLAN_LABEL = null, planTok = null;
+record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);
+renderHome = (f => function () { const r = f.apply(this, arguments); try { if (window.UILPlan) UILPlan.draw(window.UIL_PAGE); } catch (e) {} return r; })(renderHome);
+window.UIL_PAGE = {
+  key: 'cs', noun: ['question', 'questions'],
+  store: () => store, save: () => save(),
+  ready: () => { for (const id in BYID) return true; return false; },
+  has: id => !!BYID[id],
+  topics: () => TOPICS.map((_, topic) => { try { return String(TOPICS[topic]); } catch (e) { return ''; } }),
+  count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
+  review: ids => { if (!ids.length) return; PLAN_LABEL = 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
+  topic: i => start('t', i),
+  mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
+  mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
+};
+function planReviewNow() {
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!window.UILPlan) return false;
+  const q = UILPlan.queue(store, UILPlan.day(), id => !!BYID[id]).slice(0, 20);
+  if (!q.length) return false;
+  window.UIL_PAGE.review(q); return true;
+}
+
 }
 </script>
 <script src="../knovay/uil-sync-core.js" defer></script>
