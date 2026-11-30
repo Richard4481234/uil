@@ -15,8 +15,8 @@ var CFG = {
   appId: "1:504119803431:web:87f82a578f16367801d802"
 };
 
-var db = null;
-try { db = getFirestore(initializeApp(CFG, "uil")); } catch (e) { /* firebase unavailable: the site still works */ }
+export var app = null, db = null;   // shared with uil-sync.js (progress sync)
+try { app = initializeApp(CFG, "uil"); db = getFirestore(app); } catch (e) { /* firebase unavailable: the site still works */ }
 
 // Count this browser once, ever.
 if (db) {

@@ -1,0 +1,253 @@
+/* UIL Practice (uil.knovay.com) — progress sync with a Knovay account: the network half.
+
+   uil-sync-core.js (loaded first, no network) keeps a numbered journal of every change a page saves
+   while this browser is linked to an account. This file signs people in (the same Knovay accounts as
+   GeoProof, Physica and Calculo), sends the journals to the account and brings the account's copy back.
+
+   The account's copy lives in Firestore users/{uid}, field uilSync.<entry> = {d: packed progress,
+   dev: {device id: last journal number applied}, at}. A send runs in one transaction: read the copy,
+   apply only the journal entries this device hasn't sent yet, write it back. Sending twice changes
+   nothing, so nothing is counted twice. On load the copy is pulled; if it holds progress from other
+   devices the page reloads with it — only from the home screen, never during practice or a mock.
+   Signed out, nothing leaves the browser. The first sign-in on a device adds that device's progress to
+   the account; signing out removes it from the browser (it stays in the account). */
+import { app, db } from "./uil-firebase.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+         sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+var K = window.KVSync;
+var ALL = K ? K.ALL : [], OWN = K ? K.OWN : null, HUB = !OWN;
+var uid = null, user = null, authKnown = false;
+var auth = null;
+try { if (K && app) auth = getAuth(app); } catch (e) {}
+var state = { busy: false, last: 0, error: "", pendingPull: false };
+var timer = null;
+function pending(){ return uid ? ALL.some(function(k){ return K.journal(k, uid).e.length; }) : false; }
+function schedule(){ clearTimeout(timer); timer = setTimeout(function(){ sync(null); }, 2500); render(); }
+if (K) K.onChange(function(){ if (uid) schedule(); });
+function docRef(){ return doc(db, "users", uid); }
+
+function b64(buf){ var s = "", b = new Uint8Array(buf); for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+async function pack(obj){
+  var s = JSON.stringify(obj);
+  if (typeof CompressionStream === "undefined") return "j:" + s;
+  return "z:" + b64(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+}
+async function unpack(v){
+  if (!v || typeof v !== "string") return {};
+  if (v.slice(0, 2) === "j:") return K.parse(v.slice(2));
+  var bin = atob(v.slice(2)), u = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return K.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+}
+
+/* send every journal (all entries, so a tab closed before it sent is caught up too);
+   returns {entry: the account's copy} for the entries `want` lists, or null if it failed */
+async function sync(want){
+  if (!uid || !db) return null;
+  var me = uid, DEV = K.dev();
+  var keys = ALL.filter(function(k){ return K.journal(k, me).e.length || (want && want.indexOf(k) >= 0); });
+  if (!keys.length) return {};
+  state.busy = true; state.error = ""; render();
+  var sent = {}, out = {};
+  try {
+    await runTransaction(db, async function(tx){
+      var ref = doc(db, "users", me), snap = await tx.get(ref);
+      var cloud = (snap.exists() && snap.data().uilSync) || {}, write = {};
+      sent = {}; out = {};
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], j = K.journal(k, me), c = cloud[k] || {}, seen = (c.dev && c.dev[DEV]) || 0;
+        var m = await unpack(c.d), fresh = j.e.filter(function(e){ return e.s > seen; });
+        fresh.forEach(function(e){ m = K.apply(m, e.d); });
+        out[k] = m; sent[k] = j.seq || 0;
+        if (fresh.length) { var dv = Object.assign({}, c.dev || {}); dv[DEV] = j.seq; write[k] = { d: await pack(m), dev: dv, at: Date.now() }; }
+      }
+      if (Object.keys(write).length) tx.set(ref, { uilSync: write }, { merge: true });
+    });
+    // the account has everything up to `sent`: drop those journal entries
+    for (var k in sent) { var j = K.journal(k, me); j.e = j.e.filter(function(e){ return e.s > sent[k]; }); K.lset("kv-sync-j:" + me + ":" + k, JSON.stringify(j)); }
+    state.last = Date.now(); K.lset("kv-sync-last:" + me, String(state.last));
+    return out;
+  } catch (e) {
+    state.error = (e && e.code === "permission-denied") ? "Your account refused the save (database rules)." : "Couldn't reach your account. Your progress is kept here and will be saved later.";
+    return null;
+  } finally { state.busy = false; render(); }
+}
+
+function onHome(){ var v = document.body && document.body.dataset.v; return !v || v === "home"; }
+/* bring the account's copy into this page */
+async function pull(){
+  var want = HUB ? ALL : [OWN];
+  var got = await sync(want);
+  if (!got) return;
+  var changed = want.filter(function(k){ var m = got[k]; return m && Object.keys(m).length && !K.same(m, K.parse(K.lget(k))); });
+  if (!changed.length) { state.pendingPull = false; render(); return; }
+  if (HUB) {                                        // the start page only displays progress: refresh it
+    changed.forEach(function(k){ K.adopt(k, got[k]); });
+    window.dispatchEvent(new StorageEvent("storage", { key: changed[0] }));
+    return;
+  }
+  var lastAuto = +sessionStorage.getItem("kv-sync-reload-at") || 0;
+  if (onHome() && Date.now() - lastAuto > 30000) {
+    K.adopt(OWN, got[OWN]);
+    sessionStorage.setItem("kv-sync-reload-at", String(Date.now()));
+    location.reload();
+  } else { state.pendingPull = true; render(); }
+}
+
+if (auth) onAuthStateChanged(auth, async function(u){
+  authKnown = true; user = u; uid = u ? u.uid : null;
+  if (uid && K.uid() !== uid) K.link(uid);           // first sign-in on this browser
+  if (uid) state.last = +K.lget("kv-sync-last:" + uid) || 0;
+  render();
+  if (uid) await pull();
+});
+
+// last chance to send what's waiting when the page is hidden or closed
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden" && uid && pending()) { clearTimeout(timer); sync(null); } });
+
+/* ---------- the account button and dialog ---------- */
+var ACCENT = "#141518";
+function css(){
+  if (document.getElementById("kv-sync-css")) return;
+  var s = document.createElement("style"); s.id = "kv-sync-css";
+  s.textContent = ""
+    + "nav.contests{display:flex;align-items:stretch}nav.contests .wrap{flex:1;min-width:0}"
+    + ".kv-acct{flex:none;display:flex;align-items:center;margin-left:14px;position:relative}"
+    + ".kv-acct-btn{display:inline-flex;align-items:center;gap:8px;background:#f7c600;color:#141518;border:0;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}"
+    + ".kv-acct-btn:not(.in){gap:0}"
+    + ".kv-acct-btn.in{background:transparent;color:#ecebe6;border:1px solid #4a4b50;padding:6px 11px 6px 6px}"
+    + ".kv-acct-btn:focus-visible{outline:3px solid #f7c600;outline-offset:2px}"
+    + ".kv-av{width:22px;height:22px;border-radius:50%;background:#f7c600;color:#141518;display:grid;place-items:center;font-weight:800;font-size:12px;line-height:1;font-family:inherit}"
+    + ".kv-dot{width:8px;height:8px;border-radius:50%;background:#3ecf73;flex:none}.kv-dot.busy{background:#f7c600}.kv-dot.err{background:#ff7a6b}"
+    + ".kv-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:3000;background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);padding:14px;width:min(300px,86vw);font-weight:400;font-size:14px;line-height:1.45;font-family:inherit}"
+    + ".kv-menu[hidden]{display:none}.kv-menu .em{font-weight:700;word-break:break-all}.kv-menu .st{color:#4b5563;font-size:13px;margin:4px 0 12px}"
+    + ".kv-menu .st.err{color:#b42318}.kv-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:9px 10px;font-weight:600;font-size:14px;line-height:1.2;font-family:inherit;color:#1a1a1a;cursor:pointer}"
+    + ".kv-menu button:hover{background:#f2f2f4}.kv-menu .note{font-size:12px;color:#6b7280;margin:2px 10px 0}"
+    + "#kv-sign{position:fixed;inset:0;z-index:4000;background:rgba(20,21,24,.55);display:grid;place-items:center;padding:16px}"
+    + "#kv-sign[hidden]{display:none}#kv-sign .card{background:#fff;color:#1a1a1a;border-radius:18px;max-width:420px;width:100%;padding:24px 24px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font-weight:400;font-size:15px;line-height:1.5;font-family:inherit;max-height:calc(100vh - 32px);overflow:auto}"
+    + "#kv-sign h3{margin:0 0 6px;font-weight:800;font-size:21px;line-height:1.25;font-family:inherit}#kv-sign p{margin:0 0 14px;color:#374151;font-size:14px}"
+    + "#kv-sign label{display:block;font-size:13px;font-weight:600;color:#374151;margin:0 0 5px}"
+    + "#kv-sign input{width:100%;box-sizing:border-box;border:1px solid #c9ccd3;border-radius:10px;padding:10px 12px;font-weight:400;font-size:15px;line-height:1.4;font-family:inherit;margin:0 0 12px;color:#1a1a1a;background:#fff}"
+    + "#kv-sign input:focus{outline:none;border-color:#141518;box-shadow:0 0 0 3px rgba(247,198,0,.45)}"
+    + "#kv-sign .go{width:100%;border:0;border-radius:999px;padding:12px;background:" + ACCENT + ";color:#fff;font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}"
+    + "#kv-sign .go:disabled{opacity:.5;cursor:default}"
+    + "#kv-sign .gg{width:100%;border:1px solid #c9ccd3;border-radius:999px;padding:11px;background:#fff;color:#1a1a1a;font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}"
+    + "#kv-sign .or{display:flex;align-items:center;gap:10px;color:#9aa0aa;font-size:12.5px;margin:14px 0}#kv-sign .or:before,#kv-sign .or:after{content:'';flex:1;height:1px;background:#e5e7eb}"
+    + "#kv-sign .row{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13.5px}"
+    + "#kv-sign .row button{background:none;border:0;padding:0;color:#1d4ed8;font-weight:600;font-size:13.5px;line-height:1.3;font-family:inherit;cursor:pointer;text-decoration:underline}"
+    + "#kv-sign .msg{min-height:18px;font-size:13px;color:#b42318;margin:8px 0 0}#kv-sign .msg.ok{color:#1e7a3c}"
+    + "#kv-sign .x{float:right;background:none;border:0;font-size:22px;line-height:1;color:#6b7280;cursor:pointer;margin:-6px -6px 0 0;padding:6px}"
+    + "#kv-sign .fine{font-size:12px;color:#6b7280;margin:14px 0 0}#kv-sign .fine a{color:inherit}"
+    + "body[data-v=exam] .kv-acct{display:none!important}"
+    + "@media(max-width:600px){.kv-acct-btn .lg{display:none}.kv-acct{margin-left:10px}}";
+  document.head.appendChild(s);
+}
+function ago(t){ if (!t) return "not yet"; var s = Math.round((Date.now() - t) / 1000);
+  return s < 10 ? "just now" : s < 60 ? s + " seconds ago" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(t).toLocaleDateString(); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+var box = null, menu = null;
+function render(){
+  var nav = document.querySelector("nav.contests");
+  if (!nav || !authKnown) return;
+  css();
+  if (!box) { box = document.createElement("div"); box.className = "kv-acct"; nav.appendChild(box);
+    box.addEventListener("click", onClick);
+    document.addEventListener("click", function(e){ if (menu && !menu.hidden && !box.contains(e.target)) menu.hidden = true; });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && menu && !menu.hidden) { menu.hidden = true; box.querySelector("button").focus(); } }); }
+  var open = menu && !menu.hidden;
+  if (!uid) { box.innerHTML = '<button type="button" class="kv-acct-btn" data-a="sign" aria-haspopup="dialog">Sign in<span class="lg">&nbsp;to save progress</span></button>'; menu = null; return; }
+  var pend = pending();
+  var dot = state.error ? "err" : (state.busy || pend) ? "busy" : "";
+  var label = state.error ? "Sync paused" : (state.busy || pend) ? "Saving…" : "Synced";
+  var name = (user.displayName || user.email || "?").trim();
+  box.innerHTML = '<button type="button" class="kv-acct-btn in" data-a="menu" aria-haspopup="true" aria-label="Account: ' + label + '" aria-expanded="' + (open ? "true" : "false") + '">'
+    + '<span class="kv-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span><span class="kv-dot ' + dot + '" aria-hidden="true"></span>'
+    + '<span class="lg">' + label + '</span></button>'
+    + '<div class="kv-menu" role="menu"' + (open ? "" : " hidden") + '><div class="em">' + esc(user.email || name) + '</div>'
+    + '<div class="st' + (state.error ? " err" : "") + '">' + (state.error ? esc(state.error) : (state.busy || pend) ? "Saving to your account…" : "Progress saved to your account " + ago(state.last) + ".") + '</div>'
+    + (state.pendingPull ? '<button type="button" role="menuitem" data-a="reload">Load progress from your other devices</button><div class="note">Opens this page again. Do it when you aren\'t in the middle of a set.</div>' : "")
+    + '<button type="button" role="menuitem" data-a="now">Sync now</button>'
+    + '<button type="button" role="menuitem" data-a="out">Sign out</button><div class="note">Signing out removes your progress from this browser. It stays in your account.</div></div>';
+  menu = box.querySelector(".kv-menu");
+}
+async function onClick(e){
+  var b = e.target.closest("button[data-a]"); if (!b) return;
+  var a = b.dataset.a;
+  if (a === "sign") return openSign();
+  if (a === "menu") { if (menu) { menu.hidden = !menu.hidden; b.setAttribute("aria-expanded", String(!menu.hidden)); } return; }
+  if (a === "now") { await pull(); if (menu) menu.hidden = false; return; }
+  if (a === "reload") { location.reload(); return; }
+  if (a === "out") {
+    b.disabled = true; b.textContent = "Saving your progress first…";
+    clearTimeout(timer);
+    var ok = await sync(null);
+    if (!ok && pending()) { b.disabled = false; b.textContent = "Sign out"; state.error = "Couldn't save your latest progress, so you're still signed in. Check your connection and try again."; render(); if (menu) menu.hidden = false; return; }
+    K.unlink(uid);
+    try { await signOut(auth); } catch (err) {}
+    location.reload();
+  }
+}
+
+var dlg = null, mode = "in";
+function openSign(){
+  css();
+  if (!dlg) {
+    dlg = document.createElement("div"); dlg.id = "kv-sign"; dlg.hidden = true;
+    dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "kv-sign-h");
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click", function(e){ if (e.target === dlg) closeSign(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && dlg && !dlg.hidden) closeSign(); });
+  }
+  drawSign(); dlg.hidden = false;
+  var f = dlg.querySelector("#kv-em"); if (f) f.focus();
+}
+function closeSign(){ if (dlg) dlg.hidden = true; var b = box && box.querySelector("button"); if (b) b.focus(); }
+function drawSign(msg, ok){
+  var make = mode === "new";
+  dlg.innerHTML = '<div class="card"><button type="button" class="x" aria-label="Close">&times;</button>'
+    + '<h3 id="kv-sign-h">' + (make ? "Make a Knovay account" : "Save your progress") + '</h3>'
+    + '<p>Sign in and your answers, missed questions, mock scores and essay drafts follow you to any device where you sign in. It\'s the same account as GeoProof, Physica and Calculo.</p>'
+    + '<button type="button" class="gg" data-g><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.2 44 33 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>Continue with Google</button>'
+    + '<div class="or">or with your email</div>'
+    + '<form novalidate><label for="kv-em">Email</label><input id="kv-em" type="email" autocomplete="email" required>'
+    + '<label for="kv-pw">Password' + (make ? " (6 characters or more)" : "") + '</label><input id="kv-pw" type="password" autocomplete="' + (make ? "new-password" : "current-password") + '" required minlength="6">'
+    + '<button class="go" type="submit">' + (make ? "Make my account" : "Sign in") + '</button></form>'
+    + '<div class="msg' + (ok ? " ok" : "") + '" role="status">' + (msg ? esc(msg) : "") + '</div>'
+    + '<div class="row"><button type="button" data-m>' + (make ? "I already have an account" : "Make an account") + '</button>' + (make ? "" : '<button type="button" data-r>Forgot password?</button>') + '</div>'
+    + '<p class="fine">Signed out, your progress stays only in this browser. What is saved with an account is described in the <a href="https://knovay.com/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>';
+  dlg.querySelector(".x").onclick = closeSign;
+  if (msg) setTimeout(function(){ var f = dlg.querySelector("#kv-em"); if (f && !dlg.hidden) f.focus(); }, 0);
+  dlg.querySelector("[data-m]").onclick = function(){ mode = make ? "in" : "new"; drawSign(); dlg.querySelector("#kv-em").focus(); };
+  var r = dlg.querySelector("[data-r]");
+  if (r) r.onclick = function(){ var em = dlg.querySelector("#kv-em").value.trim();
+    if (!em) return drawSign("Type your email first, then choose Forgot password.");
+    sendPasswordResetEmail(auth, em).then(function(){ drawSign("If there's an account for " + em + ", a reset link is on its way.", true); })
+      .catch(function(err){ drawSign(why(err)); }); };
+  dlg.querySelector("[data-g]").onclick = function(){
+    signInWithPopup(auth, new GoogleAuthProvider()).then(closeSign).catch(function(err){ drawSign(why(err)); }); };
+  dlg.querySelector("form").onsubmit = function(ev){
+    ev.preventDefault();
+    var em = dlg.querySelector("#kv-em").value.trim(), pw = dlg.querySelector("#kv-pw").value, go = dlg.querySelector(".go");
+    if (!em || !pw) return drawSign("Type your email and password.");
+    go.disabled = true;
+    (make ? createUserWithEmailAndPassword(auth, em, pw) : signInWithEmailAndPassword(auth, em, pw))
+      .then(closeSign).catch(function(err){ drawSign(why(err)); var e2 = dlg.querySelector("#kv-em"); e2.value = em; });
+  };
+}
+function why(err){
+  var c = (err && err.code) || "";
+  if (c === "auth/unauthorized-domain" || c === "auth/operation-not-allowed") return "Google sign-in isn't switched on for this site yet. Use your email and password instead.";
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
+  if (c === "auth/popup-blocked") return "Your browser blocked the Google window. Allow pop-ups for this site, or use your email.";
+  if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials") return "That email and password don't match an account.";
+  if (c === "auth/email-already-in-use") return "There's already an account with that email. Choose \"I already have an account\".";
+  if (c === "auth/weak-password") return "Use a password of 6 characters or more.";
+  if (c === "auth/invalid-email") return "That doesn't look like an email address.";
+  if (c === "auth/too-many-requests") return "Too many tries. Wait a minute and try again.";
+  if (c === "auth/network-request-failed") return "No connection. Check your internet and try again.";
+  return "Something went wrong (" + (c || "unknown") + "). Try again.";
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
