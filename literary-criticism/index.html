@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Literary Criticism Practice | UIL Practice | Knovay</title>
 <meta name="description" content="Practice for UIL High School Literary Criticism: all 1,950 questions from the 2021–2026 tests, with public-domain poems printed beside their questions, UIL's Handbook page for every answer, 90-minute past tests and the tie-breaking essay prompts with UIL's notes for judges.">
@@ -393,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 @media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
 footer{padding-bottom:92px}
 .fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
-@media(min-width:861px){.desk{height:calc(100vh - var(--wtop,170px) - 88px)}}
+@media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
 </style>
 </head>
 <body>
@@ -1210,7 +1211,7 @@ window.UIL_PAGE = {
 };
 function planReviewNow() {
   history.replaceState(null, '', location.pathname + location.search);
-  if (!window.UILPlan) return false;
+  if (!window.UILPlan || !UILPlan.reviewOn()) return false;
   const q = UILPlan.queue(store, UILPlan.day(), id => !!BYID[id]).slice(0, 20);
   if (!q.length) return false;
   window.UIL_PAGE.review(q); return true;

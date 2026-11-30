@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UIL Practice: Number Sense, Calculator Applications, Mathematics, Science, Computer Science, Accounting, Spelling &amp; Vocabulary, Literary Criticism, Social Studies, Current Issues &amp; Events, and Copy Editing | Knovay</title>
 <meta name="description" content="Free practice for eleven UIL High School academic contests: every Number Sense, Calculator Applications, Mathematics, Science, Computer Science written-test, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing question from 2021–2026, graded by UIL's rules, with timed mock tests.">
@@ -59,6 +60,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-u
 .contests .sh{display:none}
 @media(max-width:1700px){.contests a:not(.all) .lg{display:none}.contests .sh{display:inline}}
 @media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
 .head{background:var(--yel);color:var(--yelink);padding-block:clamp(26px,4vw,52px)}
 .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
@@ -171,7 +173,7 @@ const C = [
 ];
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0;
-  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; if (window.UILPlan) due = UILPlan.queue(s).length; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; if (window.UILPlan && UILPlan.reviewOn()) due = UILPlan.queue(s).length; } } catch (e) {}
   return {a, r, miss, due};
 }
 function render() {

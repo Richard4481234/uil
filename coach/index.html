@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach view | UIL Practice | Knovay</title>
 <meta name="description" content="For UIL coaches: make a team, give students its code, and see how each of them is practicing on UIL Practice: questions answered, accuracy by contest and topic, past-test scores and when they last practiced.">
@@ -36,6 +37,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-u
 .contests .sh{display:none}
 @media(max-width:1700px){.contests a:not(.all) .lg{display:none}.contests .sh{display:inline}}
 @media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
 .head{background:var(--yel);color:var(--yelink);padding-block:clamp(26px,4vw,48px)}
 .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}

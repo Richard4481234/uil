@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Knovay settings link</title></head><body>
+<!-- Lets knovay.com/settings/ show, download and erase what this lab saved in this browser. It answers only knovay.com. -->
+<script src="/knovay/uil-sync-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  function num(v) { v = +v; return isFinite(v) ? v : 0; }
+  function plural(n, a, b) { return n.toLocaleString('en-US') + ' ' + (n === 1 ? a : (b || a + 's')); }
+
+  var C = [["ns-practice-v1", "Number Sense"], ["ca-practice-v1", "Calculator Applications"], ["ma-practice-v1", "Mathematics"], ["sc-practice-v1", "Science"],
+           ["cs-practice-v1", "Computer Science"], ["acct-practice-v1", "Accounting"], ["sv-practice-v1", "Spelling & Vocabulary"], ["lc-practice-v1", "Literary Criticism"],
+           ["ss-practice-v1", "Social Studies"], ["cie-practice-v1", "Current Issues & Events"], ["ce-practice-v1", "Copy Editing"]];
+  var KEYS = C.map(function (c) { return c[0]; }), PREFS = "uil-prefs", SV = "sv-practice-v1";
+  var GOALS = [10, 20, 30, 50], RATES = [0.7, 0.85, 1];
+  function obj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+  function answered(s, key) { if (!obj(s) || !Array.isArray(s.n)) return 0; return key === "ce-practice-v1" ? num(s.n[0]) + num(s.n[2]) : num(s.n[0]); }
+  var LAB = {
+    id: "uil",
+    mine: function (k) { return KEYS.indexOf(k) >= 0 || k === PREFS || k.indexOf("kv-sync-") === 0 || k === "uil:visited"; },
+    erasable: function (k) { return KEYS.indexOf(k) >= 0; },
+    linked: function () { return !!localStorage.getItem("kv-sync-uid"); },
+    summary: function (read) {
+      var s = [], total = 0, used = [];
+      C.forEach(function (c) { var a = answered(read(c[0]), c[0]); if (a) { total += a; used.push(c[1] + " " + a.toLocaleString("en-US")); } });
+      if (total) s.push(plural(total, "question") + " answered in " + plural(used.length, "contest"));
+      if (used.length) s.push(used.join(", "));
+      return s;
+    },
+    prefs: {
+      get: function (read) {
+        var p = read(PREFS), sv = read(SV), s = obj(sv) && obj(sv.s) ? sv.s : {};
+        p = obj(p) ? p : {};
+        return { goal: GOALS.indexOf(+p.goal) >= 0 ? +p.goal : 20, plan: p.plan !== false, review: p.review !== false,
+                 sv: { rate: RATES.indexOf(+s.rate) >= 0 ? +s.rate : 0.85, readDef: s.readDef !== false, showDef: s.showDef !== false, auto: s.auto !== false, voice: typeof s.voice === "string" ? s.voice : "" } };
+      },
+      set: function (set, read) {
+        var p = read(PREFS); p = obj(p) ? p : {};
+        if ("goal" in set && GOALS.indexOf(+set.goal) >= 0) {
+          p.goal = +set.goal;
+          KEYS.forEach(function (k) { var s = read(k); if (obj(s) && "pg" in s) { delete s.pg; localStorage.setItem(k, JSON.stringify(s)); } });   // one goal for every contest
+        }
+        if ("plan" in set) p.plan = !!set.plan;
+        if ("review" in set) p.review = !!set.review;
+        localStorage.setItem(PREFS, JSON.stringify(p));
+        if (obj(set.sv)) {
+          var sv = read(SV); sv = obj(sv) ? sv : {}; var s = obj(sv.s) ? sv.s : {}, v = set.sv;
+          if ("rate" in v && RATES.indexOf(+v.rate) >= 0) s.rate = +v.rate;
+          ["readDef", "showDef", "auto"].forEach(function (k) { if (k in v) s[k] = !!v[k]; });
+          if ("voice" in v && typeof v.voice === "string") s.voice = v.voice.slice(0, 200);
+          sv.s = s; localStorage.setItem(SV, JSON.stringify(sv));
+        }
+      }
+    }
+  };
+  window.__KVB_LAB = LAB;
+})();
+</script>
+<script>
+var LAB = window.__KVB_LAB;
+(function () {
+  "use strict";
+  var PARENT = "https://knovay.com";
+  function all() { var out = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k != null && LAB.mine(k)) out.push(k); } return out.sort(); }
+  function read(k) { var v = localStorage.getItem(k); if (v == null) return null; try { return JSON.parse(v); } catch (e) { return v; } }
+  function info() {
+    var ks = all(), bytes = 0, saved = 0;
+    ks.forEach(function (k) { bytes += k.length + (localStorage.getItem(k) || "").length; if (LAB.erasable(k)) saved++; });
+    var s = []; try { s = LAB.summary(read) || []; } catch (e) {}
+    return { lab: LAB.id, keys: ks.length, saved: saved, bytes: bytes, summary: s, linked: LAB.linked ? !!LAB.linked() : false, prefs: LAB.prefs ? LAB.prefs.get(read) : null };
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== PARENT || !e.data || e.data.kvb !== 1 || !e.data.op) return;
+    var q = e.data, r = { kvb: 1, id: q.id, lab: LAB.id };
+    try {
+      if (q.op === "info") r.info = info();
+      else if (q.op === "export") { r.data = {}; all().forEach(function (k) { r.data[k] = read(k); }); }
+      else if (q.op === "erase") { all().filter(LAB.erasable).forEach(function (k) { localStorage.removeItem(k); }); r.info = info(); }
+      else if (q.op === "prefs" && LAB.prefs) { LAB.prefs.set(q.set || {}, read); r.info = info(); }
+      else r.error = "unknown request";
+    } catch (x) { r.error = String((x && x.message) || x); }
+    if (e.source) e.source.postMessage(r, PARENT);
+  });
+  try { if (window.parent !== window) window.parent.postMessage({ kvb: 1, ready: LAB.id }, PARENT); } catch (e) {}
+})();
+</script>
+</body></html>

@@ -53,8 +53,11 @@
     if (tok.counted && obj(s.dy) && Array.isArray(s.dy[tok.day])) s.dy[tok.day][1] += 1;
     tok.ok = true;
   }
+  /* options from knovay.com/settings/ (saved in this browser): {goal, plan: false = hide the plan, review: false = no review schedule} */
+  function prefs() { try { var p = JSON.parse(localStorage.getItem("uil-prefs") || "null"); return obj(p) ? p : {}; } catch (e) { return {}; } }
+  function reviewOn() { return prefs().review !== false; }
   function answeredOn(s, d) { var c = obj(s && s.dy) ? s.dy[d] : null; return Array.isArray(c) ? +c[0] || 0 : 0; }
-  function goalOf(s) { var g = +(s && s.pg); return GOALS.indexOf(g) >= 0 ? g : GOAL; }
+  function goalOf(s) { var g = +(s && s.pg), d = +prefs().goal; return GOALS.indexOf(g) >= 0 ? g : GOALS.indexOf(d) >= 0 ? d : GOAL; }
 
   /* ---------- look: the contest pages' test-sheet style (ink rules, Tinos, red-pencil Caveat, #2-pencil yellow) */
   var CSS = ".kvp{margin:0 0 26px}"
@@ -89,7 +92,8 @@
     + ".kvp-done{margin:0;font-size:15px;color:var(--soft);align-self:center}"
     + ".kvp-list.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}"
     + ".kvp-list.sm .kvp-it{min-height:0;padding:9px 12px}.kvp-list.sm .kvp-it b{font-size:18px}"
-    + ".kvp-why{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px}";
+    + ".kvp-why{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px}"
+    + ".kvp-why a,.kvp-done a{color:inherit;text-underline-offset:2px}";
   function style() {
     if (document.getElementById("kvp-css")) return;
     var st = document.createElement("style"); st.id = "kvp-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -112,11 +116,12 @@
   function draw(api) {
     if (!api || !api.ready()) return;
     var home = document.getElementById("home"); if (!home) return;
-    style();
     var box = document.getElementById("kvp");
+    if (prefs().plan === false) { if (box) box.remove(); return; }
+    style();
     if (!box) { box = document.createElement("section"); box.id = "kvp"; box.className = "kvp"; box.setAttribute("aria-labelledby", "kvp-h"); home.insertBefore(box, home.firstChild); }
     var s = api.store(), today = day(), goal = goalOf(s), n = answeredOn(s, today), one = api.noun[0], many = api.noun[1];
-    var q = queue(s, today, api.has), total = 0, t = obj(s.t) ? s.t : {};
+    var rev = reviewOn(), q = rev ? queue(s, today, api.has) : [], total = 0, t = obj(s.t) ? s.t : {};
     var names = api.topics(), stats = [];
     names.forEach(function (nm, i) {
       var c = Array.isArray(t[i]) ? t[i] : [0, 0], a = +c[0] || 0, r = +c[1] || 0; total += a;
@@ -146,7 +151,7 @@
     items = items.filter(Boolean);
     var met = n >= goal;
     box.innerHTML = '<div class="kvp-h"><h2 id="kvp-h">Today’s plan</h2>'
-      + "<p>" + (q.length ? q.length + " " + (q.length === 1 ? one : many) + " due for review" : "Nothing due for review today") + "</p></div>"
+      + "<p>" + (!rev ? "Review schedule is off" : q.length ? q.length + " " + (q.length === 1 ? one : many) + " due for review" : "Nothing due for review today") + "</p></div>"
       + '<div class="kvp-box"><div class="kvp-day">'
       + '<p class="kvp-num' + (met ? " met" : "") + '"><b>' + n + "</b>" + (met ? "answered today. Goal met." : "of " + goal + " answered today") + "</p>"
       + '<div class="kvp-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(100 * n / goal)) + '%"></i></div>'
@@ -154,7 +159,8 @@
       + '<label class="kvp-goal">Daily goal <select id="kvp-goal">' + GOALS.map(function (g) { return '<option value="' + g + '"' + (g === goal ? " selected" : "") + ">" + g + " " + many + "</option>"; }).join("") + "</select></label>"
       + "</div>"
       + (items.length ? '<div class="kvp-list">' + items.join("") + "</div>" : '<p class="kvp-done">Nothing to suggest yet.</p>')
-      + '<p class="kvp-why">' + many.charAt(0).toUpperCase() + many.slice(1) + " you miss come back the next day. Get one right when it’s due and it comes back 4 days later, then 14, then it’s done.</p>"
+      + '<p class="kvp-why">' + (rev ? many.charAt(0).toUpperCase() + many.slice(1) + " you miss come back the next day. Get one right when it’s due and it comes back 4 days later, then 14, then it’s done."
+        : "The review schedule is off.") + ' Change your plan in <a href="https://knovay.com/settings/#practice">Knovay settings</a>.</p>'
       + "</div>";
     box.onclick = function (e) {
       var b = e.target.closest(".kvp-it"); if (!b) return;
@@ -173,12 +179,12 @@
     var ever = stores.some(function (s) { return (Array.isArray(s.n) && s.n.some(function (x) { return +x > 0; })) || (Array.isArray(s.missed) && s.missed.length) || obj(s.dy); });
     if (!ever) { root.hidden = true; root.innerHTML = ""; return; }
     var count = function (d) { return stores.reduce(function (t, s) { return t + answeredOn(s, d); }, 0); };
-    var n = count(today), due = [];
-    contests.forEach(function (c, i) { var k = queue(stores[i], today).length; if (k) due.push([c, k]); });
+    var n = count(today), due = [], rev = reviewOn();
+    if (rev) contests.forEach(function (c, i) { var k = queue(stores[i], today).length; if (k) due.push([c, k]); });
     root.hidden = false;
     root.className = "kvp";
     root.setAttribute("aria-labelledby", "kvp-h");
-    root.innerHTML = '<div class="kvp-h"><h2 id="kvp-h">Today</h2><p>' + (due.length ? "Reviews due in " + due.length + (due.length === 1 ? " contest" : " contests") : "Nothing due for review today") + "</p></div>"
+    root.innerHTML = '<div class="kvp-h"><h2 id="kvp-h">Today</h2><p>' + (!rev ? "Review schedule is off" : due.length ? "Reviews due in " + due.length + (due.length === 1 ? " contest" : " contests") : "Nothing due for review today") + "</p></div>"
       + '<div class="kvp-box"><div class="kvp-day">'
       + '<p class="kvp-num"><b>' + n + "</b>answered today across your contests</p>"
       + week(count, 0, today)
@@ -187,10 +193,10 @@
           var c = x[0], k = x[1];
           return '<a class="kvp-it" href="' + c.path + '#review"><b><span class="n">' + Math.min(k, CAP) + "</span> to review</b><span>" + c.name + (k > CAP ? ": " + k + " " + c.noun + " due" : "") + "</span></a>";
         }).join("") + "</div>"
-        : '<p class="kvp-done">Missed questions come back here the next day, then 4 and 14 days after you get them right.</p>')
+        : '<p class="kvp-done">' + (rev ? "Missed questions come back here the next day, then 4 and 14 days after you get them right." : 'The review schedule is off. Turn it on in <a href="https://knovay.com/settings/#practice">Knovay settings</a>.') + "</p>")
       + "</div>";
   }
 
-  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
+  window.UILPlan = { GAPS: GAPS, day: day, queue: queue, prefs: prefs, reviewOn: reviewOn, note: note, undo: undo, answeredOn: answeredOn, goalOf: goalOf, draw: draw, hub: hub };
   if (window.UIL_PAGE) try { draw(window.UIL_PAGE); } catch (e) {}
 })();
