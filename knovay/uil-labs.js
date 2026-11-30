@@ -71,8 +71,25 @@
     + "#kv-report-actions .kv-status{flex:1;text-align:left;font-size:12.5px;color:#c0392b;line-height:1.35}"
     + ".kv-ok{width:46px;height:46px;border-radius:50%;background:#e7f7ee;color:#1e7a3c;display:grid;place-items:center;font-size:24px;font-weight:800;margin:2px 0 12px}"
     /* nothing floats over a timed mock test */
-    + "body[data-v=exam] #uxsw,body[data-v=exam] #kv-report-btn{display:none!important}";
+    + "body[data-v=exam] #uxsw,body[data-v=exam] #kv-report-btn{display:none!important}"
+    /* the gear in the graphite contest strip: Knovay settings */
+    + "nav.contests #kv-gear{flex:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;width:36px;height:36px;min-height:0;margin-left:12px;padding:0;border:0;border-radius:50%;color:#a5a8ae}"
+    + "nav.contests #kv-gear:hover{color:#fff;background:rgba(255,255,255,.1)}"
+    + "nav.contests #kv-gear[aria-current]{color:#f7c600}"
+    + "nav.contests #kv-gear:focus-visible{outline:3px solid #f7c600;outline-offset:1px}"
+    + "body[data-v=exam] #kv-gear{display:none!important}"
+    + "@media(max-width:600px){nav.contests #kv-gear{margin-left:8px;width:34px;height:34px}}";
     document.head.appendChild(s);
+  }
+
+  var GEAR = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg>';
+  function buildGear(){
+    var nav = document.querySelector("nav.contests");
+    if (!nav || document.getElementById("kv-gear")) return;
+    var a = document.createElement("a");
+    a.id = "kv-gear"; a.href = "https://knovay.com/settings/"; a.title = "Settings"; a.setAttribute("aria-label", "Settings");
+    a.innerHTML = GEAR;
+    nav.insertBefore(a, nav.querySelector(".kv-acct"));   /* the sign-in button (uil-sync.js) stays at the end */
   }
 
   function buildSwitcher(){
@@ -90,7 +107,7 @@
       + '<path d="M7 16 L15.5 7.5 L17.5 9.5 L9 18 L6.5 18.5 Z" fill="#f7c600" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
       + '<span class="uxsw-txt">Labs</span><span class="uxsw-chev">▴</span></button>'
       + '<div class="uxsw-menu" role="menu"><div class="uxsw-lab">Knovay labs</div>' + rows
-      + '<div class="uxsw-div"></div><a role="menuitem" href="https://knovay.com/dashboard.html"><span class="uxsw-ic" style="background:rgba(40,58,84,.1);color:#1b2430">▦</span>Visit stats</a><a role="menuitem" href="https://knovay.com/settings/"><span class="uxsw-ic" style="background:rgba(40,58,84,.1);color:#1b2430">⚙︎</span>Settings</a></div>';
+      + '<div class="uxsw-div"></div><a role="menuitem" href="https://knovay.com/dashboard.html"><span class="uxsw-ic" style="background:rgba(40,58,84,.1);color:#1b2430">▦</span>Visit stats</a><a role="menuitem" href="https://knovay.com/settings/"><span class="uxsw-ic" style="background:rgba(40,58,84,.1);color:#1b2430"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg></span>Settings</a></div>';
     document.body.appendChild(wrap);
     var btn = wrap.querySelector(".uxsw-btn");
     function setOpen(on){ wrap.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
@@ -160,5 +177,5 @@
     var d = card.querySelector(".kv-done"); d.addEventListener("click", closeModal); d.focus();
   }
 
-  ready(function(){ css(); buildButton(); buildSwitcher(); });
+  ready(function(){ css(); buildButton(); buildSwitcher(); buildGear(); });
 })();

@@ -256,7 +256,8 @@ function teamsHTML(){
   codes.forEach(function(c){ var t = state.teams[c];
     h += '<div class="kv-tm-row"><span><b>' + esc(t.team || c) + '</b><br><small>Your coach sees your totals as ' + esc(t.as || "") + '</small></span><button type="button" class="kv-leave" data-a="leave" data-c="' + esc(c) + '">Leave</button></div>'; });
   h += '<button type="button" role="menuitem" data-a="join">' + (codes.length ? "Join another team" : "Join a team") + '</button>'
-    + '<a class="kv-mlink" role="menuitem" href="/coach/">Coach view (for coaches)</a></div>';
+    + '<a class="kv-mlink" role="menuitem" href="/coach/">Coach view (for coaches)</a>'
+    + '<a class="kv-mlink" role="menuitem" href="https://knovay.com/settings/">Settings: look, your data, practice options</a></div>';
   return h;
 }
 async function onClick(e){
