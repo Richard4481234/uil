@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -371,6 +381,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 @media(min-width:961px){.prac{grid-template-columns:minmax(0,1fr) minmax(260px,320px)}.exam{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}}
 .qcard .mark{position:static;float:right;width:56px;height:56px;margin:0 0 0 12px}
 @media(max-width:600px){.dict{grid-template-columns:auto minmax(0,1fr);padding-right:0;gap:12px 14px}.say{width:72px;height:72px}.say svg{width:28px;height:28px}.ent{padding:8px 10px 8px 22px}.sgrid.s70{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(24,auto)}.cmp .sw{font-size:22px}}
+.fb .pnote.why{color:var(--ink);font-weight:400}.fb .pnote.why b{font-weight:700}
+.gwhy{display:block;font:15px/1.4 Tinos,serif;color:var(--ink);margin-top:2px}
 
 .contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
 .contests[hidden]{display:none}
@@ -657,7 +669,7 @@ function gradeWord(typed, key, alts) {
 function grade(q, ans) {
   const k = kindOf(q);
   if (k === 'v') return {ok: ans === q.k};
-  const r = gradeWord(ans, q.w, q.a);
+  const r = gradeWord(ans, q.w, [...(q.a || []), ...(q.ka || [])]);
   if (k === 'p' && !r.ok && normSp(ans) && q.e.map(normSp).includes(normSp(ans))) r.why = normSp(ans) === normSp(q.e[q.m]) ? 'That entry is the misspelled one, but it still needs correcting.' : 'That entry is spelled correctly as printed.';
   return r;
 }
@@ -941,15 +953,16 @@ function feedback(q, r) {
   $('#fb').className = r.ok ? 'fb ok' : r.skipped ? 'fb skip' : 'fb';
   let more = '';
   if (k !== 'v') {
-    const key = closest(normSp(r.ans || ''), [q.w, ...(q.a || [])].map(normSp));
+    const key = closest(normSp(r.ans || ''), [q.w, ...(q.a || []), ...(q.ka || [])].map(normSp));
     if (!r.ok && !r.skipped) { const df = diffHTML(r.ans, key); more += `<span class="cmp"><span class="cl">Yours</span><span class="sw yours">${df.yours}</span><span class="cl">Key</span><span class="sw">${df.right}</span></span>`; }
     if (k === 'p') more += `<span class="pnote">Misspelled entry: <b class="kw">${esc(q.e[q.m])}</b> → ${keyHTML(q)}</span>`;
     else if (q.o) more += '<span class="pnote">An outside word: not on that year’s Word Power list.</span>';
     if (q.note) more += `<span class="pnote warn">${esc(q.note)}</span>`;
   }
+  if (q.ex) more += `<span class="pnote why"><b>Why:</b> ${esc(q.ex)}</span>`;
   const own = !r.ok && !r.skipped && k !== 'v' && !r.why ? '<button class="btn lnk own" type="button" data-a="own">Mine is an accepted spelling: count it right</button>' : '';
   $('#fb').innerHTML = r.ok ? `Right.<small>${k === 'v' ? '' : keyHTML(q)} ${(r.ms / 1000).toFixed(1)} s.${r.own ? ' Counted right by you.' : ''}</small><small>${more}</small>`
-    : r.skipped ? `Skipped.<small>The answer is ${keyHTML(q)}.</small><small>${k === 'v' ? '' : more}</small>`
+    : r.skipped ? `Skipped.<small>The answer is ${keyHTML(q)}.</small><small>${more}</small>`
     : `Not quite.<small>${r.why ? `<b class="why">${esc(r.why)}</b> ` : ''}The answer is ${keyHTML(q)}.</small><small>${more}</small>${own}`;
 }
 function next() { if (S.i + 1 < S.ids.length) { S.i++; ask(); } else finish(); }
@@ -990,7 +1003,7 @@ function gradedItems(list, own) {
     const m = r.skipped ? '–' : r.ok ? '✓' : '✗';
     const key = !r.ok ? ` <em>key:</em> ${kindOf(q) === 'v' ? `<span class="kk">${LET[q.k]}</span> ${esc(q.o[q.k])}` : `<span class="kt kk">${esc(q.w)}</span>`}` : '';
     const ob = own && !r.ok && !r.skipped && kindOf(q) !== 'v' && !r.why ? ` <button class="btn lnk own" type="button" data-own="${i}">Count mine right</button>` : '';
-    return `<li><span class="gq"><b>${testName(q)}, ${qLabel(q)}.</b> ${itemTitle(q)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${yoursText(q, r)}${key}${r.why && !r.ok ? ` <span class="muted">${esc(r.why)}</span>` : ''}${ob}</span></li>`; }).join('');
+    return `<li><span class="gq"><b>${testName(q)}, ${qLabel(q)}.</b> ${itemTitle(q)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${yoursText(q, r)}${key}${r.why && !r.ok ? ` <span class="muted">${esc(r.why)}</span>` : ''}${ob}${!r.ok && q.ex ? `<small class="gwhy">${esc(q.ex)}</small>` : ''}</span></li>`; }).join('');
 }
 const tally = res => { const sk = res.filter(r => r.skipped).length, right = res.filter(r => r.ok).length; return {n: res.length, answered: res.length - sk, right, wrong: res.length - sk - right, skipped: sk}; };
 function renderGraded() {
