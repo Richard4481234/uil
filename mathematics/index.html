@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -364,6 +374,7 @@ footer{padding-bottom:92px}
           <div id="prob"></div>
           <svg class="mark" id="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>
           <div class="fb" id="fb" role="status" aria-live="polite"></div>
+          <div id="how"></div>
           <div class="pace" id="pace"><i></i></div>
           <div class="tim"><span id="tNow">0.0 s</span><span>Test pace: 40 s a question</span></div>
           <div class="acts" id="acts"></div>
@@ -846,6 +857,12 @@ function shortQ(p) {
   return render(t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, '') + '…' : t);
 }
 const keyText = p => `(${L[p.k]}) ${render(p.o[p.k])}`;
+function howHTML(p, ok) {
+  if (!p.w) return '';
+  const n = p.w.length - 1;
+  return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
+    ? `<li class="ans mtext">Answer: ${keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
+}
 
 // ---------- stored progress (this browser only)
 const KEY = 'ma-practice-v1';
@@ -994,7 +1011,7 @@ function ask() {
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p); fitOpts($('#prob'));
   $('#mark').innerHTML = ''; $('#mark').className.baseVal = 'mark';
-  $('#fb').innerHTML = ''; $('#fb').className = 'fb';
+  $('#fb').innerHTML = ''; $('#fb').className = 'fb'; $('#how').innerHTML = '';
   setActs('ask');
   t0 = performance.now(); clearInterval(timer);
   const pace = $('#pace');
@@ -1035,6 +1052,7 @@ function choose(k) {
   $('#fb').innerHTML = ok ? `Right. +6<small>${(ms / 1000).toFixed(1)} s.</small>${note}`
     : skipped ? `Skipped: 0 points.<small>The answer is <span class="mtext">${keyText(p)}</span>.</small>${note}`
     : `Wrong: −2 on the test.<small>The answer is <span class="mtext">${keyText(p)}</span>.</small>${note}`;
+  $('#how').innerHTML = howHTML(p, ok);
   setActs('done');
   $('#nextBtn').focus({preventScroll: true});
   renderGraded();
