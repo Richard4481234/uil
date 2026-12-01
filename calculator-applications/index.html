@@ -157,6 +157,16 @@ i.v{font-style:italic}
 .fb.ok{color:var(--green)}
 .fb.sd{color:var(--amber)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 6px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li .ex{font-size:15px}
+.how .hn{margin:0;padding:0 14px 10px;color:var(--soft);font-size:13.5px}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:18px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -344,6 +354,7 @@ footer{padding-bottom:92px}
           <form id="ansForm" autocomplete="off"><div id="prob"></div></form>
           <svg class="mark" id="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>
           <div class="fb" id="fb" role="status" aria-live="polite"></div>
+          <div id="how"></div>
           <div class="pace" id="pace"><i></i></div>
           <div class="tim"><span id="tNow">0.0 s</span><span>Test pace: 25.7 s a problem</span></div>
           <div class="acts" id="acts"></div>
@@ -1023,6 +1034,13 @@ function probHTML(p, inputId, star) {
   const blank = `<div class="blank"><span class="eq">Answer =</span>${pre ? `<span>${pre}</span>` : ''}<input id="${inputId}" class="ans" inputmode="text" spellcheck="false" autocomplete="off" aria-label="Your answer for problem ${p.n}${p.u ? ', in ' + esc(p.u) : ''}">${p.u ? `<span class="unit">${renderText(p.u)}</span>` : ''}${form ? `<span class="form">${form}</span>` : ''}</div>`;
   return body + blank;
 }
+// worked parts for calculation problems: [label, expression, value], values to 5 significant digits
+function howHTML(p, ok) {
+  if (!p.w) return '';
+  const val = v => window.CA.renderText(v);
+  return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map(([l, e, v]) =>
+    `<li>${esc(l)}${e ? `: ${renderExpr(e)}` : ''}${v ? ` = <b>${val(v)}</b>` : ''}</li>`).join('')}</ol><p class="hn">Parts are shown to 5 significant digits so you can compare them with your calculator before rounding.</p></details>`;
+}
 function shortQ(p) {
   if (p.k === 0) return renderExpr(p.q);
   if (p.k === 2) return `<b>Figure:</b> ${esc(p.q.replace(/ — figure on the PDF page$/, ''))}`;
@@ -1170,7 +1188,7 @@ function ask() {
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p, 'ans');
   $('#mark').innerHTML = ''; $('#mark').classList.remove('draw', 'ok', 'sd');
-  $('#fb').innerHTML = ''; $('#fb').className = 'fb';
+  $('#fb').innerHTML = ''; $('#fb').className = 'fb'; $('#how').innerHTML = '';
   setActs('ask');
   $('#ans').focus({preventScroll: true});
   t0 = performance.now(); clearInterval(timer);
@@ -1218,6 +1236,7 @@ function check(reveal) {
     ? `Right. <small>${(ms / 1000).toFixed(1)} s. Key: ${keyText(p)}; ${tol}.${g.warnE ? ' On paper, write it as ×10 to a power: the test counts E-notation wrong.' : ''}</small>`
     : g.sd ? `SD error: +3, not +5. <small>Right value, but the underlined data allow ${p.sd} significant digits and you wrote ${g.k}. Key: ${keyText(p)}.</small>`
     : `${reveal ? 'Answer' : 'Key'}: ${keyText(p)}${g.why && WHY[g.why] ? `<small>${WHY[g.why]}</small>` : ''}`;
+  $('#how').innerHTML = howHTML(p, g.ok);
   setActs(g.ok ? 'right' : 'wrong');
   $('#nextBtn').focus({preventScroll: true});
   renderGraded();
