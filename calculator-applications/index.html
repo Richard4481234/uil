@@ -830,8 +830,14 @@ function roundTo(X, q) {
   let r = a / div; if ((a % div) * 2n >= div) r += 1n;
   return {M: X.M < 0n ? -r : r, E: q};
 }
-// p: {f: 0 3SD | 1 integer | 2 dollars | 3 SD, K: [M, E], sd}
+// p: {f: 0 3SD | 1 integer | 2 dollars | 3 SD, K: [M, E], sd, KA: [[M, E], ...] other accepted answers}
 function grade(input, p) {
+  const g = grade1(input, p);
+  if (g.ok || !p.KA) return g;
+  for (const K of p.KA) { const g2 = grade1(input, Object.assign({}, p, {K})); if (g2.ok || g2.sd) return g2; }
+  return g;
+}
+function grade1(input, p) {
   if (!String(input).trim()) return {ok: false, empty: true};
   const U = parseAns(input);
   if (!U) return {ok: false, why: 'unread'};
