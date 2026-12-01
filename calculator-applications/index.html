@@ -1038,8 +1038,10 @@ function probHTML(p, inputId, star) {
 function howHTML(p, ok) {
   if (!p.w) return '';
   const val = v => window.CA.renderText(v);
+  const lab = p.k === 1 ? val : esc;
+  const note = p.k === 1 ? 'Steps are rounded for reading; keep every digit on your calculator until the last step.' : 'Parts are shown to 5 significant digits so you can compare them with your calculator before rounding.';
   return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map(([l, e, v]) =>
-    `<li>${esc(l)}${e ? `: ${renderExpr(e)}` : ''}${v ? ` = <b>${val(v)}</b>` : ''}</li>`).join('')}</ol><p class="hn">Parts are shown to 5 significant digits so you can compare them with your calculator before rounding.</p></details>`;
+    `<li>${lab(l)}${e ? `: ${renderExpr(e)}` : ''}${v ? ` = <b>${val(v)}</b>` : ''}</li>`).join('')}</ol><p class="hn">${note}</p></details>`;
 }
 function shortQ(p) {
   if (p.k === 0) return renderExpr(p.q);
