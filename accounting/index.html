@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -447,6 +457,15 @@ h2{letter-spacing:-.015em}
   .sgrid.s80{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(16,auto)}
 }
 @media(max-width:600px){.ar{grid-template-columns:2.9em minmax(0,1fr);padding-right:34px}.am{right:8px}.ain{width:7.4em}.ain.w-s{width:3.4em}.ch{min-width:36px;padding:4px 6px}.pgimg{padding:4px}.typebar div{grid-template-columns:7.5em minmax(0,1fr) 3.5em}}
+
+/* explanations under the key */
+.exw{display:block;margin:5px 0 2px;font:14px/1.45 "Public Sans",sans-serif;color:var(--ink)}
+.exw summary{display:inline-block;cursor:pointer;color:var(--soft);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px;list-style:none;min-height:24px;padding:2px 0}
+.exw summary::-webkit-details-marker{display:none}
+.exw[open] summary{color:var(--ink);text-decoration:none}
+.exw summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.exw span{display:block;padding-left:10px;border-left:2px solid var(--ledrule);margin:2px 0}
+.y .exw{margin-top:3px}
 
 .contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
 .contests[hidden]{display:none}
@@ -769,6 +788,8 @@ function grade(q, raw) {
   if (p.bad) return {ok: false, why: p.comma ? 'Commas go between groups of three digits.' : ''};
   return {ok: !p.neg && !p.minus && Math.abs(p.v - q.v) < 1e-9};
 }
+// why the key is right (written for the site; UIL prints no explanations): open after a miss, folded after a hit
+const exHTML = (q, open) => q.ex ? `<details class="exw"${open ? ' open' : ''}><summary>Why</summary>${q.ex.map(l => `<span>${esc(l)}</span>`).join('')}</details>` : '';
 function keyHTML(q) {
   if (q.t === 'amt') return q.v === 0 ? '0 <span class="muted">(or Ø, -0-, zero)</span>' : `${q.d ? '$' : ''}${esc(money(q.v))}${q.sd ? ' ' + q.sd : ''}`;
   if (q.t === 'code') return esc(q.k) + (q.k.includes(' ') ? ' <span class="muted">(any order)</span>' : '');
@@ -866,7 +887,7 @@ function paintRow(li, q, r, own) {
   });
   li.querySelector('.am').textContent = r.ok ? '✓' : r.skipped ? '–' : '✗';
   const pts = r.ok ? `+${5 + q.s}${q.s ? ` <span class="muted">(${q.s} bonus)</span>` : ''}` : '';
-  li.querySelector('.ak').innerHTML = r.ok ? pts : `${r.skipped ? 'Blank. ' : ''}Key: <b>${keyHTML(q)}</b>${r.why ? `<span class="why">${esc(r.why)}</span>` : ''}${own && ownable(q) && !r.skipped && !r.why ? ` <button class="btn lnk own" type="button" data-own="${q.id}">Mine means the same</button>` : ''}`;
+  li.querySelector('.ak').innerHTML = (r.ok ? pts : `${r.skipped ? 'Blank. ' : ''}Key: <b>${keyHTML(q)}</b>${r.why ? `<span class="why">${esc(r.why)}</span>` : ''}${own && ownable(q) && !r.skipped && !r.why ? ` <button class="btn lnk own" type="button" data-own="${q.id}">Mine means the same</button>` : ''}`) + exHTML(q, !r.ok);
 }
 
 // ---------- stored progress (this browser only)
@@ -1130,7 +1151,7 @@ function gradedItems(list, own) {
     const yours = r.skipped ? 'blank' : `you: <span class="kt">${esc(r.typed)}</span>`;
     const key = !r.ok ? ` <em>key:</em> <span class="kt kk">${keyHTML(q)}</span>` : '';
     const ob = own && ownable(q) && !r.ok && !r.skipped ? ` <button class="btn lnk own" type="button" data-own="${q.id}">Mine means the same</button>` : '';
-    return `<li><span class="gq"><b>${g.y} ${esc(LEVELS[g.l])}, ${q.s ? '*'.repeat(q.s) : ''}${q.n}.</b> ${esc(q.q.length > 140 ? q.q.slice(0, 137) + '…' : q.q)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'blank' : 'wrong'}">${m}</span><span class="y">${yours}${key}${r.why ? ` <span class="muted">${esc(r.why)}</span>` : ''}${ob}</span></li>`; }).join('');
+    return `<li><span class="gq"><b>${g.y} ${esc(LEVELS[g.l])}, ${q.s ? '*'.repeat(q.s) : ''}${q.n}.</b> ${esc(q.q.length > 140 ? q.q.slice(0, 137) + '…' : q.q)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'blank' : 'wrong'}">${m}</span><span class="y">${yours}${key}${r.why ? ` <span class="muted">${esc(r.why)}</span>` : ''}${ob}${exHTML(q, false)}</span></li>`; }).join('');
 }
 let lastMissed = [];
 function finish() {
