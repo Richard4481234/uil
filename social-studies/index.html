@@ -5,13 +5,13 @@
 <script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Studies Practice | UIL Practice | Knovay</title>
-<meta name="description" content="Practice for UIL High School Social Studies: all 1,350 questions from the 2021–2026 tests, scored 1, 2 or 3 points as on the test, with 90-minute past tests and the essay prompts with UIL's points for graders and rubric.">
+<meta name="description" content="Practice for UIL High School Social Studies: all 1,350 questions from the 2021–2026 tests plus five practice tests on the 2026–27 Gilded Age topic, scored 1, 2 or 3 points as on the test, with 90-minute past tests and the essay prompts with points for graders and UIL's rubric.">
 <link rel="canonical" href="https://uil.knovay.com/social-studies/">
 <meta name="theme-color" content="#f7c600">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knovay">
 <meta property="og:title" content="Social Studies Practice: UIL Practice by Knovay">
-<meta property="og:description" content="Practice for UIL High School Social Studies: all 1,350 questions from the 2021–2026 tests, scored 1, 2 or 3 points as on the test, with 90-minute past tests and the essay prompts with UIL's points for graders and rubric.">
+<meta property="og:description" content="Practice for UIL High School Social Studies: all 1,350 questions from the 2021–2026 tests plus five practice tests on the 2026–27 Gilded Age topic, scored 1, 2 or 3 points as on the test, with 90-minute past tests and the essay prompts with points for graders and UIL's rubric.">
 <meta property="og:url" content="https://uil.knovay.com/social-studies/">
 <meta property="og:image" content="https://uil.knovay.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -410,7 +410,7 @@ footer{padding-bottom:92px}
   <div class="wrap">
     <div>
       <h1>Social Studies Practice</h1>
-      <p>Every question from the 30 UIL Social Studies tests, 2021–2026: 600 general-knowledge items, 425 on the year’s primary reading and 325 on the supplemental readings, each worth what it is on the test. Practice by season and part, sit a past test in 90 minutes, or write an essay and compare it with the points UIL lists for graders.</p>
+      <p>Every question from the 30 UIL Social Studies tests, 2021–2026: 600 general-knowledge items, 425 on the year’s primary reading and 325 on the supplemental readings, each worth what it is on the test. Practice by season and part, sit a past test in 90 minutes, or write an essay and compare it with the points UIL lists for graders. New for 2026–27: five practice tests Knovay wrote on this season’s Gilded Age topic, with 225 questions and five essay prompts.</p>
       <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
     </div>
     <table class="score" aria-label="Your totals on this device">
@@ -521,7 +521,15 @@ footer{padding-bottom:92px}
       <h2>The seasons on these tests</h2>
       <p>Each season’s theme sets the general-knowledge items and the supplemental readings, and one book is the primary reading. UIL’s key gives a page in that book for each primary-reading answer, and the page shows it after you answer.</p>
       <div class="scroll"><table class="grid rl" id="seasons"></table></div>
-      <p class="muted" style="margin-top:8px">The 2026–27 topic is <i>The Rebirth of a Nation: Reconstruction, Industrialization, Immigration, Expansion, and Society during the Gilded Age, 1865–1901</i>. Its <a href="https://www.uiltexas.org/files/academics/2026-2027_Social_Studies_Reading_List_and_Terms_(FINAL)-Rev.pdf">reading list and terms</a> and <a href="https://www.uiltexas.org/files/academics/UIL_Study_Guide_2026-27-Rev10-29.pdf">study guide</a> are on UIL’s Social Studies page. No past test covers it yet, so the questions here are for earlier themes; they still show how the test asks.</p>
+    </section>
+
+    <section id="season27">
+      <h2>This season: the Gilded Age, 1865–1901</h2>
+      <p>The 2026–27 topic is <i>The Rebirth of a Nation: Reconstruction, Industrialization, Immigration, Expansion, and Society during the Gilded Age, 1865–1901</i>. The primary reading is H. W. Brands, <i>American Colossus: The Triumph of Capitalism, 1865–1900</i>. UIL’s <a href="https://www.uiltexas.org/files/academics/2026-2027_Social_Studies_Reading_List_and_Terms_(FINAL)-Rev.pdf" target="_blank" rel="noopener">reading list and terms</a> names the supplemental court cases, laws, documents and events, about 120 people and nearly 200 other terms, and its <a href="https://www.uiltexas.org/files/academics/UIL_Study_Guide_2026-27-Rev10-29.pdf" target="_blank" rel="noopener">study guide</a> explains them.</p>
+      <p>No UIL test on this topic is out yet, so Knovay wrote five practice tests laid out like UIL’s: 20 general-knowledge items from the terms list, 15 on the events and people the primary reading covers, 10 on the supplemental readings, and an essay prompt. They are practice, not UIL questions; the primary-reading items ask about the history the book covers, not its wording. Choose 2026–27 on the topics page, or take one in 90 minutes.</p>
+      <p><button class="btn pri" type="button" id="gKv">Take a 2026–27 practice test</button></p>
+      <h3>Timeline</h3>
+      <div class="scroll"><table class="grid rl tl27"><thead><tr><th>Year</th><th>Events</th></tr></thead><tbody><tr><td>1865</td><td>Freedmen’s Bureau created; Lincoln assassinated; Southern Black Codes; Thirteenth Amendment ratified</td></tr><tr><td>1866</td><td>Civil Rights Act passed over Johnson’s veto; Memphis and New Orleans massacres; National Labor Union founded; first Ku Klux Klan organized in Pulaski, Tennessee</td></tr><tr><td>1867</td><td>Reconstruction Acts; the Grange founded; Alaska purchased</td></tr><tr><td>1868</td><td>Andrew Johnson impeached and acquitted; Fourteenth Amendment ratified; Grant elected</td></tr><tr><td>1869</td><td>Transcontinental railroad completed at Promontory Summit; Black Friday gold panic; Knights of Labor founded; Wyoming Territory gives women the vote</td></tr><tr><td>1870</td><td>Fifteenth Amendment ratified; Standard Oil incorporated; first Enforcement Act</td></tr><tr><td>1871</td><td>Great Chicago Fire; Tweed Ring exposed; Ku Klux Klan Act</td></tr><tr><td>1872</td><td>Crédit Mobilier scandal breaks; Amnesty Act; Grant reelected over Greeley</td></tr><tr><td>1873</td><td>Panic of 1873; Coinage Act (“Crime of ’73”); Colfax Massacre; Slaughterhouse Cases; Comstock Act</td></tr><tr><td>1875</td><td>Civil Rights Act of 1875; Whiskey Ring; Mississippi Plan; Specie Resumption Act; Page Act</td></tr><tr><td>1876</td><td>Battle of the Little Bighorn; Centennial Exhibition in Philadelphia; Bell’s telephone; disputed Hayes–Tilden election</td></tr><tr><td>1877</td><td>Compromise of 1877 ends Reconstruction; Great Railroad Strike; <i>Munn v. Illinois</i>; Nez Perce war</td></tr><tr><td>1879</td><td>Exodusters move to Kansas; Edison’s light bulb; Henry George’s <i>Progress and Poverty</i></td></tr><tr><td>1881</td><td>Garfield assassinated; Tuskegee Institute founded</td></tr><tr><td>1882</td><td>Chinese Exclusion Act; Standard Oil Trust</td></tr><tr><td>1883</td><td>Pendleton Act; Civil Rights Cases; Brooklyn Bridge opens; railroads adopt standard time zones</td></tr><tr><td>1884</td><td>Cleveland defeats Blaine</td></tr><tr><td>1886</td><td>Haymarket bombing; American Federation of Labor founded; Statue of Liberty dedicated; Wabash case; Geronimo surrenders</td></tr><tr><td>1887</td><td>Interstate Commerce Act; Dawes Act</td></tr><tr><td>1889</td><td>Oklahoma land run; Hull-House opens; Johnstown Flood; Carnegie’s “Wealth” (the Gospel of Wealth)</td></tr><tr><td>1890</td><td>Sherman Antitrust Act; Sherman Silver Purchase Act; McKinley Tariff; Wounded Knee; Riis’s <i>How the Other Half Lives</i></td></tr><tr><td>1892</td><td>Homestead strike; People’s Party’s Omaha Platform; Ellis Island opens; Cleveland elected again</td></tr><tr><td>1893</td><td>Panic of 1893; World’s Columbian Exposition; Turner’s frontier thesis; Queen Liliʻuokalani overthrown</td></tr><tr><td>1894</td><td>Pullman Strike; Coxey’s Army</td></tr><tr><td>1895</td><td><i>United States v. E. C. Knight</i>; <i>Pollock</i> (income tax struck down); Morgan’s gold deal with the Treasury; Booker T. Washington’s Atlanta address</td></tr><tr><td>1896</td><td><i>Plessy v. Ferguson</i>; Bryan’s Cross of Gold speech; McKinley elected</td></tr><tr><td>1898</td><td>Spanish-American War; Hawaii annexed; <i>United States v. Wong Kim Ark</i></td></tr><tr><td>1900</td><td>Gold Standard Act; Galveston hurricane; McKinley reelected</td></tr><tr><td>1901</td><td>United States Steel formed; McKinley assassinated and Theodore Roosevelt becomes president</td></tr></tbody></table></div>
     </section>
 
     <section>
@@ -540,7 +548,7 @@ footer{padding-bottom:92px}
 
     <section>
       <h2>The answer key has no pattern to lean on</h2>
-      <p>Across all 1,350 questions the key letters are spread fairly evenly over A to D.</p>
+      <p>Across all 1,350 UIL questions the key letters are spread fairly evenly over A to D.</p>
       <div class="keys" id="keys"></div>
     </section>
 
@@ -562,7 +570,7 @@ footer{padding-bottom:92px}
   <section class="view" id="mockset" hidden>
     <div class="card mockcard">
       <h2>Take a past test</h2>
-      <p>A real UIL test, all 45 questions and the essay prompt, in 90 minutes.</p>
+      <p>A real UIL test, all 45 questions and the essay prompt, in 90 minutes. For the 2026–27 topic, choose one of Knovay’s five practice tests instead.</p>
       <ul class="rules">
         <li>Answer in any order. The answer sheet beside the question jumps to any item, and you can change an answer at any time.</li>
         <li>The essay is on the answer sheet too. It’s scored out of 20 by judges, so here you score your own against UIL’s points and rubric after you turn the test in. On the real test a paper without an essay is disqualified.</li>
@@ -617,7 +625,7 @@ footer{padding-bottom:92px}
 
 <footer class="band">
   <div class="wrap">
-    <span>Questions, answer keys, essay prompts and graders’ points: UIL High School Social Studies, Invitational A and B, District, Region and State, 2021–2026. Essay sources are printed only where they are public-domain or government texts; each question links to its page in UIL’s PDF.</span>
+    <span>Questions, answer keys, essay prompts and graders’ points: UIL High School Social Studies, Invitational A and B, District, Region and State, 2021–2026. Essay sources are printed only where they are public-domain or government texts; each question links to its page in UIL’s PDF. The 2026–27 practice tests (225 questions and five essay prompts) were written by Knovay and are not UIL material.</span>
     <span class="fl"><a href="../#offline">Practice offline</a><a href="https://knovay.com/privacy.html">Privacy</a><a href="https://knovay.com/settings/">Settings</a><button class="btn lnk" id="reset" type="button">Reset my progress</button></span>
   </div>
 </footer>
@@ -628,9 +636,10 @@ footer{padding-bottom:92px}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-const META = {"topics":[["g","The Global Cold War","2025–26",2026],["g","Factionalism in the early U.S.","2024–25",2025],["g","Modern South Asia","2023–24",2024],["g","The 1920s","2022–23",2023],["g","The Modern Olympics","2021–22",2022],["g","American Empire","2020–21",2021],["p","Nuclear Folly","Serhii Plokhy, 2025–26",2026],["p","A Magnificent Catastrophe","Edward J. Larson, 2024–25",2025],["p","His Majesty’s Opponent","Sugata Bose, 2023–24",2024],["p","New World Coming","Nathan Miller, 2022–23",2023],["p","Rome 1960","David Maraniss, 2021–22",2022],["p","Honor in the Dust","Gregg Jones, 2020–21",2021],["s","The Global Cold War","2025–26",2026],["s","Factionalism in the early U.S.","2024–25",2025],["s","Modern South Asia","2023–24",2024],["s","The 1920s","2022–23",2023],["s","The Modern Olympics","2021–22",2022],["s","American Empire","2020–21",2021]],"seasons":{"2021":["American Empire","American Empire: Expansion, Imperialism, and Intervention","Honor in the Dust: Theodore Roosevelt, War in the Philippines, and the Rise and Fall of America’s Imperial Dream","Gregg Jones"],"2022":["The Modern Olympics","The Modern Olympic Movement and the Politics of Sport","Rome 1960: The Olympics That Changed the World","David Maraniss"],"2023":["The 1920s","The Roar of the 1920s and Their Echo Through Time","New World Coming: The 1920s and the Making of Modern America","Nathan Miller"],"2024":["Modern South Asia","Modern South Asia: The people, places, and politics of the subcontinent (1857–Present)","His Majesty’s Opponent: Subhas Chandra Bose and India’s Struggle against Empire","Sugata Bose"],"2025":["Factionalism in the early U.S.","The Rise of Factionalism, Partisanship, and the “Vices of Democracy” in the early United States","A Magnificent Catastrophe: The Tumultuous Election of 1800, America’s First Presidential Campaign","Edward J. Larson"],"2026":["The Global Cold War","The Global Cold War and Its Fallout: From Yalta to Malta","Nuclear Folly: A History of the Cuban Missile Crisis","Serhii Plokhy"]}};
-const LEVELS = ['Invitational A', 'Invitational B', 'District', 'Region', 'State'];
-const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
+const META = {"topics":[["g","The Global Cold War","2025–26",2026],["g","Factionalism in the early U.S.","2024–25",2025],["g","Modern South Asia","2023–24",2024],["g","The 1920s","2022–23",2023],["g","The Modern Olympics","2021–22",2022],["g","American Empire","2020–21",2021],["p","Nuclear Folly","Serhii Plokhy, 2025–26",2026],["p","A Magnificent Catastrophe","Edward J. Larson, 2024–25",2025],["p","His Majesty’s Opponent","Sugata Bose, 2023–24",2024],["p","New World Coming","Nathan Miller, 2022–23",2023],["p","Rome 1960","David Maraniss, 2021–22",2022],["p","Honor in the Dust","Gregg Jones, 2020–21",2021],["s","The Global Cold War","2025–26",2026],["s","Factionalism in the early U.S.","2024–25",2025],["s","Modern South Asia","2023–24",2024],["s","The 1920s","2022–23",2023],["s","The Modern Olympics","2021–22",2022],["s","American Empire","2020–21",2021],["g","The Gilded Age","2026–27 · Knovay practice",2027],["p","American Colossus","H. W. Brands · Knovay practice",2027],["s","The Gilded Age","2026–27 · Knovay practice",2027]],"seasons":{"2021":["American Empire","American Empire: Expansion, Imperialism, and Intervention","Honor in the Dust: Theodore Roosevelt, War in the Philippines, and the Rise and Fall of America’s Imperial Dream","Gregg Jones"],"2022":["The Modern Olympics","The Modern Olympic Movement and the Politics of Sport","Rome 1960: The Olympics That Changed the World","David Maraniss"],"2023":["The 1920s","The Roar of the 1920s and Their Echo Through Time","New World Coming: The 1920s and the Making of Modern America","Nathan Miller"],"2024":["Modern South Asia","Modern South Asia: The people, places, and politics of the subcontinent (1857–Present)","His Majesty’s Opponent: Subhas Chandra Bose and India’s Struggle against Empire","Sugata Bose"],"2025":["Factionalism in the early U.S.","The Rise of Factionalism, Partisanship, and the “Vices of Democracy” in the early United States","A Magnificent Catastrophe: The Tumultuous Election of 1800, America’s First Presidential Campaign","Edward J. Larson"],"2026":["The Global Cold War","The Global Cold War and Its Fallout: From Yalta to Malta","Nuclear Folly: A History of the Cuban Missile Crisis","Serhii Plokhy"],"2027":["The Gilded Age","The Rebirth of a Nation: Reconstruction, Industrialization, Immigration, Expansion, and Society during the Gilded Age, 1865–1901","American Colossus: The Triumph of Capitalism, 1865–1900","H. W. Brands"]}};
+const LEVELS = ['Invitational A', 'Invitational B', 'District', 'Region', 'State', 'Knovay practice test 1', 'Knovay practice test 2', 'Knovay practice test 3', 'Knovay practice test 4', 'Knovay practice test 5'];
+const KV = l => l >= 5;   // levels 5–9: practice tests Knovay wrote for the 2026–27 topic (not UIL tests)
+const YEARS = [2021, 2022, 2023, 2024, 2025, 2026, 2027];
 const season = y => `${y - 1}–${String(y).slice(2)}`;
 const KINDS = ['g', 'p', 's'], KINDN = {g: 'General knowledge', p: 'Primary reading', s: 'Supplemental readings'};
 const TOPICS = META.topics.map(t => t[1]), WHAT = META.topics.map(t => t[2]), TKIND = META.topics.map(t => t[0]), TYEAR = META.topics.map(t => t[3]);
@@ -641,7 +650,7 @@ let BANK = [], BYID = {}, ES = [], ESBY = {};
 const topsOf = p => [p.t];
 const hasT = (p, i) => p.t === i;
 const testKey = p => `${p.y}-${p.l}`;
-const tname = p => `${p.y} ${LEVELS[p.l]}`;
+const tname = p => KV(p.l) ? `${season(p.y)} Knovay practice test ${p.l - 4}` : `${p.y} ${LEVELS[p.l]}`;
 const PARTR = ['', 'I', 'II', 'III'];
 const pdfUrl = (f, page) => `https://www.uiltexas.org/files/academics/${f}#page=${page}`;
 function show(v) { for (const id of ['home', 'browse', 'practice', 'results', 'guide', 'mockset', 'exam', 'essay']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
@@ -671,7 +680,8 @@ try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(stor
 if (!Array.isArray(store.n)) store.n = [0, 0];
 for (const k of ['ed', 'mk', 'es']) if (!store[k]) store[k] = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), kd: ['g', 'p', 's'], order: 'easy', len: 20}, store.f || {});
+const filt = Object.assign({lv: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], yr: YEARS.slice(), kd: ['g', 'p', 's'], order: 'easy', len: 20}, store.f || {});
+if (!store.v27) { if (!filt.lv.includes(5)) filt.lv.push(5, 6, 7, 8, 9); if (!filt.yr.includes(2027)) filt.yr.push(2027); store.v27 = 1; }   // saved filters from before the 2026–27 practice tests
 
 // ---------- filters
 function chipRow(el, items, isOn, toggle) {
@@ -681,7 +691,11 @@ function chipRow(el, items, isOn, toggle) {
 function toggleIn(arr, v) { const k = arr.indexOf(v); if (k >= 0) { if (arr.length > 1) arr.splice(k, 1); } else arr.push(v); }
 function renderFilters() {
   store.f = filt;
-  chipRow($('#fLevel'), LEVELS, i => filt.lv.includes(i), i => toggleIn(filt.lv, i));
+  chipRow($('#fLevel'), LEVELS.slice(0, 5).concat('Knovay practice tests'), i => filt.lv.includes(i), i => {
+    if (i < 5) { toggleIn(filt.lv, i); return; }
+    const on = filt.lv.includes(5), rest = filt.lv.filter(v => v < 5);
+    if (!on) filt.lv = rest.concat([5, 6, 7, 8, 9]); else if (rest.length) filt.lv = rest;
+  });
   chipRow($('#fYear'), YEARS.map(season), i => filt.yr.includes(YEARS[i]), i => toggleIn(filt.yr, YEARS[i]));
   chipRow($('#fKind'), KINDS.map(k => KINDN[k]), i => filt.kd.includes(KINDS[i]), i => toggleIn(filt.kd, KINDS[i]));
   chipRow($('#fOrder'), ['In test order', 'Shuffled'], i => (filt.order === 'easy') === (i === 0), i => filt.order = i ? 'mix' : 'easy');
@@ -710,12 +724,12 @@ function renderHome() {
     ['mock', 'Take a past test', '45 questions and the essay prompt, 90 minutes', 1],
     ['mixed', 'Mixed review', `${pool.length.toLocaleString()} questions from your filters`, pool.length],
     ['lead', 'Quotes, clues and timelines', `${leads} questions with an excerpt, a clue list or events to put in order`, leads],
-    ['essay', 'Essay practice', written ? `30 prompts; you have written ${written}` : '30 prompts with UIL’s points for graders', 1],
+    ['essay', 'Essay practice', written ? `${ES.length} prompts; you have written ${written}` : `${ES.length} prompts with points for graders`, 1],
     ['missed', 'Questions you missed', missed ? `${missed} waiting for another try` : 'None yet', missed],
   ].map(([k, t, s, n]) => `<button type="button" class="sp${k === 'mock' ? ' mock' : ''}" data-k="${k}" ${n ? '' : 'disabled'}><b>${t}</b><span class="muted">${s}</span></button>`).join('');
-  $('#matchNote').textContent = `${pool.length.toLocaleString()} of 1,350 questions match your filters`;
+  $('#matchNote').textContent = `${pool.length.toLocaleString()} of ${BANK.length.toLocaleString()} questions match your filters`;
   const head = {g: ['General knowledge', 'Part I, 1 point each'], p: ['The primary reading', 'usually Part II, 2 points'], s: ['Supplemental readings', 'usually Part III, 3 points']};
-  $('#topics').innerHTML = KINDS.filter(k => filt.kd.includes(k)).map(k => `<div class="sec"><h3>${head[k][0]} <span class="muted">${head[k][1]}</span></h3>${TOPICS.map((_, i) => i).filter(i => TKIND[i] === k && filt.yr.includes(TYEAR[i])).map(i => tile(i, per[i])).join('')}</div>`).join('');
+  $('#topics').innerHTML = KINDS.filter(k => filt.kd.includes(k)).map(k => `<div class="sec"><h3>${head[k][0]} <span class="muted">${head[k][1]}</span></h3>${TOPICS.map((_, i) => i).filter(i => TKIND[i] === k && filt.yr.includes(TYEAR[i])).sort((a, b) => TYEAR[b] - TYEAR[a] || a - b).map(i => tile(i, per[i])).join('')}</div>`).join('');
 }
 $('#topics').addEventListener('click', e => { const a = e.target.closest('.tpall'); if (a) { if (!a.disabled) openBrowse(+a.dataset.b); return; } const b = e.target.closest('.tp'); if (b && !b.disabled) start('t', +b.dataset.t); });
 $('#specials').addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b || b.disabled) return; if (b.dataset.k === 'mock') openMock(); else if (b.dataset.k === 'essay') openEssay(); else start(b.dataset.k); });
@@ -799,7 +813,7 @@ function start(mode, topic, ids, opt) {
 function ask() {
   const p = BYID[S.ids[S.i]];
   S.graded = false;
-  $('#pMeta').innerHTML = `<a href="${pdfUrl(p.pf, p.pg)}" target="_blank" rel="noopener">${esc(tname(p))}, item ${p.n}</a><span class="tag">${esc(TOPICS[p.t])}</span>`;
+  $('#pMeta').innerHTML = (p.pf ? `<a href="${pdfUrl(p.pf, p.pg)}" target="_blank" rel="noopener">${esc(tname(p))}, item ${p.n}</a>` : `<span class="kvsrc muted">${esc(tname(p))}, item ${p.n} · written by Knovay, not a UIL question</span>`) + `<span class="tag">${esc(TOPICS[p.t])}</span>`;
   $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
   $('#prob').innerHTML = probHTML(p);
   $('#mark').innerHTML = ''; $('#mark').className.baseVal = 'mark';
@@ -921,6 +935,7 @@ const words = t => (t.trim().match(/\S+/g) || []).length;
 const BANDS = [['16–20', 'A thesis that extends the prompt, substantial relevant facts analyzed from several angles (social, political, economic, cultural…), interpretation without editorializing, clear and well organized.'], ['11–15', 'A clear thesis with limited development: one aspect in depth or every aspect thinly; limited analysis; minor factual slips.'], ['6–10', 'No thesis or a muddled one; surface treatment, no analysis, editorializing; major factual errors or weak writing.'], ['0–5', 'Little or no understanding of the prompt; poorly written and organized.']];
 const bandsHTML = () => BANDS.map(([b, t]) => `<div><b>${b}</b>${esc(t)}</div>`).join('');
 function docsHTML(e) {
+  if (!e.docs.length) return '';
   return `<div class="docs">${e.docs.map(d => `<div class="doc"><p class="dt">${esc(d.t)}</p>${d.x ? d.x.map(x => `<p>${esc(x)}</p>`).join('') : `<p class="nc">This ${d.w ? `${d.w}-word ` : ''}excerpt is from a book still in copyright, so it isn’t printed here: <a href="${pdfUrl(e.pf, e.pg)}" target="_blank" rel="noopener">read it on the essay page of UIL’s test</a>.</p>`}</div>`).join('')}</div>`;
 }
 function essayHTML(e, opt) {
@@ -937,10 +952,10 @@ function pointsHTML(e, sid) {
   }
   if (inList) h += '</ul>';
   const mine = store.es[e.id];
-  return `<div class="notes"><h3>Points UIL lists for graders</h3><p class="crit">Not a key: these are facts and ideas a strong essay might use. Judges score content first, then the writing.</p>${h}
+  return `<div class="notes"><h3>${e.kv ? 'Points a strong essay might use' : 'Points UIL lists for graders'}</h3><p class="crit">${e.kv ? 'Written by Knovay for this practice prompt, not by UIL. ' : ''}Not a key: these are facts and ideas a strong essay might use. Judges score content first, then the writing.</p>${h}
     <h3 style="margin-top:16px">Score it on UIL’s rubric</h3><div class="bands">${bandsHTML()}</div>
     <div class="self"><label for="${sid}">Your score out of 20<select id="${sid}" data-e="${e.id}"><option value="">Choose</option>${Array.from({length: 21}, (_, i) => 20 - i).map(v => `<option value="${v}"${mine === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label><output id="${sid}Out"></output></div>
-    <p class="crit"><a href="${pdfUrl(e.pf, e.kp)}" target="_blank" rel="noopener">UIL’s points as printed in the key</a></p></div>`;
+    ${e.pf ? `<p class="crit"><a href="${pdfUrl(e.pf, e.kp)}" target="_blank" rel="noopener">UIL’s points as printed in the key</a></p>` : ''}</div>`;
 }
 let EV = null, eTimer = null;
 function openEssay(id) {
@@ -954,14 +969,14 @@ function renderEssay() {
   if (!EV.id) {
     $('#eMeta').textContent = 'Essay practice';
     const yrs = [...new Set(ES.map(e => e.y))].sort((a, b) => b - a);
-    body.innerHTML = `<h2 style="margin:0 0 6px">Practice the essay</h2><p class="muted" style="margin:0 0 6px">Choose a prompt from a past test. Most contestants leave themselves 30 to 40 minutes for the essay. Your draft is saved in this browser as you type.</p>` +
+    body.innerHTML = `<h2 style="margin:0 0 6px">Practice the essay</h2><p class="muted" style="margin:0 0 6px">Choose a prompt from a past test, or from Knovay’s practice tests for the 2026–27 topic. Most contestants leave themselves 30 to 40 minutes for the essay. Your draft is saved in this browser as you type.</p>` +
       yrs.map(y => `<h3 class="byr">${season(y)}: ${esc(SEAS[y][0])}</h3><div class="epick">${ES.filter(e => e.y === y).sort((a, b) => a.l - b.l).map(e => `<button type="button" data-e="${e.id}"><b>${esc(LEVELS[e.l])}</b><span>${esc(e.task.length > 150 ? e.task.slice(0, 147).replace(/\s+\S*$/, '') + '…' : e.task)}</span>${(store.ed[e.id] || '').trim() ? `<em>Written: ${words(store.ed[e.id])} words${store.es[e.id] !== undefined ? `, scored ${store.es[e.id]}` : ''}</em>` : ''}</button>`).join('')}</div>`).join('');
     return;
   }
   const e = ESBY[EV.id];
   $('#eMeta').textContent = `Essay practice · ${tname(e)}`;
   body.innerHTML = essayHTML(e, {ta: 'eText', text: store.ed[e.id] || '', side: '<span id="eClock"></span>'}) +
-    `<div class="acts"><button class="btn pri" type="button" id="eShow">${EV.shown ? 'Hide UIL’s points' : 'Done: show UIL’s points and rubric'}</button><button class="btn" type="button" id="eOther">Choose another prompt</button></div><div id="eNotes">${EV.shown ? pointsHTML(e, 'eSelf') : ''}</div>`;
+    `<div class="acts"><button class="btn pri" type="button" id="eShow">${EV.shown ? 'Hide the points' : 'Done: show the points and rubric'}</button><button class="btn" type="button" id="eOther">Choose another prompt</button></div><div id="eNotes">${EV.shown ? pointsHTML(e, 'eSelf') : ''}</div>`;
   const ta = $('#eText'), wc = () => { $('#eTextWc').textContent = `${words(ta.value)} words`; };
   ta.addEventListener('input', () => { store.ed[e.id] = ta.value; save(); wc(); });
   wc();
@@ -978,7 +993,7 @@ document.addEventListener('change', ev => {
 });
 $('#eBody').addEventListener('click', ev => {
   const b = ev.target.closest('[data-e]'); if (b && b.tagName === 'BUTTON') { EV = {id: b.dataset.e, shown: false, t0: Date.now()}; renderEssay(); window.scrollTo(0, 0); $('#eText').focus(); return; }
-  if (ev.target.closest('#eShow')) { EV.shown = !EV.shown; const e = ESBY[EV.id]; $('#eNotes').innerHTML = EV.shown ? pointsHTML(e, 'eSelf') : ''; $('#eShow').textContent = EV.shown ? 'Hide UIL’s points' : 'Done: show UIL’s points and rubric'; if (EV.shown) $('#eNotes').scrollIntoView({block: 'start', behavior: 'smooth'}); }
+  if (ev.target.closest('#eShow')) { EV.shown = !EV.shown; const e = ESBY[EV.id]; $('#eNotes').innerHTML = EV.shown ? pointsHTML(e, 'eSelf') : ''; $('#eShow').textContent = EV.shown ? 'Hide the points' : 'Done: show the points and rubric'; if (EV.shown) $('#eNotes').scrollIntoView({block: 'start', behavior: 'smooth'}); }
   if (ev.target.closest('#eOther')) { clearInterval(eTimer); EV = {id: null}; renderEssay(); window.scrollTo(0, 0); }
 });
 $('#eBack').addEventListener('click', () => { clearInterval(eTimer); EV = null; route(); });
@@ -987,12 +1002,17 @@ $('#eBack').addEventListener('click', () => { clearInterval(eTimer); EV = null; 
 const MOCK_MS = 90 * 60 * 1000, WARN_MS = 15 * 60 * 1000;
 let M = null, xTimer = null, xArmed = false;
 $('#mYear').innerHTML = YEARS.slice().reverse().map(y => `<option value="${y}">${season(y)}</option>`).join('');
-$('#mLevel').innerHTML = LEVELS.map((l, i) => `<option value="${i}">${esc(l)}</option>`).join('');
+function levelOpts() {   // UIL's five tests for a past season; Knovay's five practice tests for 2026–27
+  const y = +$('#mYear').value, ls = y === 2027 ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4], cur = +$('#mLevel').value;
+  $('#mLevel').innerHTML = ls.map(i => `<option value="${i}">${esc(LEVELS[i])}</option>`).join('');
+  if (ls.includes(cur)) $('#mLevel').value = String(cur);
+}
+levelOpts();
 function syncMock() {
   const y = +$('#mYear').value, l = +$('#mLevel').value, best = store.mk[`${y}-${l}`];
-  $('#mNote').innerHTML = `Theme: ${esc(SEAS[y][1])}. Primary reading: <i>${esc(SEAS[y][2])}</i>, ${esc(SEAS[y][3])}.${best !== undefined ? ` Your best objective score on this test: ${best} of 80.` : ''}`;
+  $('#mNote').innerHTML = (KV(l) ? 'Written by Knovay for the 2026–27 topic and laid out like UIL’s tests; it is not a UIL test. ' : '') + `Theme: ${esc(SEAS[y][1])}. Primary reading: <i>${esc(SEAS[y][2])}</i>, ${esc(SEAS[y][3])}.${best !== undefined ? ` Your best objective score on this test: ${best} of 80.` : ''}`;
 }
-$('#mYear').addEventListener('change', syncMock); $('#mLevel').addEventListener('change', syncMock);
+$('#mYear').addEventListener('change', () => { levelOpts(); syncMock(); }); $('#mLevel').addEventListener('change', syncMock);
 function openMock() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   $('#navGuide').removeAttribute('aria-current'); $('#navPractice').setAttribute('aria-current', 'page');
@@ -1000,6 +1020,7 @@ function openMock() {
   syncMock(); show('mockset');
 }
 $('#gMock').addEventListener('click', openMock);
+$('#gKv').addEventListener('click', () => { $('#mYear').value = '2027'; levelOpts(); openMock(); });
 $('#gEssay').addEventListener('click', () => openEssay());
 $('#gEssay2').addEventListener('click', () => openEssay());
 $('#mBack').addEventListener('click', () => { M = null; route(); });
@@ -1007,7 +1028,7 @@ $('#mStart').addEventListener('click', () => {
   const y = +$('#mYear').value, l = +$('#mLevel').value;
   const list = BANK.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n);
   const e = ES.find(e => e.y === y && e.l === l);
-  M = {label: `${y} ${LEVELS[l]} test`, key: `${y}-${l}`, ids: list.map(p => p.id), i: 0, ans: list.map(() => -1), flag: list.map(() => false), essay: '', eid: e ? e.id : null, start: Date.now(), deadline: Date.now() + MOCK_MS, warned: false};
+  M = {label: KV(l) ? tname({y, l}) : `${y} ${LEVELS[l]} test`, key: `${y}-${l}`, ids: list.map(p => p.id), i: 0, ans: list.map(() => -1), flag: list.map(() => false), essay: '', eid: e ? e.id : null, start: Date.now(), deadline: Date.now() + MOCK_MS, warned: false};
   show('exam'); xRender(); xSheet();
   clearInterval(xTimer); xTimer = setInterval(xTick, 250); xTick();
 });
@@ -1109,7 +1130,7 @@ let guideDone = false;
 function renderGuide() {
   if (guideDone) return; guideDone = true;
   const ys = Object.keys(SEAS).map(Number).sort((a, b) => b - a);
-  $('#seasons').innerHTML = '<thead><tr><th>Season</th><th>Theme</th><th>Primary reading</th><th>Parts</th></tr></thead><tbody>' + ys.map(y => { const q = BANK.filter(p => p.y === y && p.l === 4); const order = [2, 3].map(pp => { const x = q.find(p => p.p === pp); return x ? `${PARTR[pp]}: ${x.kd === 'p' ? 'primary' : 'supplemental'}` : ''; }).join(' · '); return `<tr><td>${season(y)}</td><td>${esc(SEAS[y][1])}</td><td><i>${esc(SEAS[y][2])}</i><div class="muted" style="font-size:13px">${esc(SEAS[y][3])}</div></td><td>${order}</td></tr>`; }).join('') + '</tbody>';
+  $('#seasons').innerHTML = '<thead><tr><th>Season</th><th>Theme</th><th>Primary reading</th><th>Parts</th></tr></thead><tbody>' + ys.map(y => { const q = BANK.filter(p => p.y === y && p.l === (y === 2027 ? 9 : 4)); const order = [2, 3].map(pp => { const x = q.find(p => p.p === pp); return x ? `${PARTR[pp]}: ${x.kd === 'p' ? 'primary' : 'supplemental'}` : ''; }).join(' · '); return `<tr><td>${season(y)}</td><td>${esc(SEAS[y][1])}${y === 2027 ? ' <span class="muted">(Knovay practice tests)</span>' : ''}</td><td><i>${esc(SEAS[y][2])}</i><div class="muted" style="font-size:13px">${esc(SEAS[y][3])}</div></td><td>${order}</td></tr>`; }).join('') + '</tbody>';
   const NT = new Set(BANK.map(testKey)).size;
   const types = [['Fill in the blank', 'A sentence with a blank; choose what fills it.'], ['Excerpt', 'A quotation printed above the question: who said it, or what it refers to.'], ['Identify from clues', 'A list of facts about a person, place or event, then the question.'], ['Chronological order', 'Four events numbered I–IV to put in order.'], ['Direct question', 'An ordinary question.']];
   $('#qtypes').innerHTML = '<thead><tr><th>Kind</th><th>What it looks like</th><th class="n">Per test</th><th class="n">All tests</th></tr></thead><tbody>' + types.map(([t, d]) => { const n = BANK.filter(p => (p.qt || 'Fill in the blank') === t).length; return `<tr><td>${t}</td><td>${d}</td><td class="n">${(n / NT).toFixed(1)}</td><td class="n">${n}</td></tr>`; }).join('') + '</tbody>';
