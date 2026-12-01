@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -384,6 +394,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .essay .plist{margin:-4px 0 12px;padding-left:1.3em;font:clamp(17px,1.9vw,19px)/1.5 Tinos,serif}
 .notes ul ul{margin:2px 0 4px}
 .notes li i,.doc i,.prompt i{font-style:italic}
+.fb small.why{color:var(--ink);margin-top:4px}.fb small.why b{font-weight:700}
+.gwhy{display:block;font:15px/1.4 Tinos,serif;color:var(--ink);margin-top:2px}
 
 .contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
 .contests[hidden]{display:none}
@@ -662,6 +674,7 @@ function probHTML(p) {
   return h;
 }
 function shortQ(p) { const t = plain(p.q).replace(/_{3,}/g, '_____'); return esc(t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t); }
+const isKey = (p, k) => k === p.k || (!!p.ka && p.ka.includes(k));
 const keyText = p => `${L[p.k]}) ${p.o[p.k]}`;
 const stop = h => /[.?!…”]\s*(<\/i>)?$/.test(h) ? '' : '.';
 
@@ -831,18 +844,18 @@ function choose(k) {
   const p = BYID[S.ids[S.i]];
   if (k >= p.o.length) return;
   clearInterval(timer);
-  const ms = Math.round(performance.now() - t0), skipped = k < 0, ok = k === p.k;
+  const ms = Math.round(performance.now() - t0), skipped = k < 0, ok = isKey(p, k);
   S.graded = true;
   S.res.push({id: p.id, pick: k, ok, skipped, ms});
   record(p, ok, skipped);
   document.querySelectorAll('#prob .opt').forEach(b => {
     const j = +b.dataset.k; b.disabled = true;
-    if (j === p.k) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="the answer">✓</span>'); }
+    if (isKey(p, j)) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="the answer">✓</span>'); }
     else if (j === k) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', '<span class="stamp" aria-label="your answer">✗</span>'); }
   });
   mark(ok ? 'ok' : skipped ? 'skip' : 'no');
   $('#fb').className = ok ? 'fb ok' : skipped ? 'fb skip' : 'fb';
-  const note = p.note ? `<small>${esc(p.note)}</small>` : '';
+  const note = (p.ex ? `<small class="why"><b>Why:</b> ${esc(p.ex)}</small>` : '') + (p.note ? `<small>${esc(p.note)}</small>` : '');
   $('#fb').innerHTML = (ok ? `Right. +2<small>${(ms / 1000).toFixed(1)} s.</small>`
     : skipped ? `Skipped: 0 points.<small>The answer is <span class="mtext">${keyText(p)}</span>${stop(p.o[p.k])}</small>`
     : `Wrong: no points, no penalty.<small>The answer is <span class="mtext">${keyText(p)}</span>${stop(p.o[p.k])}</small>`) + note;
@@ -862,7 +875,7 @@ function gradedItems(list) {
   return list.map(r => { const p = BYID[r.id];
     const m = r.skipped ? '–' : r.ok ? '✓' : '✗';
     const yours = r.skipped ? (r.blank ? 'blank' : 'skipped') : `you: ${L[r.pick]}`;
-    return `<li><span class="gq"><b>${p.n}.</b> ${shortQ(p)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${yours}${!r.ok ? ` <em>key: ${L[p.k]}</em> <span class="mtext">${p.o[p.k]}</span>` : ''}</span></li>`; }).join('');
+    return `<li><span class="gq"><b>${p.n}.</b> ${shortQ(p)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${yours}${!r.ok ? ` <em>key: ${L[p.k]}</em> <span class="mtext">${p.o[p.k]}</span>${p.ex ? `<small class="gwhy">${esc(p.ex)}</small>` : ''}` : ''}</span></li>`; }).join('');
 }
 const tally = res => { const skipped = res.filter(r => r.skipped).length, right = res.filter(r => r.ok).length; return {n: res.length, answered: res.length - skipped, right, wrong: res.length - skipped - right, skipped}; };
 const tallyText = t => `${t.n} reviewed · ${t.answered} answered, ${t.right} right · ${t.skipped} skipped`;
@@ -1093,7 +1106,7 @@ function finishMock(reason) {
   if (!M || M.done) return;
   M.done = true;
   const used = Math.min(MOCK_MS, Date.now() - M.start);
-  const res = M.ids.map((id, i) => { const p = BYID[id], k = M.ans[i]; return {id, pick: k, ok: k === p.k, skipped: k < 0, blank: k < 0}; });
+  const res = M.ids.map((id, i) => { const p = BYID[id], k = M.ans[i]; return {id, pick: k, ok: isKey(p, k), skipped: k < 0, blank: k < 0}; });
   for (const r of res) record(BYID[r.id], r.ok, r.skipped);
   const right = res.filter(r => r.ok).length, blank = res.filter(r => r.skipped).length, wc = words(M.essay);
   const score = 2 * right;
