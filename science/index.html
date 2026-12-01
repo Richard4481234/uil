@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -356,7 +366,7 @@ footer{padding-bottom:92px}
   <div class="wrap">
     <div>
       <h1>Science Practice</h1>
-      <p>1,800 multiple-choice questions from the UIL High School Science tests, 2021–2026: biology, chemistry and physics, with every figure, the data pages and UIL’s worked solutions. Practice by topic or sit a timed two-hour mock test.</p>
+      <p>1,800 multiple-choice questions from the UIL High School Science tests, 2021–2026: biology, chemistry and physics, with every figure, the data pages, UIL’s worked solutions for chemistry and physics, and a short explanation for every biology question. Practice by topic or sit a timed two-hour mock test.</p>
       <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
     </div>
     <table class="score" aria-label="Your totals on this device">
@@ -561,7 +571,7 @@ footer{padding-bottom:92px}
 
 <footer class="band">
   <div class="wrap">
-    <span>Questions, figures, data pages, answer keys and worked solutions: UIL High School Science, Invitational A and B, District, Region and State, 2021–2026. Each question links to its page in UIL’s PDF.</span>
+    <span>Questions, figures, data pages, answer keys and the chemistry and physics worked solutions: UIL High School Science, Invitational A and B, District, Region and State, 2021–2026. Each question links to its page in UIL’s PDF. UIL prints no biology solutions; the biology explanations were written for this site and checked against UIL’s keys.</span>
     <span class="fl"><a href="../#offline">Practice offline</a><a href="https://knovay.com/privacy.html">Privacy</a><a href="https://knovay.com/settings/">Settings</a><button class="btn lnk" id="reset" type="button">Reset my progress</button></span>
   </div>
 </footer>
@@ -915,6 +925,8 @@ function shortQ(p) { const t = p.q; return line(t.length > 150 ? t.slice(0, 147)
 const isKey = (p, j) => j === p.k || (j >= 0 && p.o[j] === p.o[p.k]);
 const keyText = p => `${L[p.k]}) ${line(p.o[p.k])}`;
 function solHTML(p) {
+  // biology: UIL prints no solutions, so these short explanations were written for this site
+  if (p.ex) return `<details class="sol" open><summary>Why ${L[p.k]} is right</summary><div class="mtext">${p.ex.map(l => `<p>${line(l)}</p>`).join('')}</div><p class="src">Written for this site and checked against UIL’s answer key. UIL prints no biology solutions.</p></details>`;
   if (!p.sol) return '';
   const book = p.s === 'P' && p.n <= 3;
   const link = `<a href="${pdfUrl(p, p.sp)}" target="_blank" rel="noopener">UIL’s solution page</a>`;
