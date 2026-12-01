@@ -775,10 +775,11 @@ function grade(q, raw) {
     if (p.bad) return {ok: false, why: p.comma ? 'Commas go between groups of three digits.' : ''};
     const cents = Math.round(p.v * 100);
     if (q.v === 0) return {ok: cents === 0};
-    if (cents !== Math.abs(q.v)) return {ok: false};
-    if (q.v < 0 && !p.neg) return {ok: false, why: p.minus ? `Right amount, but a loss is written in brackets: ${money(q.v)}.` : 'Right amount, but it is negative here: a loss or shortage goes in brackets.'};
-    if (q.v > 0 && (p.neg || p.minus)) return {ok: false, why: 'Right amount, but it is not negative.'};
-    if (q.d && (q.v % 100 ? p.dec !== 2 : p.dec !== 0 && p.dec !== 2)) return {ok: false, why: 'Right amount, but a dollar amount with cents needs exactly two decimal places.'};
+    const tv = [q.v].concat(q.va || []).find(v => cents === Math.abs(v));   // q.va: other amounts accepted (the explanation says why)
+    if (tv === undefined) return {ok: false};
+    if (tv < 0 && !p.neg) return {ok: false, why: p.minus ? `Right amount, but a loss is written in brackets: ${money(tv)}.` : 'Right amount, but it is negative here: a loss or shortage goes in brackets.'};
+    if (tv > 0 && (p.neg || p.minus)) return {ok: false, why: 'Right amount, but it is not negative.'};
+    if (q.d && (tv % 100 ? p.dec !== 2 : p.dec !== 0 && p.dec !== 2)) return {ok: false, why: 'Right amount, but a dollar amount with cents needs exactly two decimal places.'};
     if (q.sd && side !== q.sd) return {ok: false, why: side ? '' : `Right amount, but the answer also needs its side: ${q.sd}.`};
     return {ok: true};
   }
@@ -791,7 +792,7 @@ function grade(q, raw) {
 // why the key is right (written for the site; UIL prints no explanations): open after a miss, folded after a hit
 const exHTML = (q, open) => q.ex ? `<details class="exw"${open ? ' open' : ''}><summary>Why</summary>${q.ex.map(l => `<span>${esc(l)}</span>`).join('')}</details>` : '';
 function keyHTML(q) {
-  if (q.t === 'amt') return q.v === 0 ? '0 <span class="muted">(or Ø, -0-, zero)</span>' : `${q.d ? '$' : ''}${esc(money(q.v))}${q.sd ? ' ' + q.sd : ''}`;
+  if (q.t === 'amt') return q.v === 0 ? '0 <span class="muted">(or Ø, -0-, zero)</span>' : `${q.d ? '$' : ''}${esc(money(q.v))}${q.sd ? ' ' + q.sd : ''}${q.va ? q.va.map(v => ` <span class="muted">or</span> ${q.d ? '$' : ''}${esc(money(v))}`).join('') : ''}`;
   if (q.t === 'code') return esc(q.k) + (q.k.includes(' ') ? ' <span class="muted">(any order)</span>' : '');
   if (q.t === 'shares' && q.v === 0) return '0 shares';
   return esc(q.k);
