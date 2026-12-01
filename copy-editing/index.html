@@ -172,6 +172,16 @@ sup .fx,sub .fx{font-size:.9em}
 .fb.ok{color:var(--green)}.fb.skip{color:var(--soft)}
 .fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .fb small .mtext{font-size:17px;color:var(--ink)}
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 8px 36px}
+.how li{margin:6px 0;overflow-x:auto}
+.how li.ans{list-style:none;margin-left:-22px;font-weight:700}
+.how .mtext{font-size:17px;line-height:1.5}
 .pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
 .pace i{display:block;height:100%;width:0;background:var(--pencil)}
 .pace.over i{background:var(--amber)}
@@ -343,6 +353,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .units small{display:block;font:14px/1.45 "Public Sans",sans-serif;color:var(--soft)}
 .units .xm b,.units .neu span{color:var(--soft)}
 .units .neu span{font-size:14px}
+.units .why{display:block;font:16px/1.45 Tinos,serif;color:var(--ink);margin-top:3px}
+.fb small.why{color:var(--ink);margin-top:4px}.fb small.why b{font-weight:700}
+.gwhy{display:block;font:15px/1.4 Tinos,serif;color:var(--ink);margin-top:2px}
 .ovb{min-height:38px;padding:5px 12px;font-size:14px;align-self:center}
 .knote{margin-top:12px;font:15px/1.5 "Public Sans",sans-serif;color:var(--soft)}
 .knote p{margin:0 0 6px}
@@ -858,6 +871,7 @@ function p2Eval(p, text, ov) {
   const g = gradeEdit(p.o, text, p.u, 4);
   return {g, e: p2Score(p, g, ov)};
 }
+const why = u => u.why ? `<span class="why">${esc(u.why)}</span>` : '';
 function p2Detail(p, text, ov, idp) {
   const {g, e} = p2Eval(p, text, ov);
   // classes for each of the student's changed runs
@@ -880,11 +894,11 @@ function p2Detail(p, text, ov, idp) {
     if (u.nz) return r.ci >= 0 ? `<li class="neu"><span class="m">·</span><span>${esc(u.lab)}</span></li>` : '';
     let st = r.st, s = ST[st];
     const counted = (st === 'diff' || st === 'judge') && ov && ov[i];
-    if (u.x && st === 'miss') return `<li class="xm"><span class="m">·</span><span><b>${esc(u.lab)}</b><small>Also wrong, though UIL’s key doesn’t mark it: fixing it counts as one of your four.</small></span></li>`;
+    if (u.x && st === 'miss') return `<li class="xm"><span class="m">·</span><span><b>${esc(u.lab)}</b><small>Also wrong, though UIL’s key doesn’t mark it: fixing it counts as one of your four.</small>${why(u)}</span></li>`;
     const mk = counted ? '✓' : s[0], cl = counted || st === 'ok' ? 'ok' : st === 'part' ? 'pt' : st === 'late' ? 'late' : st === 'miss' ? 'no' : 'q';
     const what = counted ? 'Counted as fixed by you' : st === 'part' ? `Partly fixed: ${half(r.v)} of ${u.w} errors` : s[1];
     const btn = st === 'diff' || st === 'judge' ? `<button type="button" class="btn ovb" data-ov="${i}" data-id="${idp}" aria-pressed="${!!counted}">${counted ? 'Counted' : 'Count it'}</button>` : '';
-    return `<li class="${cl}"><span class="m">${mk}</span><span><b>${esc(u.lab)}</b><small>${what}${u.x ? ' · not in UIL’s key, but a real error' : ''}${u.w > 1 ? ` · counts as ${u.w} errors` : ''}</small></span>${btn}</li>`;
+    return `<li class="${cl}"><span class="m">${mk}</span><span><b>${esc(u.lab)}</b><small>${what}${u.x ? ' · not in UIL’s key, but a real error' : ''}${u.w > 1 ? ` · counts as ${u.w} errors` : ''}</small>${why(u)}</span>${btn}</li>`;
   })()]);
   const ex = extras.map(c => [c.ka < g.O.t.length ? g.O.t[c.ka].a : p.o.length, (() => { const a = Math.max(0, c.ka - 1), b = Math.min(g.O.t.length, c.kb + 1), sa = g.al.sB[a], sb = g.al.sA[b];
     const o = b > a ? g.O.s.slice(g.O.t[a].a, g.O.t[b - 1].b) : '', s = sb > sa ? g.S.s.slice(g.S.t[sa].a, g.S.t[sb - 1].b) : ''; return `<li class="${c.late ? 'late' : 'no'}"><span class="m">${c.late ? '–' : '✗'}</span><span><b>${o ? `“${esc(o)}”` : 'nothing'} → ${s ? `“${esc(s)}”` : 'deleted'}</b><small>${c.late ? 'Not an error in UIL’s key, and after your fourth correction: ignored' : 'Not an error in UIL’s key: it uses one of your four'}</small></span></li>`; })()]);
@@ -1087,7 +1101,7 @@ function choose(k) {
   });
   mark(ok ? 'ok' : skipped ? 'skip' : 'no');
   $('#fb').className = ok ? 'fb ok' : skipped ? 'fb skip' : 'fb';
-  const note = p.note ? `<small>${esc(p.note)}</small>` : '';
+  const note = (p.ex ? `<small class="why"><b>Why:</b> ${esc(p.ex)}</small>` : '') + (p.note ? `<small>${esc(p.note)}</small>` : '');
   $('#fb').innerHTML = (ok ? `Right. +1<small>${(ms / 1000).toFixed(1)} s.</small>` : `${skipped ? 'Skipped' : 'Not that one'}: 0 points.<small>UIL’s key circles <span class="mtext">${p1Key(p)}</span>.</small>`) + note;
   setActs('done');
   $('#nextBtn').focus({preventScroll: true});
@@ -1146,7 +1160,7 @@ function gradedItems(list) {
     if (kind(p) === 1) {
       const m = r.skipped ? '–' : r.ok ? '✓' : '✗';
       const yours = r.skipped ? (r.blank ? 'blank' : 'skipped') : `you: ${plain(p.c[r.pick])}`;
-      return `<li><span class="gq"><b>1.${p.n}</b> ${shortText(p1Plain(p), 140)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${esc(yours)}${!r.ok ? ` <em>key: ${esc(plain(p1Key(p)))}</em>` : ''}</span></li>`;
+      return `<li><span class="gq"><b>1.${p.n}</b> ${shortText(p1Plain(p), 140)}</span><span class="m${r.ok ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.ok ? 'right' : r.skipped ? 'skipped' : 'wrong'}">${m}</span><span class="y">${esc(yours)}${!r.ok ? ` <em>key: ${esc(plain(p1Key(p)))}</em>${p.ex ? `<small class="gwhy">${esc(p.ex)}</small>` : ''}` : ''}</span></li>`;
     }
     const m = r.skipped ? '–' : `${half(r.e)}/4`;
     return `<li><span class="gq"><b>2.${p.n}</b> ${shortText(p.o, 140)}</span><span class="m${r.e >= 4 ? ' ok' : r.skipped ? ' skip' : ''}" aria-label="${r.skipped ? 'skipped' : `${r.e} of 4 errors fixed`}">${m}</span><span class="y">${r.skipped ? 'skipped' : `${errWord(r.e)} fixed`}</span></li>`;
