@@ -232,7 +232,7 @@ function marked(text, words, lead) {
   for (const [a, b] of R) { if (b <= at) continue; const s = Math.max(a, at); h += esc(text.slice(at, s)) + '<mark>' + esc(text.slice(s, b)) + '</mark>'; at = b; }
   return h + esc(text.slice(at));
 }
-const testName = it => `${it.y} ${BYK[it.k].levels[it.l] || ''}`;
+const testName = it => it.k === 'lc' && it.y === 2027 ? `2026–27 practice, ${BYK[it.k].levels[it.l] || ''} set` : `${it.y} ${BYK[it.k].levels[it.l] || ''}`;
 const link = (k, ids) => `../${BYK[k].path}/#q=${ids.map(encodeURIComponent).join(',')}`;
 function describe(f) {
   if (f.id) return '';
