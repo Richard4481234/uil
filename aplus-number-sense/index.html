@@ -1193,7 +1193,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 // ---------- load
 window.NS = {grade, val, norm};
-fetch('bank.json?v=4ef7841710').then(r => r.json()).then(data => {
+fetch('bank.json?v=bd2619627a').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p;
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
 }).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
