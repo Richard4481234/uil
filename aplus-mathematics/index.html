@@ -5,13 +5,13 @@
 <script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A+ Mathematics Practice | UIL Practice | Knovay</title>
-<meta name="description" content="Practice for UIL A+ Mathematics, grades 6–8: 1,199 multiple-choice questions from the 2019–2026 tests with every figure and table, 30-minute mock tests and the contest rules.">
+<meta name="description" content="Practice for UIL A+ Mathematics, grades 6–8: 1,199 multiple-choice questions from the 2019–2026 tests with every figure and table, a worked solution for each, 30-minute mock tests and the contest rules.">
 <link rel="canonical" href="https://uil.knovay.com/aplus-mathematics/">
 <meta name="theme-color" content="#f7c600">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knovay">
 <meta property="og:title" content="A+ Mathematics Practice: UIL Practice by Knovay">
-<meta property="og:description" content="Practice for UIL A+ Mathematics, grades 6–8: 1,199 multiple-choice questions from the 2019–2026 tests with every figure and table, 30-minute mock tests and the contest rules.">
+<meta property="og:description" content="Practice for UIL A+ Mathematics, grades 6–8: 1,199 multiple-choice questions from the 2019–2026 tests with every figure and table, a worked solution for each, 30-minute mock tests and the contest rules.">
 <meta property="og:url" content="https://uil.knovay.com/aplus-mathematics/">
 <meta property="og:image" content="https://uil.knovay.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -327,7 +327,7 @@ footer{padding-bottom:92px}
   <div class="wrap">
     <div>
       <h1>Mathematics Practice, grades 6–8</h1>
-      <p>1,199 multiple-choice questions from UIL’s A+ Mathematics tests for grades 6–8, 2019–2026, with every figure and table. Practice by topic or sit a timed 30-minute mock test.</p>
+      <p>1,199 multiple-choice questions from UIL’s A+ Mathematics tests for grades 6–8, 2019–2026, with every figure and table and a worked solution for each. Practice by topic or sit a timed 30-minute mock test.</p>
       <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
     </div>
     <table class="score" aria-label="Your totals on this device">
@@ -859,12 +859,12 @@ function shortQ(p) {
   const t = (p.s ? p.s + ' ' : '') + p.q;
   return render(t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, '') + '…' : t);
 }
-const keyText = p => `(${L[p.k]}) ${render(p.o[p.k])}`;
+const keyText = p => [p.k, ...(p.ka || [])].map(j => `(${L[j]}) ${render(p.o[j])}`).join(' or ');
 function howHTML(p, ok) {
   if (!p.w) return '';
   const n = p.w.length - 1;
   return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
-    ? `<li class="ans mtext">Answer: ${keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
+    ? `<li class="ans mtext">${l.includes('UIL’s key') ? render(l) : 'Answer: ' + keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
 }
 
 // ---------- stored progress (this browser only)
@@ -977,7 +977,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 // linked questions (one setup, code, figure or table) stay together, in printed order
 const LK = {};
 // a choice printed twice (same text as the key) counts as the key too
-const isKey = (p, j) => j === p.k || (j >= 0 && p.o && p.o[j] !== undefined && String(p.o[j]).trim() === String(p.o[p.k]).trim());
+const isKey = (p, j) => j === p.k || (p.ka ? p.ka.includes(j) : false) || (j >= 0 && p.o && p.o[j] !== undefined && String(p.o[j]).trim() === String(p.o[p.k]).trim());
 function units(list) {
   const g = new Map();
   for (const p of list) { const k = p.lk || p.id; if (!g.has(k)) g.set(k, []); g.get(k).push(p); }
@@ -1283,7 +1283,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
-fetch('bank.json?v=9ba53a8ad3').then(r => r.json()).then(data => {
+fetch('bank.json?v=efb5c203fc').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();

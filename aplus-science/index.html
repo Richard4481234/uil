@@ -861,12 +861,12 @@ function shortQ(p) {
   const t = (p.s ? p.s + ' ' : '') + p.q;
   return render(t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, '') + '…' : t);
 }
-const keyText = p => `(${L[p.k]}) ${render(p.o[p.k])}`;
+const keyText = p => [p.k, ...(p.ka || [])].map(j => `(${L[j]}) ${render(p.o[j])}`).join(' or ');
 function howHTML(p, ok) {
   if (!p.w) return '';
   const n = p.w.length - 1;
   return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
-    ? `<li class="ans mtext">Answer: ${keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
+    ? `<li class="ans mtext">${l.includes('UIL’s key') ? render(l) : 'Answer: ' + keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
 }
 
 // ---------- stored progress (this browser only)
