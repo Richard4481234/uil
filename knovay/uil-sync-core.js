@@ -11,7 +11,8 @@
   var KEYS = { "number-sense": "ns-practice-v1", "calculator-applications": "ca-practice-v1", "mathematics": "ma-practice-v1",
     "science": "sc-practice-v1", "computer-science": "cs-practice-v1", "accounting": "acct-practice-v1",
     "spelling-vocabulary": "sv-practice-v1", "literary-criticism": "lc-practice-v1", "social-studies": "ss-practice-v1",
-    "current-issues-events": "cie-practice-v1", "copy-editing": "ce-practice-v1" };
+    "current-issues-events": "cie-practice-v1", "copy-editing": "ce-practice-v1",
+    "aplus-number-sense": "apns-practice-v1", "aplus-calculator-applications": "apca-practice-v1", "aplus-mathematics": "apma-practice-v1", "aplus-science": "apsc-practice-v1" };
   var ALL = Object.keys(KEYS).map(function(k){ return KEYS[k]; });
   var seg = location.pathname.split("/").filter(Boolean)[0] || "";
   var LS; try { LS = window.localStorage; } catch (e) { return; }

@@ -32,7 +32,7 @@
       return '<li><span class="off-name">' + esc(c.name) + ' <small>' + mb(c.bytes) + "</small></span>" + right + "</li>";
     }).join("");
     root.innerHTML = '<div class="off-h"><h2 id="offH">Practice offline</h2><div class="row">'
-      + '<button type="button" class="btn" id="offAll">Save all 11</button>' + install + "</div></div>"
+      + '<button type="button" class="btn" id="offAll">Save all ' + list.length + '</button>' + install + "</div></div>"
       + '<p class="off-note">Save a contest to practice it with no connection: on a bus to a meet, or where school Wi-Fi blocks the site. Pages you open are kept too. Your progress is saved on the device as usual and goes to your account when you’re back online.'
       + (total ? " Saved here: " + mb(total) + "." : "") + "</p>"
       + '<ul class="off-list">' + rows + "</ul>";

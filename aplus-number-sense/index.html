@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A+ Number Sense Practice | UIL Practice | Knovay</title>
+<meta name="description" content="Practice for UIL A+ Number Sense, grades 4–6 and 7–8: 3,840 problems from the 2019–2026 tests, checked as you type, with 10-minute mock tests and the contest rules.">
+<link rel="canonical" href="https://uil.knovay.com/aplus-number-sense/">
+<meta name="theme-color" content="#f7c600">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knovay">
+<meta property="og:title" content="A+ Number Sense Practice: UIL Practice by Knovay">
+<meta property="og:description" content="Practice for UIL A+ Number Sense, grades 4–6 and 7–8: 3,840 problems from the 2019–2026 tests, checked as you type, with 10-minute mock tests and the contest rules.">
+<meta property="og:url" content="https://uil.knovay.com/aplus-number-sense/">
+<meta property="og:image" content="https://uil.knovay.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2Y3YzYwMCIvPjxwYXRoIGQ9Ik04LjUgMjMuNSBMMjAuNSAxMS41IEwyMy41IDE0LjUgTDExLjUgMjYuNSBMNy41IDI3LjUgWiIgZmlsbD0iIzE0MTUxOCIvPjxwYXRoIGQ9Ik0yMS44IDEwLjIgTDIzLjMgOC43IEwyNi4zIDExLjcgTDI0LjggMTMuMiBaIiBmaWxsPSIjZDExMjFmIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Public+Sans:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for UIL contestants: quick, exact, a little playful in the grading
+   IDEA the UIL Number Sense test sheet itself, worked one problem at a time and graded in red pencil
+   PICTURE the live problem set large in the test's bold serif, the answer written on its blank, red check or cross drawn on grading
+   COLOUR #2 pencil yellow header field, paper white, graphite ink, grading red as the one sharp accent
+   TYPE Tinos bold (the test's Times) for problems, Public Sans for controls, Caveat for pencil and red-pen marks
+   LAYOUT laptop: yellow band with title and score box, then filters and a two-column topic sheet; practice = problem left, graded sheet right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#141518,#ecebe6);--soft:light-dark(#5d6068,#a5a8ae);--rule:light-dark(#d8dade,#33353b);--tint:light-dark(#f4f5f7,#1f2024);--yel:#f7c600;--yelink:#141518;--red:light-dark(#d1121f,#ff5c61);--green:light-dark(#12813a,#3fd07a);--amber:light-dark(#c77700,#f0a531);--pencil:light-dark(#3a3d44,#d7d9de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{background:var(--yel);color:var(--yelink);padding-block:clamp(22px,3.2vw,44px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font:700 clamp(34px,4.6vw,52px)/1.05 Tinos,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.head p{margin:0;max-width:60ch;font-size:16px}
+.score{border:2px solid var(--yelink);background:#fff;color:#141518;border-collapse:collapse;font-size:14px}
+.score td,.score th{border:1px solid #141518;padding:4px 12px;text-align:center;font-weight:600}
+.score th{font-weight:600;font-size:13px;background:#fff8d6}
+.score td{font:700 26px/1.1 Caveat,cursive;color:#d1121f;min-width:72px}
+main{padding-block:clamp(24px,3vw,40px)}
+.view[hidden]{display:none}
+.panel{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;background:var(--tint)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px 28px}
+.filters h3{font-size:14px;font-weight:600;margin:0 0 6px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--rule);background:var(--bg);border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--yel);color:#141518;border-color:#141518;font-weight:600}
+.chip:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sheethead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 6px}
+h2{font:700 28px/1.1 Tinos,serif;margin:0}
+.muted{color:var(--soft);font-size:15px}
+.specials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0 8px}
+.sp{display:grid;gap:2px;text-align:left;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:12px 14px;cursor:pointer}
+.sp b{font:700 20px/1.2 Tinos,serif}
+.sp:hover{background:var(--tint)}
+.sp:disabled{opacity:.45;cursor:default}
+.sp.mock{background:var(--yel);color:#141518;border-color:#141518}
+.sp.mock .muted{color:#3a3d44}
+.sp.mock:hover{background:var(--yel);filter:brightness(.97)}
+.mockcard{max-width:820px}
+.mockcard h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+.rules{margin:12px 0;padding-left:1.2em}
+.rules li{margin:5px 0}
+.pick{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:12px}
+.pick[hidden]{display:none}
+.pick label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.pick select{font-size:16px;padding:9px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.examhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.examhead b{font:700 20px Tinos,serif}
+.clock{font:700 clamp(34px,5vw,48px)/1 Tinos,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timebar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.timebar i{display:block;height:100%;width:100%;background:var(--ink);transition:width .25s linear}
+@media(prefers-reduced-motion:reduce){.timebar i{transition:none}}
+#xAns{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline;margin-top:8px}
+.xmsg{min-height:24px;margin-top:10px;font-size:15px;color:var(--soft)}
+.topics{columns:2 360px;column-gap:48px;margin-top:10px}
+.tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;width:100%;break-inside:avoid;border:0;background:none;padding:11px 4px;text-align:left;cursor:pointer;border-bottom:1px solid var(--rule)}
+.tp:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.tp:disabled{opacity:.4;cursor:default}
+.tp .no{font:700 17px Tinos,serif;color:var(--soft)}
+.tp .nm{font:700 19px/1.25 Tinos,serif}
+.tp .ct{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.tp .acc{grid-column:2/4;display:flex;align-items:center;gap:8px;font:700 17px Caveat,cursive;color:var(--red);min-height:4px}
+.tp .acc i{display:block;height:4px;background:var(--red);border-radius:2px}
+.prac{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{border:2px solid var(--ink);border-radius:10px;padding:clamp(18px,3vw,34px);background:var(--bg);position:relative}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:18px}
+.meta b{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--tint);border:1px solid var(--rule);color:var(--ink);margin-left:6px;vertical-align:1px}
+.est{color:var(--red);font-weight:600}
+.prob{font:700 clamp(24px,3.4vw,36px)/1.45 Tinos,"Times New Roman",serif;margin:0 0 8px;overflow-wrap:anywhere;padding-right:96px}
+.prob .pn{color:var(--soft);margin-right:.3em}
+.fx{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.7em;line-height:1.15;margin:0 .12em}
+.fx>span:first-child{border-bottom:.07em solid currentColor;padding:0 .2em .05em}
+.fx>span:last-child{padding:.05em .2em 0}
+.prob sup,.prob sub,.gl sup,.gl sub,.fb sup,.fb sub{font-size:.62em;line-height:0}
+sup .fx,sub .fx{font-size:.9em}
+.rad{white-space:nowrap;display:inline-flex;align-items:stretch;vertical-align:bottom}
+.rad .rs{display:flex;align-items:flex-end;font-size:1.05em;line-height:1.1;margin-right:-.04em}
+.rad .ri{font-size:.58em;line-height:1;align-self:flex-start;margin:.15em -.5em 0 0}
+.rad>.ov{border-top:.07em solid currentColor;padding:.12em .08em 0;line-height:1.25;display:inline-block}
+.rad.tall{vertical-align:middle}
+.rad.tall .rs{transform:scaleY(1.9);transform-origin:50% 92%}
+.ov.seg{text-decoration:overline;text-decoration-thickness:.07em}
+.limop{display:inline-flex;flex-direction:column;align-items:center;vertical-align:-.55em;line-height:1.1;margin-right:.15em}
+.limop .sub{font-size:.62em}
+.bigop{display:inline-flex;align-items:center;vertical-align:middle;gap:.05em;margin-right:.05em}
+.bigop .opc{font-size:1.5em;line-height:1}
+.bigop .lims{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.62em;line-height:1.1;align-self:stretch}
+.bigop.col{flex-direction:column;gap:0;line-height:1}
+.bigop.col .opc{font-size:1.35em;line-height:.95}
+.bigop.col .lim{font-size:.6em;line-height:1.15}
+.mat{display:inline-grid;vertical-align:middle;column-gap:.6em;row-gap:0;padding:.05em .42em;margin:.12em .2em;position:relative;line-height:1.2;justify-items:center}
+.mat::before,.mat::after{content:'';position:absolute;top:0;bottom:0;width:.26em;border:.075em solid currentColor}
+.mat::before{left:0;border-right:0}
+.mat::after{right:0;border-left:0}
+.mat.det::before,.mat.det::after{width:0;border:0;border-left:.075em solid currentColor}
+.nw{white-space:nowrap}
+.bl{display:inline-block;width:4.5em;border-bottom:2px solid currentColor;transform:translateY(-.2em)}
+#ans{font:700 clamp(28px,3.6vw,38px)/1.2 Caveat,cursive;color:var(--pencil);border:0;border-bottom:2.5px solid var(--ink);background:transparent;width:6.5em;max-width:100%;padding:0 6px;border-radius:0;outline-offset:4px;vertical-align:baseline;margin-top:8px}
+#ans:disabled{opacity:1}
+.mark{position:absolute;right:clamp(14px,3vw,30px);top:clamp(46px,7vw,70px);width:82px;height:82px;pointer-events:none}
+.mark path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:0}
+.mark.ok path{stroke:var(--green)}
+.mark.draw path{animation:pen .45s ease-out both}
+@keyframes pen{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.mark.draw path{animation:none}}
+.fb{min-height:44px;margin-top:14px;font:700 26px/1.25 Caveat,cursive;color:var(--red)}
+.fb.ok{color:var(--green)}
+.fb small{display:block;font:15px/1.45 "Public Sans",sans-serif;color:var(--soft)}
+/* the fast way and the topic's shortcuts, after a problem is checked (steps from scripts/ns_steps.py, lessons from scripts/ns_tricks.py) */
+.how{margin-top:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);font:15px/1.5 "Public Sans",sans-serif;color:var(--ink)}
+.how summary{cursor:pointer;padding:9px 12px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--red);margin:0 8px 1px 2px}
+.how[open] summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+.how summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how ol{margin:0;padding:0 14px 12px 36px}
+.how li{margin:4px 0}
+.how .tk{padding:0 14px 10px}
+.how .tk h4{margin:10px 0 2px;font:700 17px Tinos,serif}
+.how .tk p{margin:0 0 4px;max-width:72ch}
+.how .tk .ex{color:var(--soft)}
+.how sup,.how sub{font-size:.7em;line-height:0}
+#tricksAll .how{margin:8px 0}
+.pace{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:18px}
+.pace i{display:block;height:100%;width:0;background:var(--pencil)}
+.pace.over i{background:var(--amber)}
+.tim{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.lnk{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:8px}
+.btn:hover{filter:brightness(.95)}
+.hint{font-size:14px;color:var(--soft);margin:14px 0 0}
+.graded{position:sticky;top:16px}
+.graded h3{font:700 22px Tinos,serif;margin:0 0 4px}
+.gl{list-style:none;margin:10px 0 0;padding:0;max-height:min(62vh,620px);overflow:auto;border-top:1px solid var(--rule)}
+.gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 2px;border-bottom:1px solid var(--rule);font:700 16px/1.35 Tinos,serif}
+.gl .q{overflow-wrap:anywhere}
+.gl .m{font:700 24px/1 Caveat,cursive;color:var(--red);text-align:right}
+.gl .m.ok{color:var(--green)}
+.gl .y{grid-column:1/3;font:600 19px/1.2 Caveat,cursive;color:var(--pencil)}
+.gl .y em{font-style:normal;color:var(--red)}
+.big{font:700 clamp(72px,12vw,120px)/1 Caveat,cursive;color:var(--red);margin:0}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px}
+.figs b{display:block;font:700 28px Tinos,serif;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}
+.nav a{color:var(--yelink);font-weight:600;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.nav a[aria-current=page]{border-bottom-color:var(--yelink)}
+.nav a:hover{border-bottom-color:rgba(20,21,24,.4)}
+.guide{max-width:1000px}
+.guide section{padding-block:22px;border-top:1px solid var(--rule)}
+.guide section:first-child{border-top:0;padding-top:0}
+.guide h2{font-size:clamp(26px,3vw,32px);margin-bottom:10px;text-wrap:balance}
+.guide h3{font:700 19px Tinos,serif;margin:18px 0 6px}
+.guide p,.guide li{max-width:72ch}
+.guide ul{padding-left:1.2em;margin:8px 0}
+.guide li{margin:5px 0}
+.lead{font-size:17px}
+.figs.big5 b{font-size:clamp(26px,3.4vw,34px)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;align-items:end;margin-top:12px;max-width:760px}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.calc input{font-size:18px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);width:100%}
+.calc output{font:700 clamp(40px,6vw,56px)/1 Caveat,cursive;color:var(--red)}
+.calc .work{font-size:15px;color:var(--soft)}
+.seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
+.seq div{border-top:3px solid var(--ink);padding-top:8px}
+.seq b{font:700 19px Tinos,serif}
+.seq ul{font-size:15px;padding-left:1.1em}
+.scroll{overflow-x:auto}
+table.grid{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+.grid th,.grid td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.grid thead th{font-size:14px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink)}
+.grid td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heat td.h{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:64px}
+.heat .tbtn{border:0;background:none;padding:0;font:700 16px Tinos,serif;text-align:left;cursor:pointer;color:var(--ink)}
+.heat .tbtn:hover{text-decoration:underline}
+.grid .ex{font:700 15px/1.4 Tinos,serif}
+.grid .ex em{font-style:normal;color:var(--red);white-space:nowrap}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:inherit}
+@media(max-width:760px){.seq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.seq{grid-template-columns:minmax(0,1fr)}.grid{font-size:14px}.grid th,.grid td{padding:6px 6px}}
+footer{border-top:1px solid var(--rule);padding-block:22px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+.loading{padding:40px 0;font-size:18px}
+@media(max-width:900px){.prac{grid-template-columns:minmax(0,1fr)}.graded{position:static}.gl{max-height:none}}
+@media(max-width:600px){body:not([data-v=home]) .head{padding-block:14px}#exam .prob{padding-right:0}body:not([data-v=home]) .head h1{font-size:26px;margin:0}body:not([data-v=home]) .head p,body:not([data-v=home]) .score{display:none}.head .wrap{grid-template-columns:minmax(0,1fr)}.score td{min-width:56px;font-size:22px}.prob{padding-right:0}.mark{position:static;float:right;width:52px;height:52px;margin:6px 0 0 8px}.res{grid-template-columns:minmax(0,1fr)}}
+/* every question in a topic */
+.tpw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;border-bottom:1px solid var(--rule);break-inside:avoid}
+.tpw .tp{border-bottom:0}
+.tpall{border:0;background:none;padding:11px 4px 11px 12px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.tpall:hover{text-decoration-thickness:2px}
+.tpall:disabled{opacity:.4;cursor:default;text-decoration:none}
+.tphint{margin:0 0 4px;font-size:15px}
+.bhead{max-width:900px}
+.bhead .back{padding-inline:0;min-height:40px}
+.bhead h2{font:700 34px/1.15 Tinos,serif;margin:4px 0 6px}
+.bhead p{margin:0;line-height:1.5}
+.bbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:900px;margin:16px 0 4px}
+.bbar .chip .n{font-weight:400;opacity:.75}
+.blist{max-width:900px}
+.byr{font:700 22px/1.2 Tinos,serif;margin:24px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.blq{list-style:none;margin:0;padding:0}
+.blq li{border-bottom:1px solid var(--rule)}
+.bq{display:grid;grid-template-columns:minmax(0,1fr) 2em;gap:3px 14px;width:100%;border:0;background:none;padding:10px 4px;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.bq:hover{background:var(--tint)}
+.bq:hover .gq{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.bq .bt{font-size:14px;color:var(--soft)}
+.bq .bt .tag{font-weight:400;color:var(--soft)}
+.bq .bt .tag:first-child{margin-left:8px}
+.bq .gq{grid-column:1;font:400 17px/1.45 Tinos,serif;overflow-wrap:break-word;min-width:0;overflow-x:auto;overflow-y:hidden}
+.bq .m{grid-column:2;grid-row:1/3;align-self:center;font:700 26px/1 Caveat,cursive;color:var(--red);text-align:center}
+.bq .m.ok{color:var(--green)}.bq .m.skip{color:var(--soft)}
+.bmore{margin-top:18px}
+.bempty{padding:18px 0;color:var(--soft)}
+.seqh{margin:18px 0 8px;font:700 17px "Public Sans",system-ui,sans-serif}
+.src-l{font-weight:400;color:inherit;margin-left:6px}
+@media(max-width:600px){.bhead h2{font-size:28px}.bbar .btn{width:100%}.bq .gq{font-size:16px}}
+
+.contests{background:#141518;color:#ecebe6;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:600 15px/1 "Public Sans",system-ui,sans-serif}
+.contests[hidden]{display:none}
+.contests .wrap{display:flex;align-items:stretch;gap:0 26px;overflow-x:auto;scrollbar-width:none}
+.contests .wrap::-webkit-scrollbar{display:none}
+.contests a{display:flex;flex:none;align-items:center;min-height:44px;color:#a5a8ae;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
+.contests a:hover{color:#fff}
+.contests a[aria-current=page]{color:#fff;border-bottom-color:#f7c600}
+.contests a.all{color:#ecebe6;margin-right:8px}
+.contests a.grp{margin-left:auto;padding-left:18px;color:#f7c600}
+.contests a.all::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 9px 0 3px}
+.contests a:focus-visible{outline:3px solid #f7c600;outline-offset:-3px}
+.contests .sh{display:none}
+@media(max-width:1700px){.contests a:not(.all) .lg{display:none}.contests .sh{display:inline}}
+@media(max-width:600px){.contests{font-size:14px}.contests .wrap{gap:0 16px}.contests .lg{display:none}.contests .sh{display:inline}}
+footer{padding-bottom:92px}
+.fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+@media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
+</style>
+</head>
+<body>
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../aplus-number-sense/" aria-current="page"><span class="lg">Number Sense (grades 4–8)</span><span class="sh">Number Sense</span></a><a class="grp" href="../#high-school">High school</a></div></nav>
+<header class="band head">
+  <div class="wrap">
+    <div>
+      <h1>Number Sense Practice, grades 4–8</h1>
+      <p>3,840 problems from UIL’s A+ Number Sense tests for grades 4–6 and 7–8, 2019–2026. Choose your grades and a topic, write each answer on the blank, and get it graded on the spot.</p>
+      <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
+    </div>
+    <table class="score" aria-label="Your totals on this device">
+      <tr><th>Answered</th><th>Right</th><th>Accuracy</th></tr>
+      <tr><td id="sAns">0</td><td id="sRight">0</td><td id="sAcc">–</td></tr>
+    </table>
+  </div>
+</header>
+
+<main class="band">
+<div class="wrap">
+  <p class="loading" id="loading">Loading problems…</p>
+
+  <section class="view" id="home" hidden>
+    <div class="panel filters" aria-label="Which problems to use">
+      <div><h3>Grades</h3><div class="chips" id="fDiv"></div></div>
+      <div><h3>Test</h3><div class="chips" id="fLevel"></div></div>
+      <div><h3>Year</h3><div class="chips" id="fYear"></div></div>
+      <div><h3>Problem numbers</h3><div class="chips" id="fNum"></div></div>
+      <div><h3>Order and length</h3><div class="chips" id="fOrder"></div><div class="chips" id="fLen" style="margin-top:6px"></div></div>
+    </div>
+    <div class="specials" id="specials"></div>
+    <div class="sheethead"><h2>Practice by topic</h2><span class="muted" id="matchNote"></span></div>
+    <p class="muted tphint">Choose a topic for a set picked at random, or See all to look through every problem in it and choose your own. <a href="#shortcuts">Shortcuts for every topic</a></p>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section class="view" id="browse" hidden>
+    <div class="bhead">
+      <button class="btn lnk back" type="button" id="bBack">Back to topics</button>
+      <h2 id="bTitle"></h2>
+      <p class="muted" id="bNote"></p>
+    </div>
+    <div class="bbar">
+      <div class="chips" id="bShow" role="group" aria-label="Which ones to list"></div>
+      <button class="btn pri" type="button" id="bRand"></button>
+    </div>
+    <div class="blist" id="bList"></div>
+  </section>
+
+  <section class="view" id="practice" hidden>
+    <div class="prac">
+      <div>
+        <div class="card" id="card">
+          <div class="meta"><span id="pMeta"></span><span><b id="pCount"></b></span></div>
+          <form id="ansForm" autocomplete="off"><p class="prob" id="prob"></p></form>
+          <svg class="mark" id="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <div class="fb" id="fb" role="status" aria-live="polite"></div>
+          <div id="how"></div>
+          <div class="pace" id="pace"><i></i></div>
+          <div class="tim"><span id="tNow">0.0 s</span><span>Test pace: 7.5 s a problem</span></div>
+          <div class="acts" id="acts"></div>
+          <p class="hint">Type fractions as 3/4, mixed numbers as 1 3/4, and minus as -. Enter checks, then Enter again moves on. As on the real test there is no skipping: Show answer counts as a miss.</p>
+        </div>
+      </div>
+      <aside class="graded">
+        <h3 id="gTitle">This set</h3>
+        <div class="muted" id="gSub"></div>
+        <ol class="gl" id="gList"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view guide" id="guide" hidden>
+    <section>
+      <h2>80 problems, 10 minutes, all in your head</h2>
+      <p class="lead">UIL A+ Number Sense is one folded sheet of 80 mental-math problems for grades 4–8. You write only answers, in order, and the score rewards speed and punishes misses. UIL writes two tests each time: one for grades 4–6 (the Elementary test) and one for grades 7–8 (the Junior High test).</p>
+      <div class="figs big5" style="margin-top:16px">
+        <div><span class="muted">Problems</span><b>80</b></div>
+        <div><span class="muted">Time</span><b>10 min</b></div>
+        <div><span class="muted">Pace to finish</span><b>7.5 s each</b></div>
+        <div><span class="muted">Right answer</span><b>+5</b></div>
+        <div><span class="muted">Wrong or blank</span><b>−4</b></div>
+        <div><span class="muted">Estimation (±5%)</span><b>8</b></div>
+      </div>
+      <p style="margin-top:18px"><button class="btn pri" type="button" id="gMock">Take a mock test</button></p>
+    </section>
+
+    <section>
+      <h2>How the contest runs</h2>
+      <ul>
+        <li>The sheet stays folded until the person running the contest says to begin. Directions are read first; exactly 10 minutes of testing follow.</li>
+        <li>The directions printed on every test say to solve the problems accurately and quickly in the order they appear, and to write only the answer in the space at the end of each problem.</li>
+        <li>Everything is done mentally: no calculators and no calculations with paper and pencil.</li>
+        <li>Erasures, mark-overs and mark-outs aren’t permitted, so an answer once written stands.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Scoring: work in order, and a blank counts as wrong</h2>
+      <p>Each right answer earns 5 points. Each wrong answer loses 4, and so does each problem skipped. Problems after the last one you attempted carry no penalty.</p>
+      <p>Skipping ahead never saves points, so go straight through the problems in order.</p>
+      <div class="calc" id="calc">
+        <label for="cLast">Last problem attempted<input id="cLast" type="number" min="0" max="80" value="40" inputmode="numeric"></label>
+        <label for="cRight">Problems right<input id="cRight" type="number" min="0" max="80" value="35" inputmode="numeric"></label>
+        <div><output id="cOut" for="cLast cRight"></output><div class="work" id="cWork"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What counts as a correct answer</h2>
+      <ul>
+        <li>Every answer must be exact, except on starred (*) problems: there, any whole number within 5% of the exact value counts. The key prints the accepted range, x – y, meaning any integer from x to y.</li>
+        <li>Fractions go in lowest terms. When a problem names a form, such as (mixed number), (common fraction) or (decimal), the key lists only that form. Otherwise the key lists every form it accepts, such as 3/2; 1 1/2; 1.5.</li>
+        <li>An answer like 2/3 can’t be written as a repeating decimal (.666…). The keys say so on every test.</li>
+        <li>Signs like %, $ and ¢ are already printed on the sheet, so write only the number.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Grades, entries and teams</h2>
+      <ul>
+        <li>The A+ program runs grades 2–8; Number Sense is for grades 4–8. UIL’s materials come in two divisions, grades 4–6 and grades 7–8. A district may hold a separate division for each grade or combine grades as UIL’s contest procedures allow.</li>
+        <li>Each school may enter up to three contestants in each division at the district meet.</li>
+        <li>Team competition is up to the district. Where it is held, a school’s team score is the three contestants’ scores added together.</li>
+        <li>Ties aren’t broken, for individuals or teams. A+ contests end at the district meet: there is no regional or state round.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What’s on the test, in order</h2>
+      <p>UIL’s problem sequencing chart (updated for 2026–27) sets the kinds of problems in each stretch of 20. A type can also show up later than its stretch, but not earlier.</p>
+      <h3 class="seqh">Grades 4–6</h3>
+      <div class="seq">
+        <div><b>Problems 1–20</b><ul><li>Whole-number arithmetic</li><li>Place value, rounding, expanded notation</li><li>Multiplication shortcuts</li><li>Remainders, even and odd numbers</li><li>Sums and differences with regrouping</li><li>Roman numerals</li></ul></div>
+        <div><b>Problems 21–40</b><ul><li>Fractions with common denominators; multiplying and dividing fractions</li><li>Comparing decimals and fractions; fraction, decimal and percent conversions</li><li>Order of operations, ratio and proportion</li><li>Consumer problems, primes below 100, GCD and LCM</li><li>Length, measurement and time conversions</li></ul></div>
+        <div><b>Problems 41–60</b><ul><li>Fractions and mixed numbers</li><li>Substitution, one-variable equations</li><li>Perimeter and area; radius and diameter</li><li>Powers and roots, sequences, sets</li><li>Word problems, volume of a box or cube</li><li>Right triangles, number bases</li></ul></div>
+        <div><b>Problems 61–80</b><ul><li>Integers, additive and multiplicative inverses</li><li>Basic geometry facts, more area problems</li><li>Squaring two-digit numbers, more powers and roots</li><li>Consumer problems, inequalities, probability</li><li>Distances and midpoints on a number line</li><li>More percents; two or more operations with fractions</li></ul></div>
+      </div>
+      <h3 class="seqh">Grades 7–8</h3>
+      <div class="seq">
+        <div><b>Problems 1–20</b><ul><li>Whole numbers, fractions and decimals</li><li>Order of operations, the distributive property</li><li>Comparing fractions and decimals</li><li>Multiplication shortcuts, squaring numbers</li><li>Roman numerals</li><li>Mean, median, mode; sums of a finite series</li></ul></div>
+        <div><b>Problems 21–40</b><ul><li>Mixed numbers and integers</li><li>Percents, consumer problems</li><li>English and metric conversions</li><li>Substitution, one-variable equations</li><li>Square and cube roots, GCD and LCM, primes and divisors</li><li>Perimeter and area, ratio and proportion, inverses; × 101 and × 111</li></ul></div>
+        <div><b>Problems 41–60</b><ul><li>Sets, word problems</li><li>The Pythagorean theorem, sequences</li><li>Volume and surface area of a box or cube</li><li>Number bases: converting, adding, subtracting</li><li>Area of a parallelogram, rhombus, trapezoid or circle</li><li>Inequalities, geometry facts, remainders</li></ul></div>
+        <div><b>Problems 61–80</b><ul><li>Repeating decimals, more number theory</li><li>Powers; volume of a cylinder, cone or sphere</li><li>Arithmetic series, factorials</li><li>Distance and midpoint of coordinate pairs</li><li>Probability and odds, harder percents</li><li>More remainders and multiplication shortcuts</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where each topic shows up</h2>
+      <p>Average number of problems per test from each topic in each stretch of 20, across the 24 tests for <span class="gdiv"></span> in this bank (2019–2026). A problem that draws on more than one topic counts under each of them. Switch grades on the practice page. Choose a topic to practice it.</p>
+      <div class="scroll"><table class="grid heat" id="heat"></table></div>
+    </section>
+
+    <section>
+      <h2>The eight estimation problems</h2>
+      <p>Every 10th problem is starred: an answer within 5% counts. What each slot asked on the 24 tests for <span class="gdiv"></span>:</p>
+      <div class="scroll"><table class="grid" id="slots"></table></div>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Shortcuts for every topic</h2>
+      <p>The tricks that save the most time on this test, each with an example. In practice, after you check a problem, its topic’s shortcuts appear under the answer.</p>
+      <div id="tricksAll"></div>
+    </section>
+
+    <section class="src">
+      <h3>Sources</h3>
+      <p>Rules: <a href="https://www.uiltexas.org/policy/constitution/elementary-junior-high/number-sense">Section 1450 of the UIL Constitution and Contest Rules</a>, UIL’s <a href="https://www.uiltexas.org/aplus/events/aplus-number-sense">A+ Number Sense page</a> and the directions and notes printed on the tests. Problem order: UIL’s <a href="https://www.uiltexas.org/files/academics/aplus/APlus_NumberSense_SequenceChart_rev2627.pdf">A+ Number Sense problem sequencing chart, revised for 2026–27</a>. UIL’s handbook <a href="https://www.uiltexas.org/files/academics/aplus/developing_ms_ns__03318.pdf">Developing Middle School Number Sense Skills</a> teaches the shortcuts. Patterns: the 48 tests in this bank.</p>
+    </section>
+  </section>
+
+  <section class="view" id="mockset" hidden>
+    <div class="card mockcard">
+      <h2>Mock test</h2>
+      <p>80 problems and 10 minutes, just like the real test.</p>
+      <ul class="rules">
+        <li>Work in order. Enter locks in your answer and moves you to the next problem.</li>
+        <li>No skipping and no answers along the way: every problem needs an answer before you can go on, and nothing is graded until the end.</li>
+        <li>When the clock hits 0:00 the test ends. Whatever is written in the current blank counts; problems you didn't reach carry no penalty.</li>
+        <li>Scoring is UIL's: +5 for each right answer, −4 for each wrong one.</li>
+      </ul>
+      <div class="chips" id="mSrc"></div>
+      <div class="pick" id="mPick" hidden>
+        <label for="mYear">Year<select id="mYear"></select></label>
+        <label for="mLevel">Test<select id="mLevel"></select></label>
+      </div>
+      <p class="muted" id="mNote"></p>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 10-minute clock</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="exam" hidden>
+    <div class="examhead"><b id="xCount"></b><span class="clock" id="xClock" aria-live="off">10:00</span></div>
+    <div class="timebar" aria-hidden="true"><i id="xBar"></i></div>
+    <div class="card">
+      <form id="xForm" autocomplete="off"><p class="prob" id="xProb"></p></form>
+      <div class="xmsg" id="xMsg" role="status" aria-live="polite"></div>
+      <div class="acts"><button class="btn pri" type="submit" form="xForm">Next problem</button><button class="btn lnk" type="button" id="xTurnIn">Turn in test</button></div>
+      <p class="hint">Enter locks in your answer and moves on. You'll see your score and every answer when the test ends.</p>
+    </div>
+  </section>
+
+  <section class="view" id="results" hidden>
+    <div class="res">
+      <p class="big" id="rScore"></p>
+      <div>
+        <h2 id="rTitle"></h2>
+        <div class="figs" style="margin-top:14px" id="rFigs"></div>
+        <div class="acts" id="rActs"></div>
+      </div>
+    </div>
+    <div class="sheethead"><h2>Graded sheet</h2><span class="muted">Red shows the answer key where yours missed.</span></div>
+    <ol class="gl" id="rList" style="max-height:none"></ol>
+  </section>
+</div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Problems and answer keys: UIL A+ Number Sense, Elementary (grades 4–6) and Junior High (grades 7–8) Tests A, B and C, 2018–19 through 2025–26. Each problem links to its page in UIL’s study packet.</span>
+    <span class="fl"><a href="../#offline">Practice offline</a><a href="https://knovay.com/privacy.html">Privacy</a><a href="https://knovay.com/settings/">Settings</a><button class="btn lnk" id="reset" type="button">Reset my progress</button></span>
+  </div>
+</footer>
+
+<script>
+// Typesets the bank's plain-text math notation as HTML: stacked fractions, radicals with a bar,
+// powers, integral and sum limits, segment bars, piecewise braces and answer blanks.
+(function (root) {
+'use strict';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', '⁺': '+', 'ⁿ': 'n', '⁽': '(', '⁾': ')', 'ᵏ': 'k'};
+const SUPRX = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ⁽⁾ᵏ]/;
+const SUB = {'₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', 'ₙ': 'n', 'ₐ': 'a', 'ₑ': 'e', 'ₓ': 'x'};
+const SUBRX = /[₀-₉₊₋ₙₐₑₓ]/;
+const OV = '̅';
+// index of the bracket that closes the one at i
+function close(s, i) {
+  const o = s[i], c = {'(': ')', '[': ']', '{': '}'}[o]; let d = 0;
+  for (let j = i; j < s.length; j++) { if (s[j] === o) d++; else if (s[j] === c && --d === 0) return j; }
+  return -1;
+}
+// a short operand for a stacked fraction: a number (optionally with one letter), one letter, π or θ
+function simpleAt(s, i) {
+  let m = /^\d+(?:\.\d+)?(?:!|[a-zπθ](?![A-Za-z]))?/.exec(s.slice(i));
+  if (m) return s[i + m[0].length] === OV ? 0 : m[0].length;
+  m = /^[a-zA-Zπθ](?![A-Za-z(])/.exec(s.slice(i));
+  return m ? 1 : 0;
+}
+// an operand after a slash: (group), a radical, or a short token; returns [length, text to render]
+function operandAt(s, i) {
+  if (s[i] === '(') { const k = close(s, i); return k > 0 ? [k - i + 1, s.slice(i + 1, k)] : [0, '']; }
+  const fm = /^(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp)[⁻¹²³]*\s?\(/.exec(s.slice(i));
+  if (fm) { const k = close(s, i + fm[0].length - 1); return k > 0 ? [k - i + 1, s.slice(i, k + 1)] : [0, '']; }
+  if (s[i] === '√') {
+    if (s[i + 1] === '(') { const k = close(s, i + 1); return k > 0 ? [k - i + 1, s.slice(i, k + 1)] : [0, '']; }
+    const m = /^√(?:\d+(?:\.\d+)?|[a-zA-Zπθ])/.exec(s.slice(i)); return m ? [m[0].length, m[0]] : [0, ''];
+  }
+  const n = simpleAt(s, i);
+  return n && !/[A-Za-z]/.test(s[i + n] || '') ? [n, s.slice(i, i + n)] : [0, ''];
+}
+function topLevelOne(html) {
+  let d = 0;
+  for (const m of html.matchAll(/<(\/?)span\b[^>]*>/g)) { d += m[1] ? -1 : 1; if (d === 0 && m.index + m[0].length < html.length) return false; }
+  return d === 0;
+}
+function frac(n, d) { return `<span class="fx"><span>${n}</span><span>${d}</span></span>`; }
+// [a b; c d] is a matrix and |a b; c d| a determinant: rows split by ';', entries by spaces
+function matrix(inner, det) {
+  const rows = inner.split(';').map(r => r.trim().replace(/(^|\s)[−–-]\s+(?=[\d.a-zA-Z])/g, '$1−').split(/\s+/).filter(Boolean));
+  const n = Math.max(...rows.map(r => r.length));
+  const cell = c => `<span>${render(c.replace(/^-/, '−'), true)}</span>`;
+  return `<span class="mat${det ? ' det' : ''}" style="grid-template-columns:repeat(${n},auto)">${rows.map(r => r.map(cell).join('') + '<span></span>'.repeat(n - r.length)).join('')}</span>`;
+}
+// big operator with limits: ∫ keeps them at its side, Σ and Π stack them above and below
+function bigop(op, lo, hi) {
+  if (op === '∫') return `<span class="bigop"><span class="opc">∫</span><span class="lims"><span>${render(hi || '', true)}</span><span>${render(lo || '', true)}</span></span></span>`;
+  return `<span class="bigop col"><span class="lim">${render(hi || '', true)}</span><span class="opc">${op}</span><span class="lim">${render(lo || '', true)}</span></span>`;
+}
+function render(s, inl) {
+  s = s.replace(/(^|=\s?|\(|\[|,\s?|\{\s?)− (?=[\d(a-zA-Zπθ√∞])/g, '$1−');
+  let h = '', i = 0;
+  const loneGroup = () => /(^|[\s+−\-×÷=,(])$/.test(s.slice(0, i));
+  while (i < s.length) {
+    const ch = s[i], rest = s.slice(i);
+    // ∫[a→b] and Σ[n=1→∞]
+    if ((ch === '∫' || ch === 'Σ' || ch === 'Π') && s[i + 1] === '[') {
+      const j = close(s, i + 1);
+      if (j > 0) {
+        const [lo, hi] = s.slice(i + 2, j).split(/\s*→\s*|\s+to\s+/);
+        h += bigop(ch, lo, hi);
+        i = j + 1; if (s[i] === ' ') { h += '\u2009'; i++; }
+        continue;
+      }
+    }
+    // ∫₁² written with small-number limits
+    if (ch === '∫' && (SUBRX.test(s[i + 1] || '') || SUPRX.test(s[i + 1] || ''))) {
+      let j = i + 1, lo = '', hi = '';
+      while (j < s.length && SUBRX.test(s[j])) lo += SUB[s[j++]];
+      while (j < s.length && SUPRX.test(s[j])) hi += SUP[s[j++]];
+      h += bigop('∫', lo, hi); i = j; continue;
+    }
+    // matrices [a b; c d] and determinants |a b; c d|
+    if (ch === '[') {
+      const j = close(s, i);
+      if (j > 0) { const inner = s.slice(i + 1, j); if (inner.includes(';') && !/→|\bto\b|=|\(/.test(inner)) { h += matrix(inner, false); i = j + 1; continue; } }
+    }
+    if (ch === '|') {
+      const j = s.indexOf('|', i + 1);
+      if (j > 0) { const inner = s.slice(i + 1, j); if (inner.includes(';') && !/[()=]/.test(inner)) { h += matrix(inner, true); i = j + 1; continue; } }
+    }
+    // dates such as 05/01/21 are not fractions
+    if (/\d/.test(ch) && !/[\w.]$/.test(s.slice(0, i))) {
+      const m = /^\d{1,2}\/\d{1,2}\/\d{2,4}(?!\d)/.exec(rest);
+      if (m) { h += esc(m[0]); i += m[0].length; continue; }
+    }
+    // lim(n→∞)
+    if ((rest.startsWith('lim(') || rest.startsWith('lim[')) && /→/.test(rest.slice(0, close(s, i + 3) - i))) {
+      const j = close(s, i + 3);
+      h += `<span class="limop">lim<span class="sub">${render(s.slice(i + 4, j), true)}</span></span>`;
+      i = j + 1; continue;
+    }
+    // radicals: √(…), √x, ∛…, ⁿ√(…)
+    if (ch === '√' || ch === '∛' || ((SUP[ch] || ch === 'ⁿ') && s[i + 1] === '√')) {
+      let idx = '';
+      if (ch !== '√' && ch !== '∛') { idx = SUP[ch] || ch; i++; }
+      else if (ch === '∛') idx = '3';
+      i++;
+      let inner = '';
+      if (s[i] === '(') { const j = close(s, i); if (j > 0) { inner = s.slice(i + 1, j); i = j + 1; } }
+      else { const m = /^(?:\d+(?:\.\d+)?|[a-zA-Zπθ])(?:[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵏ]+|\^[A-Za-z0-9]+)?/.exec(s.slice(i)); if (m) { inner = m[0]; i += m[0].length; } }
+      const ri = render(inner, inl);
+      const rh = `<span class="rad${/class="(fx|bigop)"/.test(ri) ? ' tall' : ''}">${idx ? `<sup class="ri">${idx}</sup>` : ''}<span class="rs">√</span><span class="ov">${ri}</span></span>`;
+      // a radical over something: √3/3, √(3x)/(|3x| − 2)
+      if (!inl && s[i] === '/') { const [dl, den] = operandAt(s, i + 1); if (dl) { h += frac(rh, render(den, false)); i += 1 + dl; continue; } }
+      h += rh;
+      continue;
+    }
+    // powers and subscripts written ^(…) and _(…)
+    if ((ch === '^' || ch === '_') && s[i + 1] === '(') {
+      const j = close(s, i + 1);
+      if (j > 0) { const t = ch === '^' ? 'sup' : 'sub'; h += `<${t}>${render(s.slice(i + 2, j), true)}</${t}>`; i = j + 1; continue; }
+    }
+    if (ch === '^') {
+      const m = /^\^([−–-]?(?:\d+(?:\.\d+)?|[A-Za-zπθ]))/.exec(rest);
+      if (m) { h += `<sup>${esc(m[1].replace(/^[–-]/, '−'))}</sup>`; i += m[0].length; continue; }
+    }
+    // runs of superscript characters
+    if (SUPRX.test(ch)) {
+      let j = i; while (j < s.length && SUPRX.test(s[j])) j++;
+      h += `<sup>${esc([...s.slice(i, j)].map(c => SUP[c]).join(''))}</sup>`; i = j; continue;
+    }
+    if (SUBRX.test(ch)) {
+      let j = i; while (j < s.length && SUBRX.test(s[j])) j++;
+      h += `<sub>${esc([...s.slice(i, j)].map(c => SUB[c]).join(''))}</sub>`; i = j; continue;
+    }
+    // letters or digits carrying a combining overline: segments A̅B̅ and repeating decimals
+    if (s[i + 1] === OV) {
+      let j = i, t = '';
+      while (j < s.length && s[j + 1] === OV) { t += s[j]; j += 2; }
+      h += `<span class="ov seg">${esc(t)}</span>`; i = j; continue;
+    }
+    // piecewise { a if …; b if … }
+    if (ch === '{') {
+      const j = close(s, i);
+      if (j > 0 && s.slice(i, j).includes(';')) {
+        const rows = s.slice(i + 1, j).split(';').map(r => r.trim());
+        h += `<span class="pw"><span class="pwb">{</span><span class="pwr">${rows.map(r => `<span>${render(r, inl)}</span>`).join('')}</span></span>`;
+        i = j + 1; continue;
+      }
+    }
+    // one-letter subscripts written x_o
+    if (ch === '_' && /[A-Za-z0-9]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
+      h += `<sub>${esc(s[i + 1])}</sub>`; i += 2; continue;
+    }
+    // answer blanks
+    if (ch === '_' && s[i + 1] === '_') {
+      let j = i; while (s[j] === '_') j++;
+      h += `<span class="blank" aria-label="blank"></span>`; i = j; continue;
+    }
+    // fn(…)/… : the whole call is the numerator
+    if (!inl && /[A-Za-z]/.test(ch) && !/[A-Za-z]$/.test(s.slice(0, i))) {
+      const fm = /^(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp|[fghFGHPQR]′*)[⁻¹²³]*\s?\(/.exec(rest);
+      if (fm) {
+        const j = close(s, i + fm[0].length - 1);
+        if (j > 0 && s[j + 1] === '/') { const [dl, den] = operandAt(s, j + 2); if (dl) { h += frac(render(s.slice(i, j + 1), true), render(den, false)); i = j + 2 + dl; continue; } }
+      }
+    }
+    // (numerator)/(denominator) and plain groups
+    if (ch === '(') {
+      const j = close(s, i);
+      if (j > 0) {
+        const inner = s.slice(i + 1, j);
+        if (!inl && s[j + 1] === '/' && !/(?:^|[^A-Za-z])(?:(?:arc)?(?:sin|cos|tan|sec|csc|cot)|log|ln|Log|Ln|exp|[fghFGHPQR]′*)[⁻¹²³]*\s?$/.test(s.slice(0, i))) {
+          const [dl, den] = operandAt(s, j + 2);
+          if (dl) { h += frac(render(inner, false), render(den, false)); i = j + 2 + dl; continue; }
+        }
+        // (1/2) written alone: drop the parentheses the text needed, keep a function's own
+        const only = simpleAt(inner, 0);
+        if (!inl && loneGroup() && only && inner[only] === '/' && simpleAt(inner, only + 1) === inner.length - only - 1) {
+          h += frac(render(inner.slice(0, only), true), render(inner.slice(only + 1), true)); i = j + 1; continue;
+        }
+        const ri = render(inner, inl);
+        if (!inl && loneGroup() && /^<span class="fx">/.test(ri) && topLevelOne(ri)) { h += ri; i = j + 1; continue; }
+        h += '(' + ri + ')'; i = j + 1; continue;
+      }
+    }
+    // units such as m/s, m/s², g/L stay on the line
+    if (/^(?:m|g|s|N|J|W|L)\/(?:s|h|m|L|g)(?=[²³]?(?![A-Za-z0-9(]))/.test(rest) && !/[A-Za-z0-9]$/.test(s.slice(0, i))) { h += esc(rest.slice(0, 3)); i += 3; continue; }
+    // simple a/b
+    if (!inl) {
+      const n = simpleAt(s, i);
+      if (n && !/[\w.]$/.test(s.slice(0, i)) && s[i + n] === '/' && !(n === 1 && /[A-Z]/.test(s[i]) && /[a-z]/.test(s[i + 2] || ''))) {
+        const [dl, den] = operandAt(s, i + n + 1);
+        if (dl) { h += frac(render(s.slice(i, i + n), true), render(den, false)); i += n + 1 + dl; continue; }
+      }
+      if (n) { const m = s[i + n] === OV ? n - 1 : n; if (m > 0) { h += esc(s.slice(i, i + m)); i += m; continue; } }
+    }
+    h += esc(ch); i++;
+  }
+  return h;
+}
+// tables are written one row per line with cells split by |; other lines are prose
+function renderData(d) {
+  const lines = d.split('\n').filter(l => !/^\(shared with #\d+\)$/.test(l.trim()));
+  let h = '', rows = [];
+  const flush = () => {
+    if (!rows.length) return;
+    const cells = rows.map(r => r.split('|').map(c => c.trim()));
+    // a header row printed without its corner cell
+    const wid = Math.max(...cells.map(r => r.length));
+    if (cells.length > 1 && cells[0].length === wid - 1 && cells.slice(1).every(r => r.length === wid)) cells[0].unshift('');
+    const head = cells.length > 1 && cells[0].every(c => c === '' || !/^[−-]?[\d.,]+%?$/.test(c)) && cells.slice(1).every(r => r.some(c => /\d/.test(c)));
+    const rowHead = cells.every(r => r[0] && !/^[−-]?[\d.,]+$/.test(r[0]));
+    const tr = (r, isHead) => '<tr>' + r.map((c, k) => (isHead || (rowHead && k === 0)) ? `<th scope="${isHead ? 'col' : 'row'}">${render(c)}</th>` : `<td>${render(c)}</td>`).join('') + '</tr>';
+    h += `<div class="tscroll"><table class="dt">${head ? `<thead>${tr(cells[0], true)}</thead>` : ''}<tbody>${(head ? cells.slice(1) : cells).map(r => tr(r, false)).join('')}</tbody></table></div>`;
+    rows = [];
+  };
+  for (const l of lines) {
+    if (l.includes(' | ') || /^[^|]+\|[^|]+$/.test(l)) rows.push(l);
+    else { flush(); if (l.trim()) h += `<p>${render(l.trim())}</p>`; }
+  }
+  flush();
+  return h;
+}
+// Keep each formula on one line: a word holding a fraction, radical, power or matrix does not break inside,
+// and a big operator (Σ, ∫, lim) stays with what it acts on (for ∫, through its dx).
+const STRUCT = /<(?:sup|sub)\b|class="(?:fx|rad|bigop|mat|limop)/, OPONLY = /^<span class="(?:bigop|limop)[^"]*">[\s\S]*<\/span>$/;
+function words(html) {
+  const out = []; let d = 0, cur = '';
+  for (const m of html.matchAll(/<\/?([a-z]+)\b[^>]*>|[^<]+/g)) {
+    const t = m[0];
+    if (t[0] === '<') { if (t[1] === '/') d--; else if (!/^(?:br|wbr|img|input)$/.test(m[1]) && !t.endsWith('/>')) d++; cur += t; continue; }
+    if (d > 0) { cur += t; continue; }
+    const parts = t.split(' '); cur += parts[0];
+    for (const w of parts.slice(1)) { out.push(cur); cur = w; }
+  }
+  out.push(cur); return out;
+}
+// a long run like √5+√10+…+√225 may still break, after a top-level + − = or ×
+function pieces(html) {
+  const out = []; let d = 0, cur = '';
+  for (const m of html.matchAll(/<\/?([a-z]+)\b[^>]*>|[^<]+/g)) {
+    const t = m[0];
+    if (t[0] === '<') { if (t[1] === '/') d--; else if (!/^(?:br|wbr|img|input)$/.test(m[1]) && !t.endsWith('/>')) d++; cur += t; continue; }
+    if (d > 0) { cur += t; continue; }
+    for (const c of t) { cur += c; if ('+−=×'.includes(c)) { out.push(cur); cur = ''; } }
+  }
+  if (cur) out.push(cur); return out;
+}
+function keep(html) {
+  if (!STRUCT.test(html)) return html;
+  const w = words(html), out = [];
+  for (let k = 0; k < w.length; k++) {
+    let g = w[k];
+    if (OPONLY.test(g) && k + 1 < w.length) {
+      let end = k + 1;
+      if (g.includes('∫')) { for (let j = k + 1; j < Math.min(w.length, k + 6); j++) if (/^d[a-zθ](?![a-z])/.test(w[j].replace(/<[^>]+>/g, ''))) { end = j; break; } }
+      g = w.slice(k, end + 1).join(' '); k = end;
+    }
+    out.push(!STRUCT.test(g) ? g : g.replace(/<[^>]+>/g, '').length > 26 ? pieces(g).map(x => STRUCT.test(x) ? `<span class="nw">${x}</span>` : x).join('<wbr>') : `<span class="nw">${g}</span>`);
+  }
+  return out.join(' ');
+}
+function renderTop(s) {
+  s = String(s || '');
+  if (/\s1\.\s/.test(s) && /\s2\.\s/.test(s) && /\s3\.\s/.test(s)) {
+    const parts = s.split(/\s+(?=[1-6]\.\s)/);
+    if (parts.length > 2) return parts.map((p, k) => (k ? '<br>' : '') + keep(render(p, false))).join('');
+  }
+  if (/(^|\s)I\.\s/.test(s) && /\sII\.\s/.test(s)) {
+    const parts = s.split(/\s+(?=(?:I|II|III|IV|V)\.\s)/);
+    if (parts.length > 2) return parts.map((p, k) => (k ? '<br>' : '') + keep(render(p, false))).join('');
+  }
+  return keep(render(s, false));
+}
+root.MX = {render: renderTop, line: s => keep(render(String(s || ''), false)), renderData, esc};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script src="../knovay/uil-plan.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const LEVELS = ['Grades 4–6, Test A','Grades 4–6, Test B','Grades 4–6, Test C','Grades 7–8, Test A','Grades 7–8, Test B','Grades 7–8, Test C'];
+const DIVS = ['Grades 4–6', 'Grades 7–8'], LETTERS = ['Test A', 'Test B', 'Test C'];
+const divOf = p => p.l < 3 ? 0 : 1;   // l = 3 × division + test letter
+const pdfURL = p => `https://www.uiltexas.org/files/academics/aplus/${encodeURIComponent(p.pf)}#page=${p.pg}`;
+const YEARS = [2019,2020,2021,2022,2023,2024,2025,2026];
+const QUARTERS = [[1,20],[21,40],[41,60],[61,80]];
+const TOPICS = ["Whole numbers", "Multiplication shortcuts", "Place value & rounding", "Remainders, even & odd", "Roman numerals", "Fractions & mixed numbers", "Decimals", "Percents", "Integers & order of operations", "Measurement & time", "Money, ratio & proportion", "Primes, factors, GCD & LCM", "Powers & roots", "Equations & inequalities", "Geometry", "Sequences & series", "Sets, probability & odds", "Number bases", "Mean, median & mode", "Repeating decimals"];
+const TRICKS = [{"t": 0, "items": [{"n": "Add from the left, in friendly groups", "h": "Add the biggest place values first, and pair numbers that make tens.", "e": ["2025 + 206: 2025 + 200 = 2225, + 6 = 2,231", "18 + 12 + 22 + 8 = (18 + 12) + (22 + 8) = 30 + 30 = 60"]}, {"n": "Subtract by counting up", "h": "Count up from the smaller number to a round number, then to the larger one.", "e": ["652 − 256: 256 → 300 is 44, 300 → 652 is 352; 44 + 352 = 396"]}, {"n": "Divide in steps", "h": "Split the divisor into easy factors and divide by each.", "e": ["225 ÷ 15 = 225 ÷ 5 ÷ 3 = 45 ÷ 3 = 15", "6969 ÷ 101 = 69 (a two-digit number written twice, divided by 101)"]}]}, {"t": 1, "items": [{"n": "Times 11", "h": "Write the first and last digits with the sums of neighbouring digits between them, carrying any 10s.", "e": ["73×11: 7 | 7+3 | 3 = 803", "486×11: 4 | 4+8 | 8+6 | 6 = 4 | 12 | 14 | 6 → 5,346"]}, {"n": "Times 101 and 111", "h": "×101 adds the number moved two places; ×111 adds it moved one and two places.", "e": ["642 × 101 = 64,200 + 642 = 64,842", "243 × 111 = 24,300 + 2,430 + 243 = 26,973"]}, {"n": "Same front, last digits add to 10", "h": "Multiply the front by one more than itself, then write the last digits’ product as two digits.", "e": ["43×47: 4×5 = 20, 3×7 = 21 → 2,021", "62×68: 6×7 = 42, 2×8 = 16 → 4,216"]}, {"n": "Either side of a middle number", "h": "If the numbers are equally far from an easy number m, the product is m² minus the distance squared.", "e": ["38×42 = 40² − 2² = 1,600 − 4 = 1,596", "36 × 34 = 35² − 1 = 1,224"]}, {"n": "Times 25 and times 125", "h": "×25 is ×100 ÷ 4; ×125 is ×1000 ÷ 8.", "e": ["36×25 = 3,600 ÷ 4 = 900", "48×125 = 48,000 ÷ 8 = 6,000"]}, {"n": "Both near 100", "h": "Take one number minus the other’s distance below 100, then add the product of the two distances as the last two digits.", "e": ["97×94: 97 − 6 = 91, 3×6 = 18 → 9,118", "92 × 94: 92 − 6 = 86, 8×6 = 48 → 8,648"]}]}, {"t": 2, "items": [{"n": "Names of the places", "h": "Left of the point: ones, tens, hundreds, thousands, ten-thousands. Right of it: tenths, hundredths, thousandths, ten-thousandths.", "e": ["In 94317.26058 the ten-thousands digit is 9 and the ten-thousandths digit is 5"]}, {"n": "Round by the next digit", "h": "Look one place to the right of the place you round to: 5 or more rounds up, less than 5 stays.", "e": ["68370.4782 to the thousandths: the next digit is 2, so 68370.478", "414599.6206 to the tens: the next digit is 9, so 414600"]}, {"n": "Expanded notation", "h": "a×10ⁿ puts a in the 10ⁿ place; negative powers land after the point.", "e": ["3×10⁻² + 4×10² + 9×10⁻³ = 400 + .03 + .009 = 400.039"]}]}, {"t": 3, "items": [{"n": "÷ 3 and ÷ 9", "h": "The remainder is the same as the digit sum’s.", "e": ["13,025 ÷ 9: 1+3+0+2+5 = 11 → remainder 2"]}, {"n": "÷ 4, 8, 25", "h": "Only the last two digits matter for 4 and 25, the last three for 8.", "e": ["2,738 ÷ 4: 38 ÷ 4 leaves 2"]}, {"n": "Remainder of an expression", "h": "Replace each number by its remainder first, then work with the small numbers.", "e": ["(12³ + 11 × 8) ÷ 8: 12³ = 1,728 = 216 × 8 and 11 × 8 = 88 = 11 × 8, so the remainder is 0"]}, {"n": "Counting evens or odds", "h": "List the first and last ones in range: (last − first) ÷ 2 + 1.", "e": ["Even whole numbers between 6 and 17: 8 to 16 → (16 − 8) ÷ 2 + 1 = 5"]}]}, {"t": 4, "items": [{"n": "Reading Roman numerals", "h": "I 1, V 5, X 10, L 50, C 100, D 500, M 1000. A smaller one before a larger one subtracts (IV 4, IX 9, XL 40, XC 90, CD 400, CM 900).", "e": ["MCMXLV = 1,000 + 900 + 40 + 5 = 1,945", "MMXXV = 2,025"]}, {"n": "Do the arithmetic in ordinary numbers", "h": "Convert each numeral, compute, and give the answer as the problem asks.", "e": ["MCCLV × II = 1,255 × 2 = 2,510"]}]}, {"t": 5, "items": [{"n": "Same denominator", "h": "Add or subtract the tops, keep the bottom, then reduce.", "e": ["17/24 − 5/24 = 12/24 = 1/2"]}, {"n": "Divide by multiplying by the flip", "h": "Turn the second fraction over and multiply; cancel before you multiply.", "e": ["7/12 ÷ 14/15 = 7/12 × 15/14 = 1/4 × 5/2 = 5/8"]}, {"n": "A fraction plus its flip", "h": "a/b + b/a = 2 + (a − b)²/(ab).", "e": ["5/8 + 8/5 = 2 + 9/40 = 2 9/40"]}, {"n": "Same whole number, fractions add to 1", "h": "n a/b × n c/b with a + c = b: n×(n + 1) plus the fractions multiplied.", "e": ["12 4/5 × 12 1/5 = 12×13 + 4/25 = 156 4/25"]}]}, {"t": 6, "items": [{"n": "Count the decimal places", "h": "Multiply as whole numbers, then give the answer as many decimal places as the factors have together.", "e": ["2.4 × 5: 24 × 5 = 120, one place → 12.0 = 12", "0.2 × 5/8 = 1/5 × 5/8 = 1/8"]}, {"n": "Dividing by a decimal", "h": "Move both decimal points right until the divisor is a whole number.", "e": ["3.2 ÷ 0.04 = 320 ÷ 4 = 80"]}, {"n": "Decimals you should know as fractions", "h": "Eighths: .125, .375, .625, .875. Sixteenths: .0625. Fifths and twentieths: .2, .05.", "e": ["0.875 = 7/8", "0.0625 = 1/16", "0.82 = 82/100 = 41/50"]}]}, {"t": 7, "items": [{"n": "Percents as fractions", "h": "12.5% = 1/8, 37.5% = 3/8, 62.5% = 5/8, 87.5% = 7/8, 16 2/3% = 1/6, 33 1/3% = 1/3, 66 2/3% = 2/3, 83 1/3% = 5/6.", "e": ["8 1/3% of 480 = 480 ÷ 12 = 40", "12 1/2% = 1/8"]}, {"n": "Swap them", "h": "x% of y = y% of x; use whichever is easier.", "e": ["8% of 25 = 25% of 8 = 2", "18% of 50 = 50% of 18 = 9"]}, {"n": "Percent of a percent", "h": "Change the percents to fractions and multiply.", "e": ["20% of 15% of 300 = 1/5 × 45 = 9"]}]}, {"t": 8, "items": [{"n": "Signs", "h": "Same signs multiply or divide to a plus, different signs to a minus.", "e": ["(−3) × 2 ÷ (−0.5) = −6 ÷ (−0.5) = 12", "(−125) × (−8) = 1,000"]}, {"n": "Order of operations", "h": "Powers first, then × and ÷ from left to right, then + and −.", "e": ["24 − 3 × 2³ = 24 − 3 × 8 = 0", "18 − 8 ÷ 2 = 18 − 4 = 14"]}, {"n": "Pull out the common factor", "h": "a×b + a×c = a×(b + c).", "e": ["33 × 7 − 33 × 5 = 33 × 2 = 66", "8 × 6 + 8 × 5 + 8 × 4 = 8 × 15 = 120"]}]}, {"t": 9, "items": [{"n": "Facts to know", "h": "12 in = 1 ft, 3 ft = 1 yd, 1 mile = 5,280 ft = 1,760 yd. 8 oz = 1 cup, 2 cups = 1 pint, 2 pints = 1 quart, 4 quarts = 1 gallon. 100 cm = 1 m, 1,000 m = 1 km. 640 acres = 1 square mile.", "e": ["3 quarts = 3 × 32 = 96 ounces", "5/8 cup = 5/8 × 8 = 5 ounces", "1/2 mile = 880 yards"]}, {"n": "Square units", "h": "Square the conversion factor for areas.", "e": ["11 square feet = 11 × 144 = 1,584 square inches", "12 square yards = 12 × 9 × 144 = 15,552 square inches"]}, {"n": "Time and speed", "h": "1 day = 24 h, 1 week = 168 h. Meters per second to kilometers per hour: × 3.6.", "e": ["2 weeks = 2 × 168 = 336 hours", "5 meters/sec = 5 × 3.6 = 18 km/hr"]}]}, {"t": 10, "items": [{"n": "Coins", "h": "Change everything to cents: quarter 25, dime 10, nickel 5.", "e": ["$14.25 = 1,425¢ ÷ 5 = 285 nickels", "56 quarters = 1,400¢ ÷ 5 = 280 nickels"]}, {"n": "Rates and prices", "h": "Set up a proportion and simplify before multiplying.", "e": ["If 12 ♥ cost 18¢, then 40 ♥ cost 18 × 40/12 = 60¢"]}, {"n": "“Is to” proportions", "h": "n is to a as b is to c means n/a = b/c, so n = a × b ÷ c.", "e": ["n is to 12 as 3 is to 4: n = 12 × 3 ÷ 4 = 9"]}]}, {"t": 11, "items": [{"n": "Primes to know", "h": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.", "e": ["The primes between 18 and 30 add to 19 + 23 + 29 = 71"]}, {"n": "LCM and GCD", "h": "For two numbers, LCM × GCD = their product.", "e": ["12 and 18: GCD 6, so LCM = 216 ÷ 6 = 36", "GCD (16, 10) × LCM (16, 10) = 16 × 10 = 160"]}, {"n": "How many divisors", "h": "Factor into primes, add 1 to each exponent, multiply.", "e": ["36 = 2²×3²: 3×3 = 9 divisors"]}, {"n": "Sum of divisors", "h": "Multiply (1 + p + p² + …) for each prime.", "e": ["15 = 3×5: (1 + 3)(1 + 5) = 24"]}]}, {"t": 12, "items": [{"n": "Squares ending in 5", "h": "The front times one more, then 25.", "e": ["65²: 6×7 = 42 → 4,225", "115²: 11×12 = 132 → 13,225"]}, {"n": "Squares near 50", "h": "For 50 + d: 25 + d hundreds, plus d².", "e": ["53²: 25 + 3 = 28, 3² = 09 → 2,809", "47²: 25 − 3 = 22, 3² = 09 → 2,209"]}, {"n": "Difference of squares", "h": "a² − b² = (a − b)(a + b).", "e": ["34² − 22² = 12 × 56 = 672", "26² − 26 = 26 × 25 = 650"]}, {"n": "Roots and factorials", "h": "Know squares to 30² and cubes to 10³. Factorials cancel: n!/k! keeps only the factors above k.", "e": ["∛(1/64) = 1/4", "7! ÷ 4! = 7 × 6 × 5 = 210"]}]}, {"t": 13, "items": [{"n": "Undo in reverse order", "h": "Undo adding or subtracting first, then multiplying or dividing.", "e": ["24 − 4x = 44: −4x = 20, so x = −5", "If 24 + 3x = 60, then 3x = 36 and x = 12"]}, {"n": "Inequalities", "h": "Solve like an equation, but flip the sign when you multiply or divide by a negative number.", "e": ["13 − x/4 < 25: −x/4 < 12, so x > −48", "26 − 5x > −14: −5x > −40, so x < 8"]}, {"n": "Substitute", "h": "Put the number in for the letter, then follow the order of operations.", "e": ["f(x) = 77 − 4x: f(12) = 77 − 48 = 29"]}]}, {"t": 14, "items": [{"n": "Area formulas", "h": "Triangle ½bh; parallelogram bh; trapezoid ½(b₁ + b₂)h; rhombus ½d₁d₂; circle πr²; a square from its diagonal d: d²/2.", "e": ["Trapezoid with bases 8 2/5 and 6 2/5, height 5: ½ × 14 4/5 × 5 = 37", "A square with diagonal 12: 144 ÷ 2 = 72"]}, {"n": "Volume", "h": "Box lwh; cube s³; cylinder πr²h; cone ⅓πr²h; sphere 4/3 πr³.", "e": ["Cone with radius 10 and height 12: ⅓ × 100 × 12 = 400, so 400π", "Sphere with radius 3: 4/3 × 27 = 36, so 36π"]}, {"n": "Pythagorean triples", "h": "3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples.", "e": ["Hypotenuse 26 and leg 24: 2×(5-12-13), so the other leg is 10"]}, {"n": "Polygons", "h": "Interior angles add to (n − 2)×180; a regular polygon’s perimeter is n × side.", "e": ["A pentagon: 3 × 180 = 540°", "A regular hexagon with side 6 5/6: 6 × 6 5/6 = 41"]}]}, {"t": 15, "items": [{"n": "Arithmetic series", "h": "Number of terms × (first + last) ÷ 2.", "e": ["13 + 11 + 9 + … + 1: 7 terms × 14 ÷ 2 = 49", "1 + 0.9 + 0.8 + … + 0: 11 terms × 1 ÷ 2 = 5.5"]}, {"n": "Find the rule", "h": "Look at the differences; if they change, look at the differences of those, or at sums of earlier terms.", "e": ["2, 5, 10, 17, k: differences 3, 5, 7, 9, so k = 26", "1, 1, 2, 3, 5, …: each term is the sum of the two before, so the 7th is 13"]}]}, {"t": 16, "items": [{"n": "Probability and odds", "h": "Probability = favorable ÷ all outcomes. Odds = favorable : unfavorable.", "e": ["A heart from 52 cards: 13/52 = 1/4", "Odds of a red queen: 2 : 50 = 1/25"]}, {"n": "Union and intersection", "h": "|A ∪ B| = |A| + |B| − |A ∩ B|. A letter that repeats counts once.", "e": ["{1, 2, …, 9} ∪ {0, 2, 4, …, 10}: 9 + 6 − 4 = 11"]}, {"n": "Subsets", "h": "A set with n elements has 2ⁿ subsets (its power set).", "e": ["{T, E, N}: 2³ = 8"]}]}, {"t": 17, "items": [{"n": "To base b", "h": "Divide by b again and again; the remainders, read from the last up, are the digits.", "e": ["21 in base 3: 21 = 7×3 + 0, 7 = 2×3 + 1, 2 → 210₃"]}, {"n": "From base b", "h": "Multiply each digit by its place value: 1, b, b², …", "e": ["35₈ = 3×8 + 5 = 29", "123₈ = 64 + 16 + 3 = 83"]}, {"n": "Base 2, 4 and 8", "h": "Each base-8 digit is three binary digits and each base-4 digit is two.", "e": ["75₈ = 111 101₂ = 111101₂", "103₄ = 01 00 11₂ = 10011₂"]}]}, {"t": 18, "items": [{"n": "A missing value", "h": "Mean × count = total; subtract the values you know.", "e": ["If the mean of 18, n and 22 is 30: 90 − 40 = 50"]}, {"n": "Median and mode", "h": "Sort; the median is the middle (or the mean of the two middle ones); the mode is the most common.", "e": ["The median of 18, 20, 15, 12: 15 and 18 → 16.5"]}]}, {"t": 19, "items": [{"n": "Pure repeats", "h": "0.ababab… = ab/99 (as many 9s as repeating digits).", "e": ["0.363636… = 36/99 = 4/11", "0.555… = 5/9"]}, {"n": "A start, then a repeat", "h": "All the digits through one repeat, minus the digits before the repeat, over 9s (one per repeating digit) then 0s (one per other digit).", "e": ["0.2666… = (26 − 2)/90 = 24/90 = 4/15", "0.7333… = (73 − 7)/90 = 66/90 = 11/15"]}, {"n": "Know these", "h": "1/6 = 0.1666…, 5/6 = 0.8333…, 1/12 = 0.08333…, 1/15 = 0.0666…", "e": ["24 × 0.08333… = 24 × 1/12 = 2"]}]}, {"t": "est", "items": [{"n": "Round one number, keep the other", "h": "Every tenth problem only needs to be within 5%. Round one factor to an easy number.", "e": ["2025 × 41 ≈ 2,000 × 41 = 82,000 (exact 83,025; the key accepts 78,874 to 87,176)"]}, {"n": "Big sums", "h": "Round each number to the nearest hundred or thousand; the errors usually cancel.", "e": ["2025 + 50 + 4988 ≈ 2,000 + 50 + 5,000 = 7,050 (exact 7,063)"]}, {"n": "Division and roots", "h": "Round the divisor, not the dividend. For a square root, pair the digits from the right: one answer digit per pair.", "e": ["360510 ÷ 375 ≈ 360,000 ÷ 375 = 960 (exact 961.4)", "√378225: 37|82|25, and 6² = 36 ≤ 37, so about 600 (exact 615)"]}]}];             // shortcut lessons, one per topic and one for estimation (scripts/ns_tricks.py)
+const TRICK = Object.fromEntries(TRICKS.map(l => [l.t, l]));
+// A problem can belong to several topics: t is its main topic, x its other topics.
+const topsOf = p => p.x ? [p.t, ...p.x] : [p.t];
+const hasT = (p, i) => p.t === i || (p.x ? p.x.includes(i) : false);
+const PACE = 7500;
+let BANK = [], BYID = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => MX.line(String(s).replace(/([A-Za-z]) (′+)/g, '$1$2')).replace(/<span class="blank" aria-label="blank"><\/span>/g, '<span class="bl"></span>');
+
+// ---------- stored progress (this browser only)
+const KEY = 'apns-practice-v1';
+let store = {t:{}, missed:[], f:null};
+try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) {}
+if (!Array.isArray(store.n)) { store.n = [0, 0]; for (const k in store.t) { store.n[0] += store.t[k][0]; store.n[1] += store.t[k][1]; } }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const filt = Object.assign({d:0, lv:[0,1,2], yr:YEARS.slice(), q:[0,1,2,3], order:'easy', len:20}, store.f || {});
+
+// ---------- answer checking
+const unify = s => String(s).trim().replace(/[−–—]/g, '-').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').replace(/^\$\s*/, '').replace(/\s*%$/, '');
+const norm = s => unify(s).replace(/,/g, '').replace(/^(-?)0+(?=\.)/, '$1').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+function val(s) {
+  const t = unify(s).replace(/,/g, '');
+  let m;
+  if ((m = t.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) return (m[1] ? -1 : 1) * (+m[2] + m[3] / m[4]);
+  if ((m = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/))) return m[1] / m[2];
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return +t;
+  return NaN;
+}
+const kind = s => { const t = unify(s); return /^-?\d+ \d+\//.test(t) ? 'mixed' : t.includes('/') ? 'frac' : 'dec'; };
+function grade(input, p) {
+  if (!unify(input)) return {ok:false, empty:true};
+  if (p.r) { const v = val(input); const lo = Math.min(...p.r), hi = Math.max(...p.r); return {ok: v >= lo - 1e-9 && v <= hi + 1e-9}; }
+  const ni = norm(input), vi = val(input);
+  let sameValue = false;
+  for (const f of p.f) {
+    if (norm(f) === ni) return {ok:true};
+    const vf = val(f);
+    if (!isNaN(vi) && !isNaN(vf) && Math.abs(vi - vf) < 1e-9) {
+      if (kind(f) === 'dec' && kind(input) === 'dec' && !/^-?0\d/.test(unify(f))) return {ok:true};
+      sameValue = true;
+    }
+  }
+  return {ok:false, form:sameValue};
+}
+
+// ---------- filters UI
+function chipRow(el, items, isOn, toggle) {
+  el.innerHTML = items.map((t, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${isOn(i)}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; toggle(+b.dataset.i); save(); renderHome(); };
+}
+function toggleIn(arr, v) { const k = arr.indexOf(v); if (k >= 0) { if (arr.length > 1) arr.splice(k, 1); } else arr.push(v); }
+function renderFilters() {
+  store.f = filt;
+  chipRow($('#fDiv'), DIVS, i => filt.d === i, i => { filt.d = i; });
+  chipRow($('#fLevel'), LETTERS, i => filt.lv.includes(i), i => toggleIn(filt.lv, i));
+  chipRow($('#fYear'), YEARS.map(String), i => filt.yr.includes(YEARS[i]), i => toggleIn(filt.yr, YEARS[i]));
+  chipRow($('#fNum'), QUARTERS.map(q => q.join('–')), i => filt.q.includes(i), i => toggleIn(filt.q, i));
+  chipRow($('#fOrder'), ['Easiest first', 'Shuffled'], i => (filt.order === 'easy') === (i === 0), i => filt.order = i ? 'mix' : 'easy');
+  const LENS = [10, 20, 40, 0];
+  chipRow($('#fLen'), ['10 problems', '20', '40', 'All'], i => filt.len === LENS[i], i => filt.len = LENS[i]);
+}
+const passes = p => divOf(p) === filt.d && filt.lv.includes(p.l % 3) && filt.yr.includes(p.y) && filt.q.some(i => p.n >= QUARTERS[i][0] && p.n <= QUARTERS[i][1]);
+
+// ---------- home
+function totals() {
+  const [a, r] = store.n;
+  $('#sAns').textContent = a; $('#sRight').textContent = r; $('#sAcc').textContent = a ? Math.round(100 * r / a) + '%' : '–';
+}
+function renderHome() {
+  renderFilters(); totals();
+  const pool = BANK.filter(passes);
+  const per = TOPICS.map((_, i) => pool.filter(p => hasT(p, i)).length);
+  const est = pool.filter(p => p.n % 10 === 0).length;
+  const missed = store.missed.filter(id => BYID[id]).length;
+  $('#specials').innerHTML = [
+    ['mock', 'Mock test', '80 problems, 10 minutes, scored at the end', 1],
+    ['mixed', 'Mixed review', `${pool.length.toLocaleString()} problems from every topic`, pool.length],
+    ['est', 'Estimation (±5%)', `${est} problems: #10, 20 … 80`, est],
+    ['missed', 'Problems you missed', missed ? `${missed} waiting for another try` : 'None yet', missed],
+  ].map(([k, t, s, n]) => `<button type="button" class="sp${k === 'mock' ? ' mock' : ''}" data-k="${k}" ${n ? '' : 'disabled'}><b>${t}</b><span class="muted">${s}</span></button>`).join('');
+  $('#matchNote').textContent = `${pool.length.toLocaleString()} of ${BANK.filter(p => divOf(p) === filt.d).length.toLocaleString()} ${DIVS[filt.d].toLowerCase()} problems match your filters`;
+  $('#topics').innerHTML = TOPICS.map((t, i) => {
+    const st = store.t[i], pct = st && st[0] ? Math.round(100 * st[1] / st[0]) : null;
+    return `<div class="tpw"><button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="no">(${i + 1})</span><span class="nm">${esc(t)}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button><button type="button" class="tpall" data-b="${i}" ${per[i] ? '' : 'disabled'} aria-label="See all ${per[i]} ${esc(t)} problems">See all ${per[i]}</button></div>`;
+  }).join('');
+}
+$('#topics').addEventListener('click', e => { const a = e.target.closest('.tpall'); if (a) { if (!a.disabled) openBrowse(+a.dataset.b); return; } const b = e.target.closest('.tp'); if (b && !b.disabled) start('t', +b.dataset.t); });
+$('#specials').addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b || b.disabled) return; if (b.dataset.k === 'mock') openMock(); else start(b.dataset.k); });
+
+// ---------- every question in a topic, to look through and choose from
+let B = null;   // the open list: {t: topic, show: 'all' | 'new' | 'no' | 'ok', all: no 150 cap, ids, last}
+const hist = () => store.h || (store.h = {});   // question id -> 1 right, 0 wrong, 2 skipped (the last try)
+const BSHOW = [['all', 'All'], ['new', 'Not tried'], ['no', 'Missed'], ['ok', 'Right']];
+const BSTM = {ok: '✓', no: '✗', skip: '–', new: ''}, BSTL = {ok: 'right last time', no: 'missed last time', skip: 'skipped last time', new: 'not tried yet'};
+const bLabel = p => `${esc(LETTERS[p.l % 3])}, problem ${p.n}`;
+const bOrder = (a, b) => b.y - a.y || a.l - b.l || a.n - b.n;
+const BCAP = 300;
+function bState(p, ms) { const h = hist()[p.id]; return h === 1 ? 'ok' : h === 2 ? 'skip' : h === 0 || ms.has(p.id) ? 'no' : 'new'; }
+function openBrowse(t) { B = {t, show: 'all', all: false}; S = null; M = null; clearInterval(timer); show('browse'); renderBrowse(); }
+function renderBrowse() {
+  const t = B.t, ms = new Set(store.missed);
+  const rows = BANK.filter(p => passes(p) && hasT(p, t)).sort(bOrder).map(p => [p, bState(p, ms)]);
+  const grp = s => s === 'skip' ? 'no' : s;
+  const cnt = {all: rows.length, new: 0, no: 0, ok: 0};
+  for (const r of rows) cnt[grp(r[1])]++;
+  const shown = B.show === 'all' ? rows : rows.filter(r => grp(r[1]) === B.show);
+  B.ids = shown.map(r => r[0].id);
+  const n = shown.length, many = k => `${k.toLocaleString()} ${k === 1 ? 'problem' : 'problems'}`;
+  if (B.last && B.ids.indexOf(B.last) >= BCAP) B.all = true;
+  $('#bTitle').textContent = TOPICS[t];
+  $('#bNote').innerHTML = `${''} ${many(cnt.all)} match the filters on the topics page, newest test first. Choose one to practice it; Next carries on down the list from there.`.trim();
+  $('#bShow').innerHTML = BSHOW.map(([k, w]) => `<button type="button" class="chip" data-s="${k}" aria-pressed="${B.show === k}">${w} <span class="n">${cnt[k]}</span></button>`).join('');
+  const k = filt.len ? Math.min(filt.len, n) : n, rb = $('#bRand');
+  rb.disabled = !n;
+  rb.textContent = !n ? 'Practice at random' : k < n ? `Practice ${k} at random` : n === 1 ? 'Practice it' : `Practice all ${n} in random order`;
+  const lim = B.all ? n : Math.min(n, BCAP);
+  let h = '', yr = null;
+  for (let i = 0; i < lim; i++) {
+    const [p, s] = shown[i];
+    if (p.y !== yr) { h += `${yr === null ? '' : '</ol>'}<h3 class="byr">${p.y}</h3><ol class="blq">`; yr = p.y; }
+    const tags = (false ? '<span class="tag">figure</span>' : '') + topsOf(p).filter(j => j !== t).map(j => `<span class="tag">${esc(TOPICS[j])}</span>`).join('');
+    h += `<li><button type="button" class="bq" data-i="${i}"><span class="bt">${bLabel(p)}${tags}</span><span class="m${s === 'ok' ? ' ok' : s === 'skip' ? ' skip' : ''}" role="img" aria-label="${BSTL[s]}">${BSTM[s]}</span><span class="gq">${fmt(p.q)}</span></button></li>`;
+  }
+  if (yr !== null) h += '</ol>';
+  if (lim < n) h += `<button class="btn bmore" type="button" id="bMore">Show the other ${n - lim}</button>`;
+  $('#bList').innerHTML = n ? h : `<p class="bempty">${B.show === 'new' ? 'You have tried every one in this topic.' : B.show === 'no' ? 'Nothing missed in this topic.' : B.show === 'ok' ? 'None right yet in this topic.' : 'Nothing in this topic matches your filters.'}</p>`;
+  if (B.last) {
+    const el = $(`#bList .bq[data-i="${B.ids.indexOf(B.last)}"]`); B.last = null;
+    if (el) { el.scrollIntoView({block: 'center'}); el.focus({preventScroll: true}); }
+  }
+}
+$('#bShow').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; B.show = b.dataset.s; B.all = false; renderBrowse(); });
+$('#bList').addEventListener('click', e => {
+  if (e.target.closest('#bMore')) { B.all = true; renderBrowse(); return; }
+  const b = e.target.closest('.bq'); if (b) start('list', B.t, B.ids, {label: TOPICS[B.t], at: +b.dataset.i});
+});
+$('#bRand').addEventListener('click', () => { if (B && B.ids.length) start('list', B.t, B.ids, {label: TOPICS[B.t], pick: true}); });
+$('#bBack').addEventListener('click', () => { B = null; route(); });
+function backToList() { clearInterval(timer); if (S && B) B.last = S.ids[Math.min(S.i, S.ids.length - 1)]; S = null; route(); }
+$('#acts').addEventListener('click', e => { if (e.target.closest('[data-a="list"]')) backToList(); });
+$('#rActs').addEventListener('click', e => { if (e.target.closest('[data-a="list"]')) backToList(); });
+
+// ---------- sessions
+let S = null, timer = null, t0 = 0;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(mode, topic, ids, opt) {
+  let list, label;
+  if (ids) { list = ids.map(id => BYID[id]).filter(Boolean); label = opt ? opt.label : (PLAN_LABEL || 'Retry of missed problems'); }
+  else if (mode === 'missed') { list = store.missed.map(id => BYID[id]).filter(Boolean); label = 'Problems you missed'; }
+  else {
+    const pool = BANK.filter(passes);
+    list = mode === 't' ? pool.filter(p => hasT(p, topic)) : mode === 'est' ? pool.filter(p => p.n % 10 === 0) : pool;
+    label = mode === 't' ? TOPICS[topic] : mode === 'est' ? 'Estimation (±5%)' : 'Mixed review';
+  }
+  if (!list.length) return;
+  const fresh = (!ids && mode !== 'missed') || !!(opt && opt.pick);
+  if (!(opt && opt.at >= 0)) list = shuffle(list.slice());
+  if (fresh && filt.len) list = list.slice(0, filt.len);
+  if (fresh && filt.order === 'easy' && !(opt && opt.pick)) list.sort((a, b) => a.n - b.n);
+  if (location.hash === '#test-guide') history.replaceState(null, '', location.pathname + location.search);
+  M = null; clearInterval(xTimer);
+  S = {label, ids:list.map(p => p.id), i: opt && opt.at > 0 ? opt.at : 0, res: [], browse: !!opt};
+  if (!opt) B = null;
+  show('practice'); ask();
+}
+function show(v) { for (const id of ['home', 'browse', 'practice', 'results', 'guide', 'mockset', 'exam']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
+function ask() {
+  const p = BYID[S.ids[S.i]];
+  S.graded = false;
+  $('#pMeta').innerHTML = `${p.y} ${esc(LEVELS[p.l])}, problem ${p.n}<a class="src-l" href="${pdfURL(p)}" target="_blank" rel="noopener">UIL’s PDF, p. ${p.pg}</a>` + topsOf(p).map(i => `<span class="tag">${esc(TOPICS[i])}</span>`).join('') + (p.n % 10 === 0 ? ` <span class="est">Estimate: within 5% counts</span>` : '');
+  $('#pCount').textContent = `${S.i + 1} of ${S.ids.length}`;
+  const parts = p.q.split('___'), input = '<input id="ans" inputmode="text" spellcheck="false" aria-label="Your answer">';
+  const before = fmt(parts[0]), after = parts.length > 1 ? fmt(parts.slice(1).join('___')) : '';
+  $('#prob').innerHTML = `<span class="pn">(${p.n})</span>${before}${input}${after}`;
+  $('#mark').innerHTML = ''; $('#mark').classList.remove('draw', 'ok');
+  $('#fb').innerHTML = ''; $('#fb').className = 'fb'; $('#how').innerHTML = '';
+  setActs('ask');
+  $('#ans').focus({preventScroll:true});
+  t0 = performance.now(); clearInterval(timer);
+  const pace = $('#pace');
+  timer = setInterval(() => { const ms = performance.now() - t0; $('#tNow').textContent = (ms / 1000).toFixed(1) + ' s'; pace.firstElementChild.style.width = Math.min(100, 100 * ms / PACE) + '%'; pace.classList.toggle('over', ms > PACE); }, 100);
+  renderGraded();
+}
+function setActs(state) {
+  $('#acts').innerHTML = state === 'ask'
+    ? `<button class="btn pri" type="submit" form="ansForm">Check</button><button class="btn" type="button" data-a="reveal">Show answer</button><button class="btn lnk" type="button" data-a="end">End set</button>${S.browse ? '<button class="btn lnk" type="button" data-a="list">Back to the list</button>' : ''}`
+    : `<button class="btn pri" type="button" data-a="next" id="nextBtn">${S.i + 1 < S.ids.length ? 'Next problem' : 'See results'}</button>${state === 'wrong' ? '<button class="btn lnk" type="button" data-a="override">My answer was right</button>' : ''}<button class="btn lnk" type="button" data-a="end">End set</button>${S.browse ? '<button class="btn lnk" type="button" data-a="list">Back to the list</button>' : ''}`;
+}
+function record(p, ok) {
+  store.n[0] += 1; if (ok) store.n[1] += 1;
+  for (const i of topsOf(p)) { const t = store.t[i] || (store.t[i] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; }
+  hist()[p.id] = ok ? 1 : 0;
+  store.missed = store.missed.filter(id => id !== p.id);
+  if (!ok) store.missed.push(p.id);
+  save(); totals();
+}
+const CHECK = '<path d="M18 54 L40 76 L84 22"/>', CROSS = '<path d="M24 24 L76 76 M76 24 L24 76"/>';
+function mark(ok) { const m = $('#mark'); m.innerHTML = ok ? CHECK : CROSS; m.classList.toggle('ok', ok); m.classList.remove('draw'); void m.getBoundingClientRect(); m.classList.add('draw'); }
+function lessonHTML(l) {
+  return '<div class="tk">' + l.items.map(it => `<h4>${esc(it.n)}</h4><p>${fmt(it.h)}</p>` + it.e.map(x => `<p class="ex">${fmt(x)}</p>`).join('')).join('') + '</div>';
+}
+function lessonName(t) { return t === 'est' ? 'Estimation (every 10th problem)' : TOPICS[t]; }
+function howHTML(p, ok) {
+  let h = '';
+  if (p.w) h += `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'The fast way' : 'How to do it'}: ${esc(p.wm)}</summary><ol>${p.w.map(x => `<li>${fmt(x)}</li>`).join('')}</ol></details>`;
+  const t = p.r ? 'est' : topsOf(p)[0], l = TRICK[t];
+  if (l) h += `<details class="how"><summary>Shortcuts for ${esc(lessonName(t))}</summary>${lessonHTML(l)}</details>`;
+  return h;
+}
+function check(reveal) {
+  if (!S || S.graded) return;
+  const p = BYID[S.ids[S.i]], given = reveal ? '' : $('#ans').value;
+  const g = reveal ? {ok:false} : grade(given, p);
+  if (g.empty) { $('#fb').innerHTML = '<small>Write an answer on the blank first, or choose Show answer.</small>'; return; }
+  clearInterval(timer);
+  const ms = Math.round(performance.now() - t0);
+  S.graded = true; $('#ans').disabled = true;
+  S.res.push({id:p.id, given, ok:g.ok, ms, shown:!!reveal});
+  record(p, g.ok);
+  mark(g.ok);
+  $('#fb').className = g.ok ? 'fb ok' : 'fb';
+  $('#fb').innerHTML = g.ok
+    ? `Right. <small>${(ms / 1000).toFixed(1)} s${p.r ? `. Accepted range ${fmt(p.a)}` : p.f.length > 1 ? `. Also accepted: ${fmt(p.a)}` : ''}</small>`
+    : `${reveal ? 'Answer' : 'Key'}: ${fmt(p.a)}${g.form ? '<small>Same value, but the key wants it in one of the forms shown.</small>' : ''}`;
+  $('#how').innerHTML = howHTML(p, g.ok);
+  setActs(g.ok ? 'right' : 'wrong');
+  $('#nextBtn').focus({preventScroll:true});
+  renderGraded();
+}
+function next() { if (S.i + 1 < S.ids.length) { S.i++; ask(); } else finish(); }
+$('#ansForm').addEventListener('submit', e => { e.preventDefault(); check(false); });
+$('#acts').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'reveal') check(true);
+  else if (a === 'next') next();
+  else if (a === 'end') finish();
+  else if (a === 'override') {
+    const r = S.res[S.res.length - 1], p = BYID[r.id]; r.ok = true; r.over = true;
+    store.n[1]++; for (const i of topsOf(p)) { const t = store.t[i]; if (t) t[1]++; } store.missed = store.missed.filter(id => id !== p.id); hist()[p.id] = 1; try { if (window.UILPlan) UILPlan.undo(store, planTok, p.id); } catch (e) {} save(); totals();
+    mark(true); $('#fb').className = 'fb ok'; $('#fb').innerHTML = 'Counted as right.<small>Thanks. A few keys list only one form of an answer.</small>'; $('#how').innerHTML = howHTML(p, true); setActs('right'); renderGraded();
+  }
+});
+function gradedItems(list, showKey) {
+  return list.map(r => { const p = BYID[r.id];
+    const m = r.skipped ? '–' : r.ok ? '✓' : '✗';
+    const yours = r.skipped ? 'skipped' : r.shown ? 'answer shown' : esc(r.given);
+    return `<li><span class="q">(${p.n}) ${fmt(p.q)}</span><span class="m${r.ok ? ' ok' : ''}" aria-label="${r.ok ? 'right' : 'missed'}">${m}</span><span class="y">${yours}${!r.ok && showKey ? ` <em>key: ${fmt(p.a)}</em>` : ''}</span></li>`; }).join('');
+}
+function tallyText(res) {
+  const right = res.filter(r => r.ok).length, shown = res.filter(r => r.shown).length;
+  return `${res.length} reviewed · ${res.length} answered, ${right} right` + (shown ? ` · ${shown} answer${shown === 1 ? '' : 's'} shown, counted as missed` : '');
+}
+function renderGraded() {
+  $('#gTitle').textContent = S.label;
+  $('#gSub').textContent = S.res.length ? tallyText(S.res) : 'Graded problems will collect here.';
+  $('#gList').innerHTML = gradedItems(S.res.slice().reverse(), true);
+}
+function finish() {
+  clearInterval(timer); S.done = true;
+  const done = S.res, right = done.filter(r => r.ok).length, timed = done.filter(r => !r.skipped && !r.shown && r.ms);
+  const avg = timed.length ? timed.reduce((s, r) => s + r.ms, 0) / timed.length / 1000 : 0;
+  $('#rScore').textContent = `${right}/${done.length}`;
+  $('#rTitle').textContent = done.length ? `${S.label}: ${Math.round(100 * right / done.length)}% right` : `${S.label}: no problems answered`;
+  const shown = done.filter(r => r.shown).length;
+  $('#rFigs').innerHTML = [['Answered', done.length], ['Right', right], ...(shown ? [['Answers shown (missed)', shown]] : []), ['UIL score', String(5 * right - 4 * (done.length - right)).replace('-', '−')], ['Average time', avg ? avg.toFixed(1) + ' s' : '–'], ['Versus test pace', avg ? (avg <= 7.5 ? 'On pace' : `${(avg / 7.5).toFixed(1)}× slower`) : '–']]
+    .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
+  const missedIds = done.filter(r => !r.ok).map(r => r.id);
+  S.missedIds = missedIds; lastMissed = missedIds;
+  $('#rActs').innerHTML = (missedIds.length ? `<button class="btn pri" type="button" data-a="retry">Retry the ${missedIds.length} missed</button>` : '') + (S && S.browse ? `<button class="btn${missedIds.length ? '' : ' pri'}" type="button" data-a="list">Back to the list</button>` : '') + `<button class="btn${missedIds.length || (S && S.browse) ? '' : ' pri'}" type="button" data-a="home">Choose another topic</button>`;
+  $('#rList').innerHTML = gradedItems(done, true);
+  show('results');
+}
+$('#rActs').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'retry') start('retry', null, lastMissed);
+  if (a === 'mock') openMock();
+  if (a === 'home') { S = null; M = null; B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); route(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && S && S.graded && !$('#practice').hidden && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
+  if (e.key === 'Escape' && S && !$('#practice').hidden) finish();
+});
+let armed = false;
+$('#reset').addEventListener('click', () => {
+  if (!armed) { armed = true; $('#reset').textContent = 'Click again to erase your totals and missed list'; setTimeout(() => { armed = false; $('#reset').textContent = 'Reset my progress'; }, 4000); return; }
+  store = {t:{}, n:[0, 0], missed: [], h: {}, f: filt}; save(); armed = false; $('#reset').textContent = 'Progress reset'; renderHome(); if (B) renderBrowse();
+});
+
+// ---------- mock test
+const MOCK_MS = 600000;
+let M = null, xTimer = null, lastMissed = [], mSrc = 'mixed', xArmed = false;
+$('#mYear').innerHTML = YEARS.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+$('#mLevel').innerHTML = LEVELS.map((l, i) => `<option value="${i}">${esc(l)}</option>`).join('');
+function syncMock() {
+  $('#mSrc').innerHTML = [['mixed', `Mixed from the 24 ${DIVS[filt.d].toLowerCase()} tests`], ['real', 'A real past test']].map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${mSrc === k}">${t}</button>`).join('');
+  $('#mPick').hidden = mSrc !== 'real';
+  $('#mNote').textContent = mSrc === 'mixed'
+    ? `Problem 1 comes from a #1 on a randomly chosen ${DIVS[filt.d].toLowerCase()} test, problem 2 from a #2, and so on, so difficulty climbs and the starred problems fall every 10th, as on the real sheet. Each mock is different. To switch grades, change Grades on the practice page.`
+    : 'You get that test exactly as it was given, problems 1 to 80 in order.';
+}
+$('#mSrc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; mSrc = b.dataset.k; syncMock(); });
+function openMock() {
+  $('#mLevel').value = String(3 * filt.d + (+$('#mLevel').value % 3));
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  $('#navGuide').removeAttribute('aria-current'); $('#navPractice').setAttribute('aria-current', 'page');
+  clearInterval(timer); clearInterval(xTimer); S = null; M = null;
+  syncMock(); show('mockset');
+}
+$('#gMock').addEventListener('click', openMock);
+$('#mBack').addEventListener('click', () => { M = null; route(); });
+$('#mStart').addEventListener('click', () => {
+  let list, label;
+  if (mSrc === 'real') {
+    const y = +$('#mYear').value, l = +$('#mLevel').value;
+    list = BANK.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n); label = `${y} ${LEVELS[l]} test`;
+  } else {
+    list = []; for (let n = 1; n <= 80; n++) { const c = BANK.filter(p => p.n === n && divOf(p) === filt.d); list.push(c[Math.floor(Math.random() * c.length)]); }
+    label = `Mixed mock test, ${DIVS[filt.d].toLowerCase()}`;
+  }
+  M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, res: [], start: Date.now(), deadline: Date.now() + MOCK_MS};
+  show('exam'); xRender();
+  clearInterval(xTimer); xTimer = setInterval(xTick, 250); xTick();
+});
+function xRender() {
+  const p = BYID[M.ids[M.i]], parts = p.q.split('___');
+  $('#xCount').textContent = `Problem ${M.i + 1} of ${M.ids.length}`;
+  $('#xProb').innerHTML = `<span class="pn">${p.n % 10 === 0 ? '*' : ''}(${p.n})</span>${fmt(parts[0])}<input id="xAns" inputmode="text" spellcheck="false" autocomplete="off" aria-label="Your answer">${parts.length > 1 ? fmt(parts.slice(1).join('___')) : ''}`;
+  $('#xMsg').textContent = '';
+  $('#xAns').focus({preventScroll: true});
+}
+function xTick() {
+  if (!M || M.done) return;
+  const left = M.deadline - Date.now();
+  if (left <= 0) { finishMock('time'); return; }
+  const sec = Math.ceil(left / 1000);
+  $('#xClock').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  $('#xBar').style.width = (100 * left / MOCK_MS) + '%';
+}
+$('#xForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!M || M.done) return;
+  const v = $('#xAns').value;
+  if (!unify(v)) { $('#xMsg').textContent = 'Write an answer to move on. As on the real test, there is no skipping.'; $('#xAns').focus(); return; }
+  const p = BYID[M.ids[M.i]], g = grade(v, p);
+  M.res.push({id: p.id, given: v, ok: g.ok});
+  if (M.i + 1 >= M.ids.length) finishMock('done'); else { M.i++; xRender(); }
+});
+$('#xTurnIn').addEventListener('click', () => {
+  if (!xArmed) { xArmed = true; $('#xTurnIn').textContent = 'Click again to turn in your test'; setTimeout(() => { xArmed = false; $('#xTurnIn').textContent = 'Turn in test'; }, 4000); return; }
+  xArmed = false; $('#xTurnIn').textContent = 'Turn in test'; finishMock('turnin');
+});
+const mmss = ms => { const t = Math.round(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+function finishMock(reason) {
+  clearInterval(xTimer);
+  if (!M || M.done) return;
+  const cur = $('#xAns');
+  if (cur && unify(cur.value) && M.res.length === M.i) { const p = BYID[M.ids[M.i]]; M.res.push({id: p.id, given: cur.value, ok: grade(cur.value, p).ok}); }
+  M.done = true;
+  const used = Math.min(MOCK_MS, Date.now() - M.start);
+  for (const r of M.res) record(BYID[r.id], r.ok);
+  const done = M.res, right = done.filter(r => r.ok).length, wrong = done.length - right, score = 5 * right - 4 * wrong;
+  const why = reason === 'time' ? `time ran out after ${done.length} problems` : reason === 'turnin' ? `turned in after ${done.length} problems` : 'all 80 problems answered';
+  $('#rScore').textContent = `${String(score).replace('-', '−')} pts`;
+  $('#rTitle').textContent = `${M.label}: ${why}`;
+  $('#rFigs').innerHTML = [['Right (+5 each)', right], ['Wrong (−4 each)', wrong], ['Not reached (no penalty)', M.ids.length - done.length], ['Time used', mmss(used)], ['Accuracy', done.length ? Math.round(100 * right / done.length) + '%' : '–']]
+    .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
+  lastMissed = done.filter(r => !r.ok).map(r => r.id);
+  $('#rActs').innerHTML = `<button class="btn pri" type="button" data-a="mock">Take another mock test</button>` + (lastMissed.length ? `<button class="btn" type="button" data-a="retry">Practice the ${lastMissed.length} you missed</button>` : '') + `<button class="btn lnk" type="button" data-a="home">Back to topics</button>`;
+  $('#rList').innerHTML = gradedItems(done, true);
+  if (!$('#exam').hidden) show('results');
+}
+
+// ---------- guide page
+const SLOTS = [[[10, "addition", 15, "multiplication (6), multiply, then add (3)"], [20, "multiplication", 16, "multiply, then add (4), addition (3)"], [30, "multiply, then add", 12, "multiplication (12)"], [40, "multiplication", 12, "division (6), percent (6)"], [50, "power", 9, "multiplication (6), addition (4)"], [60, "unit conversion", 17, "multiplication (4), square root (3)"], [70, "power", 12, "multiply, then add (6), square root (6)"], [80, "multiplication", 12, "square root (6), power (3)"]], [[10, "multiply, then add", 9, "addition (9), division (6)"], [20, "multiply, then add", 12, "multiplication (9), percent (3)"], [30, "multiply, then add", 11, "power (9), multiplication (4)"], [40, "square root", 12, "multiply, then add (3), division (3)"], [50, "percent", 6, "multiplication (6), power (6)"], [60, "power", 10, "division (5), multiplication (5)"], [70, "unit conversion", 9, "power (8), division (6)"], [80, "multiplication", 11, "unit conversion (9), square root (3)"]]];
+let guideDone = -1;
+function renderGuide() {
+  if (guideDone === filt.d) return; guideDone = filt.d;
+  document.querySelectorAll('.gdiv').forEach(e => e.textContent = DIVS[filt.d].toLowerCase());
+  $('#tricksAll').innerHTML = [...TOPICS.map((_, i) => i), 'est'].filter(t => TRICK[t]).map(t => `<details class="how"><summary>${esc(lessonName(t))}</summary>${lessonHTML(TRICK[t])}</details>`).join('');
+  const rows = TOPICS.map((t, i) => {
+    const ps = BANK.filter(p => divOf(p) === filt.d && hasT(p, i)), q = [0, 0, 0, 0];
+    for (const p of ps) q[Math.min(3, Math.floor((p.n - 1) / 20))]++;
+    return {t, i, q: q.map(c => c / 24), mean: ps.length ? ps.reduce((s, p) => s + p.n, 0) / ps.length : 99};
+  }).filter(r => r.mean < 99).sort((a, b) => a.mean - b.mean);
+  const max = Math.max(...rows.flatMap(r => r.q));
+  $('#heat').innerHTML = '<thead><tr><th>Topic</th><th>1–20</th><th>21–40</th><th>41–60</th><th>61–80</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td><button class="tbtn" type="button" data-t="${r.i}">${esc(r.t)}</button></td>${r.q.map(v => v < 0.05 ? '<td class="h"></td>' : `<td class="h" style="background:color-mix(in srgb, var(--yel) ${Math.round(100 * Math.sqrt(v / max))}%, var(--bg))${v / max > .45 ? ';color:#141518' : ''}">${v.toFixed(1)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('#slots').innerHTML = '<thead><tr><th>Problem</th><th>Most often</th><th class="n">Tests</th><th>Next most common</th></tr></thead><tbody>' +
+    SLOTS[filt.d].map(([n, k, c, o]) => `<tr><td class="n">*(${n})</td><td>${esc(k[0].toUpperCase() + k.slice(1))}</td><td class="n">${c} of 24</td><td>${esc(o)}</td></tr>`).join('') + '</tbody>';
+}
+$('#heat').addEventListener('click', e => { const b = e.target.closest('.tbtn'); if (!b) return; history.replaceState(null, '', location.pathname + location.search); route(); start('t', +b.dataset.t); });
+function calc() {
+  const L = Math.max(0, Math.min(80, Math.round(+$('#cLast').value || 0))), R = Math.max(0, Math.min(L, Math.round(+$('#cRight').value || 0)));
+  $('#cOut').textContent = 5 * R - 4 * (L - R);
+  $('#cWork').textContent = `5 × ${R} right − 4 × ${L - R} wrong or skipped`;
+}
+$('#cLast').addEventListener('input', calc); $('#cRight').addEventListener('input', calc); calc();
+function route() {
+  const g = location.hash === '#test-guide' || location.hash === '#shortcuts';
+  $('#navGuide').toggleAttribute('aria-current', false); $('#navPractice').toggleAttribute('aria-current', false);
+  (g ? $('#navGuide') : $('#navPractice')).setAttribute('aria-current', 'page');
+  if (g) { clearInterval(timer); renderGuide(); show('guide'); if (location.hash === '#shortcuts') $('#shortcuts').scrollIntoView(); return; }
+  if (M && !M.done) { show('exam'); xTick(); return; }
+  if (M && M.done) { show('results'); return; }
+  if (S && S.done) show('results');
+  else if (S) { show('practice'); if (!S.graded) ask(); }
+  else if (B) { show('browse'); renderBrowse(); }
+  else { renderHome(); show('home'); }
+}
+window.addEventListener('hashchange', route);
+$('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (!(M && !M.done)) { clearInterval(timer); S = null; M = null; } route(); });
+
+// ---------- load
+window.NS = {grade, val, norm};
+fetch('bank.json?v=4ef7841710').then(r => r.json()).then(data => {
+  BANK = data; for (const p of data) BYID[p.id] = p;
+  $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
+}).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
+try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+// ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
+let PLAN_LABEL = null, planTok = null;
+record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);
+renderHome = (f => function () { const r = f.apply(this, arguments); try { if (window.UILPlan) UILPlan.draw(window.UIL_PAGE); } catch (e) {} return r; })(renderHome);
+window.UIL_PAGE = {
+  key: 'pns', noun: ['problem', 'problems'],
+  store: () => store, save: () => save(),
+  ready: () => { for (const id in BYID) return true; return false; },
+  has: id => !!BYID[id],
+  topics: () => TOPICS.map((_, topic) => { try { return String(TOPICS[topic]); } catch (e) { return ''; } }),
+  count: topic => { const pool = BANK.filter(passes); return pool.filter(p => hasT(p, topic)).length; },
+  review: (ids, label) => { if (!ids.length) return; PLAN_LABEL = label || 'Today’s review'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
+  topic: i => start('t', i),
+  mixed: () => start('mixed'),
+  mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
+    for (const [id, v] of [['#mYear', y], ['#mLevel', l]]) { const e = document.querySelector(id); if (e) { e.value = String(v); e.dispatchEvent(new Event('change', {bubbles: true})); } } } catch (e) {} },
+  mockName: () => { const b = document.querySelector('#specials .sp.mock b'); return b ? b.textContent : ''; },
+  mock: () => { const b = document.querySelector('#specials .sp.mock'); if (b && !b.disabled) b.click(); },
+};
+function planMockScore(key) { const t = (document.querySelector('#rScore') || {}).textContent || '', v = parseInt(t.replace(/−/g, '-').replace(/[^0-9-]/g, ''), 10);
+  if (!isFinite(v)) return; if (!store.mk || typeof store.mk !== 'object') store.mk = {}; store.mk[key] = key in store.mk ? Math.max(store.mk[key], v) : v; save(); }
+finishMock = (f => function () { const m = M, was = !!(m && !m.done); const r = f.apply(this, arguments); try { if (was && m.done && m.key) planMockScore(m.key); } catch (e) {} return r; })(finishMock);
+function planSearchNow() {   // #q=<id>,<id>…: questions opened from /search/
+  let ids = []; try { ids = decodeURIComponent(location.hash.slice(3)).split(',').filter(id => BYID[id]); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!ids.length) return false;
+  window.UIL_PAGE.review(ids.slice(0, 60), ids.length === 1 ? 'From search' : 'Search results'); return true;
+}
+function planReviewNow() {
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!window.UILPlan || !UILPlan.reviewOn()) return false;
+  const q = UILPlan.queue(store, UILPlan.day(), id => !!BYID[id]).slice(0, 20);
+  if (!q.length) return false;
+  window.UIL_PAGE.review(q); return true;
+}
+
+}
+</script>
+<script src="../knovay/uil-sync-core.js" defer></script>
+<script src="../knovay/uil-labs.js" defer></script>
+<script type="module" src="../knovay/uil-firebase.js"></script>
+<script type="module" src="../knovay/uil-sync.js"></script>
+</body>
+</html>

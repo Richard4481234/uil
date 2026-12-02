@@ -234,8 +234,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .bbar .chip .n{font-weight:400;opacity:.75}
 .blist{max-width:900px}
 .byr{font:700 22px/1.2 Tinos,serif;margin:24px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.bl{list-style:none;margin:0;padding:0}
-.bl li{border-bottom:1px solid var(--rule)}
+.blq{list-style:none;margin:0;padding:0}
+.blq li{border-bottom:1px solid var(--rule)}
 .bq{display:grid;grid-template-columns:minmax(0,1fr) 2em;gap:3px 14px;width:100%;border:0;background:none;padding:10px 4px;text-align:left;cursor:pointer;color:inherit;font:inherit}
 .bq:hover{background:var(--tint)}
 .bq:hover .gq{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
@@ -257,6 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .contests a:hover{color:#fff}
 .contests a[aria-current=page]{color:#fff;border-bottom-color:#f7c600}
 .contests a.all{color:#ecebe6;margin-right:8px}
+.contests a.grp{margin-left:auto;padding-left:18px;color:#f7c600}
 .contests a.all::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 9px 0 3px}
 .contests a:focus-visible{outline:3px solid #f7c600;outline-offset:-3px}
 .contests .sh{display:none}
@@ -268,7 +269,7 @@ footer{padding-bottom:92px}
 </style>
 </head>
 <body>
-<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../number-sense/" aria-current="page">Number Sense</a><a href="../calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="../mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="../science/">Science</a><a href="../computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="../accounting/">Accounting</a><a href="../spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="../literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="../social-studies/">Social Studies</a><a href="../current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="../copy-editing/">Copy Editing</a></div></nav>
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../number-sense/" aria-current="page">Number Sense</a><a href="../calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="../mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="../science/">Science</a><a href="../computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="../accounting/">Accounting</a><a href="../spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="../literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="../social-studies/">Social Studies</a><a href="../current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="../copy-editing/">Copy Editing</a><a class="grp" href="../#grades-2-8">Grades 2–8</a></div></nav>
 <header class="band head">
   <div class="wrap">
     <div>
@@ -903,7 +904,7 @@ function renderBrowse() {
   let h = '', yr = null;
   for (let i = 0; i < lim; i++) {
     const [p, s] = shown[i];
-    if (p.y !== yr) { h += `${yr === null ? '' : '</ol>'}<h3 class="byr">${p.y}</h3><ol class="bl">`; yr = p.y; }
+    if (p.y !== yr) { h += `${yr === null ? '' : '</ol>'}<h3 class="byr">${p.y}</h3><ol class="blq">`; yr = p.y; }
     const tags = (false ? '<span class="tag">figure</span>' : '') + topsOf(p).filter(j => j !== t).map(j => `<span class="tag">${esc(TOPICS[j])}</span>`).join('');
     h += `<li><button type="button" class="bq" data-i="${i}"><span class="bt">${bLabel(p)}${tags}</span><span class="m${s === 'ok' ? ' ok' : s === 'skip' ? ' skip' : ''}" role="img" aria-label="${BSTL[s]}">${BSTM[s]}</span><span class="gq">${fmt(p.q)}</span></button></li>`;
   }

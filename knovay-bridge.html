@@ -11,7 +11,8 @@
 
   var C = [["ns-practice-v1", "Number Sense"], ["ca-practice-v1", "Calculator Applications"], ["ma-practice-v1", "Mathematics"], ["sc-practice-v1", "Science"],
            ["cs-practice-v1", "Computer Science"], ["acct-practice-v1", "Accounting"], ["sv-practice-v1", "Spelling & Vocabulary"], ["lc-practice-v1", "Literary Criticism"],
-           ["ss-practice-v1", "Social Studies"], ["cie-practice-v1", "Current Issues & Events"], ["ce-practice-v1", "Copy Editing"]];
+           ["ss-practice-v1", "Social Studies"], ["cie-practice-v1", "Current Issues & Events"], ["ce-practice-v1", "Copy Editing"],
+           ["apns-practice-v1", "Number Sense, grades 4–8"], ["apca-practice-v1", "Calculator Applications, grades 6–8"], ["apma-practice-v1", "Mathematics, grades 6–8"], ["apsc-practice-v1", "Science, grades 6–8"]];
   var KEYS = C.map(function (c) { return c[0]; }), PREFS = "uil-prefs", SV = "sv-practice-v1";
   var GOALS = [10, 20, 30, 50], RATES = [0.7, 0.85, 1];
   function obj(v) { return v && typeof v === "object" && !Array.isArray(v); }

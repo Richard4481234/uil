@@ -25,7 +25,8 @@ try { if (K && app) auth = getAuth(app); } catch (e) {}
 var state = { busy: false, last: 0, error: "", pendingPull: false, teams: {}, at: {}, notice: "" };
 // short contest keys, as the coach view uses them
 var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "acct-practice-v1": "ac",
-  "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce" };
+  "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce",
+  "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc" };
 var timer = null;
 function pending(){ return uid ? ALL.some(function(k){ return K.journal(k, uid).e.length; }) : false; }
 function schedule(){ clearTimeout(timer); timer = setTimeout(function(){ sync(null); }, 2500); render(); }
