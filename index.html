@@ -219,6 +219,9 @@ const CA = [
   {k: 'psc', path: 'aplus-science/', name: 'Science', grades: 'Grades 6–8', store: 'apsc-practice-v1', noun: 'questions', tests: 33, years: '2019–2026',
    what: 'Multiple choice on the grade 6, 7 and 8 science standards, plus a few high-school questions. No calculator.',
    facts: [['Questions', '50'], ['Time', '45 min'], ['Scoring', '+5 / −2']]},
+  {k: 'pss', path: 'aplus-social-studies/', name: 'Social Studies', grades: 'Grades 5–6 and 7–8', store: 'apss-practice-v1', noun: 'questions', tests: 48, years: '2019–2026',
+   what: 'Texas, U.S. and world history, government, geography and economics from a yearly outline. This year: the Civil War and Reconstruction.',
+   facts: [['Questions', '40'], ['Time', '30 min'], ['Scoring', '+3 / −2']]},
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0;
