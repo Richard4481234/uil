@@ -429,7 +429,7 @@ footer{padding-bottom:92px}
 
     <section id="shortcuts">
       <h2>Shortcuts for every topic</h2>
-      <p>The tricks that save the most time on this test, each with an example. In practice, after you check a problem, its topic’s shortcuts appear under the answer.</p>
+      <p>The tricks that save the most time on this test, each with an example. In practice, after you check a problem, you get the fast way to that exact problem, checked against UIL’s key, and its topic’s shortcuts.</p>
       <div id="tricksAll"></div>
     </section>
 
@@ -1193,7 +1193,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 // ---------- load
 window.NS = {grade, val, norm};
-fetch('bank.json?v=bd2619627a').then(r => r.json()).then(data => {
+fetch('bank.json?v=5113e0b526').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p;
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
 }).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
