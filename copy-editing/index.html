@@ -1466,7 +1466,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.CEQ = {byId: id => BYID[id], p1: () => P1, p2: () => P2, p3: () => P3, start, mock: () => M, sess: () => S, finishMock, openBrief, grade: (id, t) => { const p = BYID[id]; return p2Eval(p, t); }};
 // ---------- load
-fetch('bank.json').then(r => r.json()).then(data => {
+fetch('bank.json?v=2b83ce4faf').then(r => r.json()).then(data => {
   P1 = data.p1; P2 = data.p2; P3 = data.p3;
   for (const p of P1.concat(P2)) BYID[p.id] = p;
   for (const q of P3) P3BY[q.id] = q;
