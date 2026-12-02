@@ -161,7 +161,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":2050,"ss":1575,"ci":1200,"ce":580};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -212,7 +212,7 @@ function render() {
       <h2 id="h-${c.k}"><a href="${c.path}">${c.name}</a></h2>
       <p class="what">${c.what}</p>
       <dl class="facts">${c.facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-      <p class="bank">${COUNTS[c.k].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, 2021–2026</p>
+      <p class="bank">${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, 2021–2026${Array.isArray(COUNTS[c.k]) ? `, plus ${COUNTS[c.k][1].toLocaleString()} for 2026–27 practice` : ''}</p>
       <p class="mine">${mine}</p>
       <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">Mock test</a><a class="btn lnk" href="${c.path}#test-guide">How the test works</a></div>
     </article>`;
