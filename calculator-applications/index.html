@@ -861,7 +861,13 @@ function grade1(input, p) {
   if (p.f === 0) {
     // the value is right but written with the wrong number of digits
     const k = U.sigMax < 3 ? U.sigMax : U.sigMin;
-    if (k !== 3) { const lastU = U.E + (U.D.length - k); const coarse = Math.max(lastU, K.E); if (within(roundTo(U, coarse), roundTo(K, coarse), 1, coarse)) return {ok: false, why: '3sd', k}; }
+    if (k !== 3) {
+      const lastU = U.E + (U.D.length - k);
+      if (lastU > K.E) {                       // fewer digits: the key, rounded to the answer's last digit, must be exactly the answer (and not 0)
+        const r = roundTo(K, lastU);
+        if (r.M !== 0n && roundTo(U, lastU).M === r.M) return {ok: false, why: '3sd', k};
+      } else if (within(roundTo(U, K.E), K, 1, K.E)) return {ok: false, why: '3sd', k};     // more digits: right to the key's last digit
+    }
     return {ok: false, why: null};
   }
   // SD problem: right value, wrong number of significant digits -> SD error (+3 instead of +5)

@@ -5,13 +5,13 @@
 <script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A+ Calculator Applications Practice | UIL Practice | Knovay</title>
-<meta name="description" content="Practice for UIL A+ Calculator Applications, grades 6–8: 1,920 problems from the 2019–2026 tests, graded by the contest’s answer rules, with worked parts, 30-minute mock tests and the contest rules.">
+<meta name="description" content="Practice for UIL A+ Calculator Applications, grades 6–8: 1,920 problems from the 2019–2026 tests, graded by the contest’s answer rules, with a worked solution for every one, 30-minute mock tests and the contest rules.">
 <link rel="canonical" href="https://uil.knovay.com/aplus-calculator-applications/">
 <meta name="theme-color" content="#f7c600">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knovay">
 <meta property="og:title" content="A+ Calculator Applications Practice: UIL Practice by Knovay">
-<meta property="og:description" content="Practice for UIL A+ Calculator Applications, grades 6–8: 1,920 problems from the 2019–2026 tests, graded by the contest’s answer rules, with worked parts, 30-minute mock tests and the contest rules.">
+<meta property="og:description" content="Practice for UIL A+ Calculator Applications, grades 6–8: 1,920 problems from the 2019–2026 tests, graded by the contest’s answer rules, with a worked solution for every one, 30-minute mock tests and the contest rules.">
 <meta property="og:url" content="https://uil.knovay.com/aplus-calculator-applications/">
 <meta property="og:image" content="https://uil.knovay.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -856,7 +856,13 @@ function grade1(input, p) {
   if (p.f === 0) {
     // the value is right but written with the wrong number of digits
     const k = U.sigMax < 3 ? U.sigMax : U.sigMin;
-    if (k !== 3) { const lastU = U.E + (U.D.length - k); const coarse = Math.max(lastU, K.E); if (within(roundTo(U, coarse), roundTo(K, coarse), 1, coarse)) return {ok: false, why: '3sd', k}; }
+    if (k !== 3) {
+      const lastU = U.E + (U.D.length - k);
+      if (lastU > K.E) {                       // fewer digits: the key, rounded to the answer's last digit, must be exactly the answer (and not 0)
+        const r = roundTo(K, lastU);
+        if (r.M !== 0n && roundTo(U, lastU).M === r.M) return {ok: false, why: '3sd', k};
+      } else if (within(roundTo(U, K.E), K, 1, K.E)) return {ok: false, why: '3sd', k};     // more digits: right to the key's last digit
+    }
     return {ok: false, why: null};
   }
   // SD problem: right value, wrong number of significant digits -> SD error (+3 instead of +5)
@@ -1452,7 +1458,7 @@ window.addEventListener('hashchange', route);
 $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (!(M && !M.done)) { clearInterval(timer); S = null; M = null; } route(); });
 
 // ---------- load
-fetch('bank.json?v=4160f71cdc').then(r => r.json()).then(data => {
+fetch('bank.json?v=30e06c0003').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p;
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
 }).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
