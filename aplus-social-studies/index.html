@@ -814,7 +814,7 @@ const BLOCKS = [[1, 10], [11, 20], [21, 30], [31, 40]];
 const TOPICS = ["Founding documents & government", "Rights, citizenship & civic life", "Texas history", "U.S. history", "World history & ancient civilizations", "Geography, regions & resources", "Economics", "People, culture & society", "Leaders & officials", "Civil War & Reconstruction"];
 const WHAT = ["The Declaration, the Constitution and Bill of Rights, branches and principles of government, the Texas constitution", "Rights and duties of citizens, voting, civic participation", "Texas people, places and events from the Spanish missions to today", "U.S. people and events from the colonies to World War II and later", "Ancient civilizations, Europe and the wider world", "Maps, regions, landforms, climate and natural resources", "Supply and demand, trade, industry, factors of production, economic systems", "Culture, religion, immigration, symbols and celebrations", "Current state and national leaders", "Causes, battles and leaders of the Civil War, slavery, Reconstruction and its amendments (the 2026–27 focus)"];
 const ORDER = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8];
-const L = 'ABCD';
+const L = 'ABCDE';
 const PACE = 45 * 1000;
 let BANK = [], BYID = {}, BYKEY = {};
 // A problem can belong to several topics: t is its main topic, x its other topics.
@@ -868,7 +868,7 @@ const keyText = p => [p.k, ...(p.ka || [])].map(j => `(${L[j]}) ${render(p.o[j])
 function howHTML(p, ok) {
   if (!p.w) return '';
   const n = p.w.length - 1;
-  return `<details class="how"${ok ? '' : ' open'}><summary>${ok ? 'Check your work' : 'How to work it'}: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
+  return `<details class="how"${ok ? '' : ' open'}><summary>Why: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
     ? `<li class="ans mtext">${l.includes('UIL’s key') ? render(l) : 'Answer: ' + keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
 }
 
