@@ -667,8 +667,8 @@ function render(s, inl) {
         i = j + 1; continue;
       }
     }
-    // one-letter subscripts written x_o
-    if (ch === '_' && /[A-Za-z0-9]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
+    // one-letter subscripts written x_o, or σ_x
+    if (ch === '_' && /[A-Za-z0-9α-ωΑ-Ω]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
       h += `<sub>${esc(s[i + 1])}</sub>`; i += 2; continue;
     }
     // answer blanks
@@ -1284,7 +1284,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
-fetch('bank.json?v=fffeec2819').then(r => r.json()).then(data => {
+fetch('bank.json?v=f24821d16f').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
