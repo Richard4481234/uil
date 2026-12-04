@@ -5,13 +5,13 @@
 <script>/*kv-look*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],z=+v[1],h=document.documentElement;if(t==="light"||t==="dark")h.setAttribute("data-theme",t);if(z>100&&z<=150){h.style.zoom=z/100;h.style.setProperty("--kvz",z/100);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A+ Dictionary Skills Practice | UIL Practice | Knovay</title>
-<meta name="description" content="Practice for UIL A+ Dictionary Skills, grades 5–6 and 7–8: 2,160 questions from the 2017–18 through 2025–26 tests, the eight-word matching sets included, with 20-minute mock tests, printable tests and the contest rules.">
+<meta name="description" content="Practice for UIL A+ Dictionary Skills, grades 5–6 and 7–8: 2,160 questions from the 2017–18 through 2025–26 tests, the eight-word matching sets included, with a short explanation of every answer, 20-minute mock tests, printable tests and the contest rules.">
 <link rel="canonical" href="https://uil.knovay.com/aplus-dictionary-skills/">
 <meta name="theme-color" content="#f7c600">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knovay">
 <meta property="og:title" content="A+ Dictionary Skills Practice: UIL Practice by Knovay">
-<meta property="og:description" content="Practice for UIL A+ Dictionary Skills, grades 5–6 and 7–8: 2,160 questions from the 2017–18 through 2025–26 tests, the eight-word matching sets included, with 20-minute mock tests, printable tests and the contest rules.">
+<meta property="og:description" content="Practice for UIL A+ Dictionary Skills, grades 5–6 and 7–8: 2,160 questions from the 2017–18 through 2025–26 tests, the eight-word matching sets included, with a short explanation of every answer, 20-minute mock tests, printable tests and the contest rules.">
 <meta property="og:url" content="https://uil.knovay.com/aplus-dictionary-skills/">
 <meta property="og:image" content="https://uil.knovay.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -327,7 +327,7 @@ footer{padding-bottom:92px}
   <div class="wrap">
     <div>
       <h1>Dictionary Skills Practice, grades 5–8</h1>
-      <p>2,160 questions from UIL’s A+ Dictionary Skills tests for grades 5–6 and 7–8, 2017–18 through 2025–26. Practice by topic or sit a timed 20-minute mock test, with your dictionary beside you.</p>
+      <p>2,160 questions from UIL’s A+ Dictionary Skills tests for grades 5–6 and 7–8, 2017–18 through 2025–26, with a short explanation of every answer and the entry to look it up under. Practice by topic or sit a timed 20-minute mock test, with your dictionary beside you.</p>
       <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
     </div>
     <table class="score" aria-label="Your totals on this device">
@@ -410,6 +410,7 @@ footer{padding-bottom:92px}
       <h2>Bring a dictionary</h2>
       <p>Contestants use their own dictionary during the test, and it may be tabbed. UIL writes the questions from <b>Merriam-Webster’s Intermediate Dictionary</b>. Other dictionaries are allowed, but the answers follow Merriam-Webster’s.</p>
       <p>The contest rewards finding an answer fast, not knowing it already. Many questions ask for a fact printed in an entry: a river’s length, an element’s atomic number, a coin’s value, a holiday’s date, a word’s origin, or Morse code. This site doesn’t show a dictionary, so keep yours open while you practice and look up what you don’t know, as you would on the test.</p>
+      <p>After each answer, “Look it up” names the entry that holds the answer, with a line or two on why it’s right. Finding that entry in your own dictionary is good practice for the next question like it.</p>
       <p>Questions 33–40 are always a matching set: eight words and eight meanings, A to H. Each meaning is used once, so every match you’re sure of narrows down the rest.</p>
     </section>
 
@@ -443,6 +444,7 @@ footer{padding-bottom:92px}
       <h2>Keys that look wrong</h2>
       <p>On 5 questions UIL’s key looks wrong against Merriam-Webster or the question itself. Where another choice is right, this site accepts it too. The reason appears after you answer.</p>
       <ul><li><b>2019–20 Grades 7–8, Test A, question 29:</b> UIL’s key says 1663, the year of Carolina’s charter. Merriam-Webster dates the split into North and South Carolina 1729, as UIL’s own key does on the 2019–20 Spring test, so 1729 counts too.</li><li><b>2022–23 Grades 5–6, Test B, question 3:</b> UIL’s key says abdomen, but the thorax is the chest, the part of the body between the neck and the abdomen; none of the choices is quite right.</li><li><b>2024–25 Grades 5–6, Test C, question 18:</b> UIL’s key says Song of Songs, but Susanna (part of Daniel in that canon) and Haggai are Old Testament books of the Roman Catholic canon too; only Philemon is not, so any of the three counts.</li><li><b>2025–26 Grades 7–8, Test B, question 15:</b> UIL’s key says terror. Merriam-Webster defines aghast as struck with terror, amazement or horror, so surprise counts too.</li><li><b>2025–26 Grades 7–8, Test C, question 2:</b> UIL’s key says K, but in semaphore K is also zero; J is the letter with no number, so it counts too.</li></ul>
+      <p>On 13 more questions UIL’s key is right but a second choice is right as well, as when a question asks for a palindrome and offers both 2882 and 5555. Both count here, and the explanation after you answer says why.</p>
     </section>
 
     <section>
@@ -871,7 +873,7 @@ const keyText = p => [p.k, ...(p.ka || [])].map(j => `(${L[j]}) ${render(p.o[j])
 function howHTML(p, ok) {
   if (!p.w) return '';
   const n = p.w.length - 1;
-  return `<details class="how"${ok ? '' : ' open'}><summary>Why: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
+  return `<details class="how"${ok ? '' : ' open'}><summary>Look it up: ${esc(p.wm)}</summary><ol>${p.w.map((l, i) => i === n
     ? `<li class="ans mtext">${l.includes('UIL’s key') ? render(l) : 'Answer: ' + keyText(p)}</li>` : `<li class="mtext">${render(l)}</li>`).join('')}</ol></details>`;
 }
 
@@ -1300,7 +1302,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
-fetch('bank.json?v=f71938cd37').then(r => r.json()).then(data => {
+fetch('bank.json?v=7512c5392e').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
