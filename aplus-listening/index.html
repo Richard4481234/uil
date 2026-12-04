@@ -1104,7 +1104,7 @@ const speakable = t => t.replace(/\s*\((?:[A-Za-z’']+\s*[-–]\s*)+[A-Za-z’'
 const SPEECH = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
 let VOICES = [];
 const RD = {ps: null, i: 0, playing: false, t0: 0, acc: 0, tok: 0, est: 2.9, wait: 0, dog: 0, slow: 1, voice: '', human: !SPEECH, done: false, onEnd: null, tick: 0};
-try { const v = JSON.parse(localStorage.getItem('apls-voice') || '{}'); RD.voice = v.voice || ''; RD.slow = +v.slow || 1; if (v.voice === 'human') RD.human = true; } catch (e) {}
+try { const v = JSON.parse(localStorage.getItem('apls-voice') || '{}'); RD.voice = v.voice || ''; RD.slow = +v.slow || 1; RD.wantHuman = v.voice === 'human'; if (RD.wantHuman) RD.human = true; } catch (e) {}
 function loadVoices() {
   if (!SPEECH) { VOICES = []; return fillVoices(); }
   const all = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
@@ -1115,8 +1115,11 @@ function loadVoices() {
 function fillVoices() {
   const sel = $('#lVoice'); if (!sel) return;
   sel.innerHTML = VOICES.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name.replace(/^(Microsoft|Google) /, ''))} (${esc(v.lang)})</option>`).join('') + '<option value="human">No voice: someone reads it</option>';
+  // Chrome lists its voices a moment after the page loads: an empty first list means "someone reads it" only until they arrive
+  const was = RD.human;
+  if (!RD.started) RD.human = !!RD.wantHuman || !VOICES.length;
   sel.value = RD.human ? 'human' : VOICES.some(v => v.voiceURI === RD.voice) ? RD.voice : (VOICES[0] ? VOICES[0].voiceURI : 'human');
-  if (!VOICES.length) RD.human = true;
+  if (RD.human !== was) rdMode();
 }
 if (SPEECH) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 const rdNow = () => (RD.acc + (RD.playing ? performance.now() - RD.t0 : 0)) / 1000;
@@ -1217,11 +1220,15 @@ function lButtons() {
 }
 $('#lPlay').addEventListener('click', () => { if (RD.playing) rdPause(); else rdPlay(); lButtons(); lTick(); });
 $('#lVoice').addEventListener('change', e => {
-  const v = e.target.value; RD.human = v === 'human'; if (!RD.human) RD.voice = v;
+  const v = e.target.value; RD.human = RD.wantHuman = v === 'human'; if (!RD.human) RD.voice = v;
   try { localStorage.setItem('apls-voice', JSON.stringify({voice: RD.human ? 'human' : RD.voice, slow: RD.slow})); } catch (x) {}
-  if (LS) { $('#lCard').classList.toggle('reader', RD.human); $('#lTextBox').hidden = LS.mode === 'mock' && !RD.human; if (RD.human) $('#lTextBox').open = true;
-    $('#lMsg').textContent = RD.human ? 'Someone reads the script aloud, keeping to the minute marks. Start the clock as the reading begins.' : 'Press play and take notes as you listen.'; }
+  rdMode();
 });
+function rdMode() {   // the open reading follows the reader: the script shows for someone reading it aloud
+  try { if (!LS) return; } catch (e) { return; }   // the first voice list can come before LS exists
+  $('#lCard').classList.toggle('reader', RD.human); $('#lTextBox').hidden = LS.mode === 'mock' && !RD.human; $('#lTextBox').open = RD.human;
+  $('#lMsg').textContent = RD.human ? 'Someone reads the script aloud, keeping to the minute marks. Start the clock as the reading begins.' : 'Press play and take notes as you listen.';
+}
 $('#lPace').addEventListener('change', e => { RD.slow = +e.target.value || 1; try { localStorage.setItem('apls-voice', JSON.stringify({voice: RD.human ? 'human' : RD.voice, slow: RD.slow})); } catch (x) {} if (LS) $('#lLen').textContent = mmss2(LS.ps.len * RD.slow); });
 $('#lActs').addEventListener('click', e => {
   const a = e.target.closest('[data-a]')?.dataset.a; if (!a || !LS) return;
