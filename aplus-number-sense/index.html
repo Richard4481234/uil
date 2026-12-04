@@ -455,7 +455,7 @@ footer{padding-bottom:92px}
         <label for="mLevel">Test<select id="mLevel"></select></label>
       </div>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 10-minute clock</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 10-minute clock</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1089,7 +1089,7 @@ function openMock() {
 }
 $('#gMock').addEventListener('click', openMock);
 $('#mBack').addEventListener('click', () => { M = null; route(); });
-$('#mStart').addEventListener('click', () => {
+function mockPick() {   // the questions of a mock test: the Start button and Print this test both use it
   let list, label;
   if (mSrc === 'real') {
     const y = +$('#mYear').value, l = +$('#mLevel').value;
@@ -1098,6 +1098,10 @@ $('#mStart').addEventListener('click', () => {
     list = []; for (let n = 1; n <= 80; n++) { const c = BANK.filter(p => p.n === n && divOf(p) === filt.d); list.push(c[Math.floor(Math.random() * c.length)]); }
     label = `Mixed mock test, ${DIVS[filt.d].toLowerCase()}`;
   }
+  return {list, label};
+}
+$('#mStart').addEventListener('click', () => {
+  const {list, label} = mockPick();
   M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, res: [], start: Date.now(), deadline: Date.now() + MOCK_MS};
   show('exam'); xRender();
   clearInterval(xTimer); xTimer = setInterval(xTick, 250); xTick();
@@ -1234,8 +1238,31 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL A+ Number Sense',
+  rules: '80 problems, 10 minutes. Work each problem mentally and write only the answer in its blank; no scratch work or erasing. Starred problems need an estimate within 5% of the exact answer. Scoring: +5 for each right answer and −4 for each wrong one, counting problems skipped before the last one attempted as wrong.',
+  keyRules: 'Score = 5 × right − 4 × (wrong or skipped through the last problem attempted). An estimate (*) is right if it is within 5% of the exact answer; the key shows that range.' || null,
+  score: ['Last attempted', 'Wrong or skipped', 'Score'],
+  dedupe: '',
+  pick() {
+    const {list, label} = mockPick();
+    const items = list.map(p => { const star = p.n % 10 === 0 ? '*' : '';
+      return {num: `${star}${p.n}`, html: `<p class="prob prq"><span class="pn">${star}(${p.n})</span> ${fmt(p.q.includes('___') ? p.q : p.q + ' ___')}</p>`,
+        sheet: {t: 'blank'}, key: fmt(p.a), src: PR_SRC(p, '#' + p.n)}; });
+    return {label, mixed: mSrc !== 'real', sheet: false, count: `${items.length} problems`,
+      sheetNote: 'On the real test, answers go in the blanks on the test itself. Use this sheet only if you print the test for reuse.',
+      sections: [{items, cols: 2}]};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>

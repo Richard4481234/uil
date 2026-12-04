@@ -650,7 +650,7 @@ footer{padding-bottom:92px}
         <label for="mLevel">Contest<select id="mLevel"></select></label>
       </div>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 60-minute clock</button><button class="btn" type="button" id="mRand">A test I haven’t taken</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 60-minute clock</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn" type="button" id="mRand">A test I haven’t taken</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1409,8 +1409,34 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL Accounting',
+  rules: '80 questions, 60 minutes. Four-function calculator and scratch paper allowed. Write each answer on the answer sheet. Scoring: +5 for each right answer; wrong answers and blanks score 0.',
+  keyRules: 'Score = 5 × right. Wrong answers and blanks score 0.' || null,
+  score: ['Right', 'Score'],
+  pick() {
+    const tk = `${$('#mYear').value % 100}${LV[+$('#mLevel').value]}`, gs = TESTS[tk]; if (!gs) return null;
+    const qs = gs.flatMap(g => GQ[g.id]).sort((a, b) => a.n - b.n);
+    const num = q => `${q.s ? '*'.repeat(q.s) : ''}${q.n}`;
+    const groups = gs.map(g => { const gq = GQ[g.id];
+      const pg = (i, f, w, h) => `<img class="kvp-pg" src="img/${f}.png" width="${w}" height="${h}" alt="Group ${g.gn} as printed${i ? ', continued' : ''}">`;
+      return {num: `Group ${g.gn}`, long: true, html: g.im.map(([f, w, h], i) => i === 0
+        ? `<div class="kvp-keep"><h4 class="kvp-g">Group ${g.gn}: question${gq.length > 1 ? `s ${gq[0].n}–${gq[gq.length - 1].n}` : ` ${gq[0].n}`}</h4>${pg(i, f, w, h)}</div>`
+        : (g.nt && i === g.im.length - g.nt ? '<p class="kvp-note">The table this group uses, printed elsewhere in the test:</p>' : '') + pg(i, f, w, h)).join('')}; });
+    const items = qs.map(q => ({num: num(q), sheet: {t: 'blank'}, key: `${keyHTML(q)}<small>${esc(q.q)}</small>`}));
+    return {label: `${gs[0].y} ${LEVELS[gs[0].l]} test`, mixed: false, count: `${qs.length} questions in ${gs.length} groups`,
+      sheetNote: 'Starred (*) questions earn bonus points when right, as on UIL’s answer sheet.', sections: [{items: groups, sheetItems: items, keyItems: items}]};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>

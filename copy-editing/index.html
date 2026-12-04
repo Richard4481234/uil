@@ -607,7 +607,7 @@ footer{padding-bottom:92px}
         <label for="mLevel">Contest<select id="mLevel"></select></label>
       </div>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 15-minute clock</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 15-minute clock</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1508,8 +1508,36 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL Copy Editing',
+  rules: 'Three parts, 15 minutes. Part 1: circle the correct form (1 point each). Part 2: correct four, and only four, errors in each sentence. Part 3: edit the news brief; it breaks ties, and leaving it blank disqualifies a paper in a tie.',
+  keyRules: '' || null,
+  score: ['Part 1', 'Part 2', 'Total'],
+  drop: '.sr',
+  pick() {
+    const y = +$('#mYear').value, l = +$('#mLevel').value, t = TESTS[`${y}-${l}`];
+    const p1 = P1.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n), p2 = P2.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n);
+    const q = P3.find(q => q.y === y && q.l === l);
+    const s1 = {title: 'Part 1: circle the correct response · 1 point each', items: p1.map(p => ({num: String(p.n), html: p1HTML(p, {num: true}), key: p.k.map(j => p.c[j]).join(' <i>or</i> ')}))};
+    const s2 = {title: `Part 2: correct four, and only four, errors in each sentence · ${t ? t.p2 : 2} points each`, note: 'Mark your corrections on the sentence. Judges count only the first four.',
+      items: p2.map(p => ({num: String(p.n), html: `<p class="sent mtext kvp-edit"><span class="pn qn">${p.n}.</span> ${esc(p.o)}</p>`, wide: true,
+        key: `${esc(p.c)}<small>${(p.u || []).map(u => esc(u.lab)).join(' · ')}</small>`}))};
+    let tail = '';
+    if (q) tail = `<h3>Part 3: edit the news brief</h3><p class="kvp-note">Make the wording clear, cut wordiness, and fix AP style, grammar, spelling and punctuation. Don’t rewrite it. Note anything that needs clarification or more reporting.${q.d ? ` You are editing for ${esc(q.d)}.` : ''}</p>` +
+      (q.b ? q.b.map(x => `<p class="kvp-edit">${esc(x)}</p>`).join('') : `<p class="kvp-write">This brief was adapted by UIL from a published news story that is still in copyright, so it isn’t reprinted here. ${t && t.pub ? `Print it from page ${q.pg} of UIL’s test, ${esc(q.pf)}, at uiltexas.org.` : 'This test isn’t posted on UIL’s website.'}</p>`);
+    return {label: `${y} ${LEVELS[l]} test`, mixed: false, noSheet: true, tailBreak: false, count: `${p1.length + p2.length} sentences${q ? ' and the brief' : ''}`, sections: [s1, s2].filter(s => s.items.length), tail,
+      keyTail: q ? `<h3>Part 3: the brief</h3>${editsHTML(q)}` : ''};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>

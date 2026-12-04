@@ -479,7 +479,7 @@ footer{padding-bottom:92px}
         <label for="mLevel">Test<select id="mLevel"></select></label>
       </div>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 30-minute clock</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 30-minute clock</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1170,12 +1170,16 @@ function mixedTest() {
   }
   return list;
 }
-$('#mStart').addEventListener('click', () => {
+function mockPick() {   // the questions of a mock test: the Start button and Print this test both use it
   let list, label;
   if (mSrc === 'real') {
     const y = +$('#mYear').value, l = +$('#mLevel').value;
     list = BANK.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n); label = `${y} ${LEVELS[l]} test`;
   } else { list = mixedTest(); label = 'Mixed mock test'; }
+  return {list, label};
+}
+$('#mStart').addEventListener('click', () => {
+  const {list, label} = mockPick();
   M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, ans: list.map(() => -1), flag: list.map(() => false), start: Date.now(), deadline: Date.now() + MOCK_MS};
   for (const p of list) for (const f of p.f || []) { const im = new Image(); im.src = `fig/${f.includes(".") ? f : f + ".png"}`; }
   show('exam'); xRender(); xSheet();
@@ -1334,8 +1338,30 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL A+ Social Studies',
+  rules: '40 questions, 30 minutes. Mark each answer on the answer sheet. Scoring: +3 right, −2 wrong, 0 blank.',
+  keyRules: 'Score = 3 × right − 2 × wrong. Blanks score 0.' || null,
+  score: ['Right', 'Wrong', 'Score'],
+  dedupe: '.setup, .data, .figs',
+  drop: '.fig figcaption',
+  pick() {
+    const {list, label} = mockPick();
+    const items = list.map(p => { const ka = PR_KA(p, L);
+      const kt = p.tf ? `${p.o[p.k]}${ka.length ? ` (UIL’s key) or ${p.o[p.ka[0]]}` : ''}` : keyText(p) + (ka.length && !/ or \(/.test(keyText(p)) ? ` or (${ka.join(') or (')})` : '');
+      return {num: String(p.n), html: probHTML(p, true), sheet: p.tf ? {t: 'tf'} : {t: 'mc', l: L.slice(0, p.o.length)}, key: kt, src: PR_SRC(p, '#' + p.n)}; });
+    return {label, mixed: mSrc !== 'real', count: `${items.length} questions`, sections: [{items}]};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>

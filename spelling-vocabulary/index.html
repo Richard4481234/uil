@@ -556,7 +556,7 @@ footer{padding-bottom:92px}
       <div class="chips" id="mPace" style="margin-top:14px"></div>
       <label class="chk"><input type="checkbox" id="mTie" checked> Include the Part III tiebreaker</label>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start Part I</button><button class="btn" type="button" id="mRand">A test I haven’t taken</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start Part I</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn" type="button" id="mRand">A test I haven’t taken</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1316,8 +1316,36 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL Spelling & Vocabulary',
+  rules: 'Part I: 15 proofreading sets and 15 vocabulary questions, 15 minutes. Part II: 70 words, each read aloud with its definition, written on the answer sheet. Part III: 20 tiebreaker words. The score is Part I plus Part II, out of 100; Part III only breaks ties.',
+  keyRules: '' || null,
+  score: ['Part I', 'Part II', 'Total', 'Tiebreaker'],
+  pick() {
+    const tk = `${$('#mYear').value % 100}${LV[+$('#mLevel').value]}`, qs = TEST[tk]; if (!qs) return null;
+    const by = k => qs.filter(q => kindOf(q) === k).sort((a, b) => a.n - b.n);
+    const p1 = [...by('p'), ...by('v')].sort((a, b) => a.n - b.n), w = by('w'), t = by('t');
+    const pHTML = q => `<p class="q mtext"><span class="pn">${q.n}.</span> One entry is misspelled. Write it correctly on the answer sheet.</p><ol class="kvp-ents">${q.e.map(e => `<li>${esc(e)}</li>`).join('')}</ol>`;
+    const s1 = {title: 'Part I: proofreading and vocabulary', cols: 2, items: p1.map(q => kindOf(q) === 'p'
+      ? {num: String(q.n), html: pHTML(q), sheet: {t: 'blank', w: 1}, key: `${keyHTML(q)}<small>Entry ${q.m + 1}, ${esc(q.e[q.m])}, is misspelled.</small>`}
+      : {num: String(q.n), html: probHTML(q, 'kvp'), sheet: {t: 'mc', l: LET.slice(0, q.o.length)}, key: keyHTML(q)})};
+    const s2 = {title: 'Part II: spelling', noTest: true, items: w.map(q => ({num: String(q.n), sheet: {t: 'blank'}, key: keyHTML(q)}))};
+    const s3 = {title: 'Part III: tiebreaker words', noTest: true, items: t.map(q => ({num: String(q.n), sheet: {t: 'blank'}, key: keyHTML(q)}))};
+    const words = (h, list) => list.length ? `<h3>${h}</h3><ol class="kvp-words">${list.map(q => `<li value="${q.n}"><b>${esc(q.w)}</b>${q.a ? ` (or ${q.a.map(esc).join(', ')})` : ''}: ${esc(q.d)}</li>`).join('')}</ol>` : '';
+    return {label: `${testName(qs[0])} test`, mixed: false, count: `${p1.length} questions and ${w.length + t.length} words`, sections: [s1, s2, s3].filter(s => s.items.length),
+      extras: [{id: 'reader', name: 'Word list for the reader', title: 'word list for the reader', note: 'For the person reading Parts II and III aloud: say each word, read its definition, and say the word again. Allow about 15 seconds before the next word, and give each pronunciation at most twice.',
+        html: words('Part II: 70 words', w) + words('Part III: tiebreaker words', t)}]};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>

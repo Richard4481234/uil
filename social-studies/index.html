@@ -626,7 +626,7 @@ footer{padding-bottom:92px}
         <label for="mLevel">Contest<select id="mLevel"></select></label>
       </div>
       <p class="muted" id="mNote"></p>
-      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 90-minute clock</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
+      <div class="acts"><button class="btn pri" type="button" id="mStart">Start the 90-minute clock</button><button class="btn" type="button" id="mPrint">Print this test</button><button class="btn lnk" type="button" id="mBack">Back to topics</button></div>
     </div>
   </section>
 
@@ -1300,8 +1300,36 @@ function planReviewNow() {
   window.UIL_PAGE.review(q); return true;
 }
 
+// ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
+const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
+const PR_KA = (p, letters) => (p.ka || []).filter(j => j !== p.k).map(j => letters[j]);
+document.querySelector('#mPrint').addEventListener('click', () => { if (window.UILPrint && window.UIL_PRINT) UILPrint.open(window.UIL_PRINT); });
+window.UIL_PRINT = {
+  contest: 'UIL Social Studies',
+  rules: '45 questions and an essay, 90 minutes. Each question is worth the points shown with it; the essay is scored out of 20 by judges. A paper without an essay is disqualified.',
+  keyRules: '' || null,
+  score: ['Questions', 'Essay', 'Total'],
+  dedupe: '.ld',
+  drop: 'label, .wc, .self, .notes > p.crit:last-child',
+  pick() {
+    const y = +$('#mYear').value, l = +$('#mLevel').value;
+    const list = BANK.filter(p => p.y === y && p.l === l).sort((a, b) => a.n - b.n);
+    const e = ES.find(e => e.y === y && e.l === l);
+    const key = p => [p.k, ...(p.ka || [])].filter((j, i, a) => a.indexOf(j) === i).map(j => `${L[j]}) ${p.o[j]}`).join(' or ');
+    const sections = [...new Set(list.map(p => p.p))].map(pp => { const qs = list.filter(p => p.p === pp), p0 = qs[0];
+      return {title: `Part ${PARTR[pp]}: ${KINDN[p0.kd].toLowerCase()} · ${p0.pt} ${p0.pt === 1 ? 'point' : 'points'} each`, cols: 2,
+        items: qs.map(p => ({num: String(p.n), html: probHTML(p).replace(/^<p class="part">[^<]*<\/p>/, ''), sheet: {t: 'mc', l: L.slice(0, p.o.length)}, key: key(p)}))}; });
+    const missing = e && e.docs.some(d => !d.x);
+    const tail = e ? essayHTML(e, {ta: 'kvpE'}) + (missing ? `<p class="kvp-note">The passage not reprinted here is on page ${e.pg} of UIL’s test, ${esc(e.pf)}, at uiltexas.org.</p>` : '') : '';
+    return {label: KV(l) ? tname({y, l}) : `${y} ${LEVELS[l]} test`, mixed: false, count: `${list.length} questions${e ? ' and the essay' : ''}`, sections, tail,
+      keyTail: e ? `<h3>The essay</h3>${pointsHTML(e, 'kvpS')}` : ''};
+  },
+};
+
 }
 </script>
+<script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>
