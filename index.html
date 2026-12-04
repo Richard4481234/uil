@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -225,6 +225,9 @@ const CA = [
   {k: 'pss', path: 'aplus-social-studies/', name: 'Social Studies', grades: 'Grades 5–6 and 7–8', store: 'apss-practice-v1', noun: 'questions', tests: 48, years: '2019–2026',
    what: 'Texas, U.S. and world history, government, geography and economics from a yearly outline, with a short explanation of every answer. This year: the Civil War and Reconstruction.',
    facts: [['Questions', '40'], ['Time', '30 min'], ['Scoring', '+3 / −2']]},
+  {k: 'pds', path: 'aplus-dictionary-skills/', name: 'Dictionary Skills', grades: 'Grades 5–6 and 7–8', store: 'apds-practice-v1', noun: 'questions', tests: 54, years: '2018–2026',
+   what: 'Words and the facts a dictionary gives: meanings, origins, abbreviations, places, people, science, plants and animals, then eight words to match. Bring a dictionary.',
+   facts: [['Questions', '40'], ['Time', '20 min'], ['Scoring', '+3 / −2']]},
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0;

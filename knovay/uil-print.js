@@ -57,6 +57,10 @@
 #kvPrint .kvp-edit{line-height:2.5}
 #kvPrint .kvp-ents{display:flex;flex-wrap:wrap;gap:.2em 1.6em;margin:.3em 0 0 1.4em;padding:0}
 #kvPrint .kvp-ents li{margin-left:1.2em}
+#kvPrint .kvp-mean{list-style:upper-alpha;columns:2;column-gap:.35in;margin:.3em 0 .8em;padding-left:1.8em}
+#kvPrint .kvp-mean li{break-inside:avoid;margin-bottom:.2em}
+#kvPrint .kvp-q .kvp-mw .kvp-blank{min-width:3em;margin:0 .4em 0 0}
+#kvPrint .kvp-q:has(.kvp-mw){margin-bottom:.35em}
 #kvPrint .kvp-words{columns:2;column-gap:.35in;padding-left:2.2em;font-size:.95em}
 #kvPrint .kvp-words li{break-inside:avoid;margin-bottom:.35em}
 #kvPrint .kvp-g{margin:.2em 0 .4em;font-size:1.02em}

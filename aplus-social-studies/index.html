@@ -322,7 +322,7 @@ footer{padding-bottom:92px}
 </style>
 </head>
 <body>
-<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../aplus-number-sense/"><span class="lg">Number Sense (grades 4–8)</span><span class="sh">Number Sense</span></a><a href="../aplus-calculator-applications/"><span class="lg">Calculator Applications (grades 6–8)</span><span class="sh">Calculator</span></a><a href="../aplus-mathematics/"><span class="lg">Mathematics (grades 6–8)</span><span class="sh">Math</span></a><a href="../aplus-science/"><span class="lg">Science (grades 6–8)</span><span class="sh">Science</span></a><a href="../aplus-maps-graphs-charts/"><span class="lg">Maps, Graphs &amp; Charts (grades 5–8)</span><span class="sh">Maps & Charts</span></a><a href="../aplus-social-studies/" aria-current="page"><span class="lg">Social Studies (grades 5–8)</span><span class="sh">Social Studies</span></a><a class="grp" href="../#high-school">High school</a></div></nav>
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="../" class="all">All<span class="lg">&nbsp;contests</span></a><a href="../aplus-number-sense/"><span class="lg">Number Sense (grades 4–8)</span><span class="sh">Number Sense</span></a><a href="../aplus-calculator-applications/"><span class="lg">Calculator Applications (grades 6–8)</span><span class="sh">Calculator</span></a><a href="../aplus-mathematics/"><span class="lg">Mathematics (grades 6–8)</span><span class="sh">Math</span></a><a href="../aplus-science/"><span class="lg">Science (grades 6–8)</span><span class="sh">Science</span></a><a href="../aplus-maps-graphs-charts/"><span class="lg">Maps, Graphs &amp; Charts (grades 5–8)</span><span class="sh">Maps & Charts</span></a><a href="../aplus-social-studies/" aria-current="page"><span class="lg">Social Studies (grades 5–8)</span><span class="sh">Social Studies</span></a><a href="../aplus-dictionary-skills/"><span class="lg">Dictionary Skills (grades 5–8)</span><span class="sh">Dictionary</span></a><a class="grp" href="../#high-school">High school</a></div></nav>
 <header class="band head">
   <div class="wrap">
     <div>
@@ -1351,10 +1351,15 @@ window.UIL_PRINT = {
   dedupe: '.setup, .data, .figs',
   drop: '.fig figcaption',
   pick() {
-    const {list, label} = mockPick();
+    const {list, label} = mockPick(); let lastM = null;
     const items = list.map(p => { const ka = PR_KA(p, L);
+      // a matching set (Dictionary Skills 33–40): its eight meanings print once, then each word with a blank, as on the test
+      let html;
+      if (p.m) { html = (p.lk !== lastM ? `<div class="setup mtext"><span class="glabel">Problems ${esc(p.g || '')}</span>${render(p.s || '')}</div><ol class="kvp-mean">${p.o.map(o => `<li>${render(o)}</li>`).join('')}</ol>` : '') +
+        `<p class="q mtext kvp-mw"><span class="kvp-blank"></span> <span class="pn">${p.n}.</span> ${render(p.q)}</p>`; lastM = p.lk; }
+      else html = probHTML(p, true);
       const kt = p.tf ? `${p.o[p.k]}${ka.length ? ` (UIL’s key) or ${p.o[p.ka[0]]}` : ''}` : keyText(p) + (ka.length && !/ or \(/.test(keyText(p)) ? ` or (${ka.join(') or (')})` : '');
-      return {num: String(p.n), html: probHTML(p, true), sheet: p.tf ? {t: 'tf'} : {t: 'mc', l: L.slice(0, p.o.length)}, key: kt, src: PR_SRC(p, '#' + p.n)}; });
+      return {num: String(p.n), html, sheet: p.tf ? {t: 'tf'} : {t: 'mc', l: L.slice(0, p.o.length)}, key: kt, src: PR_SRC(p, '#' + p.n)}; });
     return {label, mixed: mSrc !== 'real', count: `${items.length} questions`, sections: [{items}]};
   },
 };
