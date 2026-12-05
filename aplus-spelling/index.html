@@ -1278,7 +1278,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.SVQ = {grade, gradeWord, byId: id => BYID[id], all: () => ALL, start, startMock, mockDraw, mock: () => M, sess: () => S, keyHTML, xAdvance, beginPart, finishMock, diffHTML};
 // ---------- load
-fetch('bank.json?v=caa33419c0').then(r => r.json()).then(data => {
+fetch('bank.json?v=a126a64b70').then(r => r.json()).then(data => {
   ALL = [...data.p, ...data.v, ...data.w];
   for (const q of ALL) { BYID[q.id] = q; (TEST[testKey(q)] || (TEST[testKey(q)] = [])).push(q); }
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
