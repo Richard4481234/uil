@@ -29,7 +29,7 @@ var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": 
   "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc",
   "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
   "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apart-practice-v1": "part", "apmm-practice-v1": "pmm", "apsp-practice-v1": "psp",
-  "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw", "apim-practice-v1": "pim", "apst-practice-v1": "pst" };
+  "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw", "apim-practice-v1": "pim", "apst-practice-v1": "pst", "apor-practice-v1": "por", "apmo-practice-v1": "pmo" };
 var timer = null, teamsSeen = "";
 function teamsChanged(){ var k = JSON.stringify(state.teams || {}); if (k === teamsSeen) return; teamsSeen = k;
   try { window.dispatchEvent(new CustomEvent("kv-teams")); } catch (e) {} }
@@ -107,7 +107,9 @@ function summarize(k, m){
 var WRITE = { "rw-practice-v1": [50, 30], "aprw-practice-v1": [50, 200], "ew-practice-v1": [50, 20, "jw"], "fw-practice-v1": [50, 20, "jw"], "nw-practice-v1": [50, 20, "jw"],
   "aped-practice-v1": [50, 12, "jw"], "apcw-practice-v1": [20, 20], "hw-practice-v1": [0, 0],
   "apim-practice-v1": [0, 40, "sp"],    // A+ Impromptu Speaking: speeches (sp) of at least 20 seconds, contest rounds, self-ratings out of 40
-  "apst-practice-v1": [0, 9, "sp"] };    // A+ Storytelling: tellings (sp) of at least 20 seconds, contest practice, yes answers out of UIL's nine
+  "apst-practice-v1": [0, 9, "sp"],    // A+ Storytelling: tellings (sp) of at least 20 seconds, contest practice, yes answers out of UIL's nine
+  "apor-practice-v1": [0, 12, "sp"],   // A+ Oral Reading: readings (sp), contest practice, yes answers to UIL's twelve questions
+  "apmo-practice-v1": [0, 8, "sp"] };  // A+ Modern Oratory: speeches (sp), contest practice, yes answers to UIL's eight questions
 function words(t, jw){
   var s = String(t || "");
   if (jw) return (s.match(/[A-Za-z0-9$][A-Za-z0-9\u2019'\u2019.,%$-]*/g) || []).filter(function(w){ return /[A-Za-z0-9]/.test(w); }).length;

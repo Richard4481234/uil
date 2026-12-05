@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48,"por":18,"pmo":5};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -273,6 +273,12 @@ const CA = [
   {k: 'pst', path: 'aplus-storytelling/', name: 'Storytelling', grades: 'Grades 2–3', store: 'apst-practice-v1', noun: 'stories', speeches: 1, unit: 'telling', units: 'tellings', verb: 'told', list: 'every story from 2018–19 through 2025–26',
    what: 'A grown-up reads one of UIL’s stories aloud, once, from UIL’s packet. Then tell it back in your own words, with no notes. Record it if you like, count the plot elements you told and go over it with UIL’s evaluation sheet.',
    facts: [['Read aloud', 'Once'], ['Time limit', 'None'], ['Notes', 'None']]},
+  {k: 'por', path: 'aplus-oral-reading/', name: 'Oral Reading', grades: 'Grades 4–6 and 7–9', store: 'apor-practice-v1', noun: 'practice pieces', speeches: 1, unit: 'reading', units: 'readings', verb: 'read', list: 'classic poems and stories to read while you find your own selection',
+   what: 'Read a published poem (grades 4–6) or prose (grades 7–9 in 2026–27) from a printed copy. Keep your selection and its text here, read it against the six-minute clock, record it, and go over UIL’s evaluation sheet.',
+   facts: [['Time', '6 min at most'], ['Over time', 'One rank lower'], ['Read', 'From your copy']]},
+  {k: 'pmo', path: 'aplus-modern-oratory/', name: 'Modern Oratory', grades: 'Grades 6–8', store: 'apmo-practice-v1', noun: 'topics', speeches: 1, unit: 'speech', units: 'speeches', verb: 'given', list: 'UIL’s 2026–27 topics, each with a research notebook',
+   what: 'Choose one of UIL’s topics, research both sides, take one, and give a three- to six-minute speech from memory. A notebook for the pros, the cons and your sources, the clock, recording and UIL’s evaluation sheet.',
+   facts: [['Time', '3 to 6 min'], ['Notes', 'None'], ['Outside time', 'One rank lower']]},
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0, ess = 0;
