@@ -15,7 +15,7 @@
     "aplus-number-sense": "apns-practice-v1", "aplus-calculator-applications": "apca-practice-v1", "aplus-mathematics": "apma-practice-v1", "aplus-science": "apsc-practice-v1",
     // added 2026-12-05: the writing contests and the other grades 2–8 pages
     "ready-writing": "rw-practice-v1", "editorial-writing": "ew-practice-v1", "feature-writing": "fw-practice-v1", "news-writing": "nw-practice-v1", "headline-writing": "hw-practice-v1",
-    "aplus-maps-graphs-charts": "apmg-practice-v1", "aplus-social-studies": "apss-practice-v1", "aplus-dictionary-skills": "apds-practice-v1", "aplus-listening": "apls-practice-v1",
+    "aplus-maps-graphs-charts": "apmg-practice-v1", "aplus-social-studies": "apss-practice-v1", "aplus-dictionary-skills": "apds-practice-v1", "aplus-listening": "apls-practice-v1", "aplus-art": "apart-practice-v1",
     "aplus-spelling": "apsp-practice-v1", "aplus-chess-puzzle": "apcp-practice-v1", "aplus-ready-writing": "aprw-practice-v1", "aplus-editorial-writing": "aped-practice-v1",
     "aplus-creative-writing": "apcw-practice-v1",
     "aplus-impromptu-speaking": "apim-practice-v1",

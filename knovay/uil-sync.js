@@ -28,7 +28,7 @@ var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": 
   "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce",
   "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc",
   "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
-  "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apsp-practice-v1": "psp",
+  "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apart-practice-v1": "part", "apsp-practice-v1": "psp",
   "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw", "apim-practice-v1": "pim", "apst-practice-v1": "pst" };
 var timer = null, teamsSeen = "";
 function teamsChanged(){ var k = JSON.stringify(state.teams || {}); if (k === teamsSeen) return; teamsSeen = k;
