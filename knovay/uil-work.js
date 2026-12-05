@@ -13,9 +13,9 @@
 import { db } from "./uil-firebase.js";
 import { doc, collection, getDocs, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// false until the database rules for work/ are published: signed-out students and students without a team see no invitation
+// true since 2026-12-05 (the rules for work/ are published). False hides the invitations for signed-out students and students without a team
 // (a student on a team sees the bar only if the database lets them read their sent pieces, whatever this says)
-var INVITE = false;
+var INVITE = true;
 var PG = window.UIL_PAGE || null;
 var A = null;                                  // window.KVAccount (uil-sync.js)
 var S = { list: [], coach: {}, loaded: "", loading: null, off: false, at: 0, err: "" };   // list: [{code, wid, d}] for this contest
