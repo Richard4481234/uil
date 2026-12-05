@@ -12,21 +12,35 @@
   var C = [["ns-practice-v1", "Number Sense"], ["ca-practice-v1", "Calculator Applications"], ["ma-practice-v1", "Mathematics"], ["sc-practice-v1", "Science"],
            ["cs-practice-v1", "Computer Science"], ["acct-practice-v1", "Accounting"], ["sv-practice-v1", "Spelling & Vocabulary"], ["lc-practice-v1", "Literary Criticism"],
            ["ss-practice-v1", "Social Studies"], ["cie-practice-v1", "Current Issues & Events"], ["ce-practice-v1", "Copy Editing"],
-           ["apns-practice-v1", "Number Sense, grades 4–8"], ["apca-practice-v1", "Calculator Applications, grades 6–8"], ["apma-practice-v1", "Mathematics, grades 6–8"], ["apsc-practice-v1", "Science, grades 6–8"]];
-  var KEYS = C.map(function (c) { return c[0]; }), PREFS = "uil-prefs", SV = "sv-practice-v1";
+           ["rw-practice-v1", "Ready Writing"], ["ew-practice-v1", "Editorial Writing"], ["fw-practice-v1", "Feature Writing"], ["nw-practice-v1", "News Writing"], ["hw-practice-v1", "Headline Writing"],
+           ["apns-practice-v1", "Number Sense, grades 4–8"], ["apca-practice-v1", "Calculator Applications, grades 6–8"], ["apma-practice-v1", "Mathematics, grades 6–8"], ["apsc-practice-v1", "Science, grades 6–8"],
+           ["apmg-practice-v1", "Maps, Graphs & Charts, grades 5–8"], ["apss-practice-v1", "Social Studies, grades 5–8"], ["apds-practice-v1", "Dictionary Skills, grades 5–8"],
+           ["apls-practice-v1", "Listening, grades 5–8"], ["apsp-practice-v1", "Spelling, grades 3–8"], ["apcp-practice-v1", "Chess Puzzle, grades 2–8"],
+           ["aprw-practice-v1", "Ready Writing, grades 3–8"], ["aped-practice-v1", "Editorial Writing, grades 6–8"], ["apcw-practice-v1", "Creative Writing, grade 2"]];
+  var KEYS = C.map(function (c) { return c[0]; }), PREFS = "uil-prefs", SV = "sv-practice-v1", VOICE = "apls-voice";
+  // the writing contests save pieces (essays, stories, headlines) rather than answers
+  var WRITE = { "rw-practice-v1": 1, "ew-practice-v1": 1, "fw-practice-v1": 1, "nw-practice-v1": 1, "hw-practice-v1": 1, "aprw-practice-v1": 1, "aped-practice-v1": 1, "apcw-practice-v1": 1 };
+  function pieces(s) { if (!obj(s) || !obj(s.ed)) return 0; var n = 0;
+    for (var id in s.ed) { var e = s.ed[id]; if (obj(e) && (String(e.tx || "").trim() || (Array.isArray(e.ln) && e.ln.some(function (x) { return String(x || "").trim(); })))) n++; }
+    return n; }
   var GOALS = [10, 20, 30, 50], RATES = [0.7, 0.85, 1];
   function obj(v) { return v && typeof v === "object" && !Array.isArray(v); }
   function answered(s, key) { if (!obj(s) || !Array.isArray(s.n)) return 0; return key === "ce-practice-v1" ? num(s.n[0]) + num(s.n[2]) : num(s.n[0]); }
   var LAB = {
     id: "uil",
-    mine: function (k) { return KEYS.indexOf(k) >= 0 || k === PREFS || k.indexOf("kv-sync-") === 0 || k === "uil:visited"; },
+    mine: function (k) { return KEYS.indexOf(k) >= 0 || k === PREFS || k === VOICE || k.indexOf("kv-sync-") === 0 || k === "uil:visited"; },
     erasable: function (k) { return KEYS.indexOf(k) >= 0; },
     linked: function () { return !!localStorage.getItem("kv-sync-uid"); },
     summary: function (read) {
       var s = [], total = 0, used = [];
-      C.forEach(function (c) { var a = answered(read(c[0]), c[0]); if (a) { total += a; used.push(c[1] + " " + a.toLocaleString("en-US")); } });
+      var wtot = 0, wused = [];
+      C.forEach(function (c) {
+        if (WRITE[c[0]]) { var w = pieces(read(c[0])); if (w) { wtot += w; wused.push(c[1] + " " + w.toLocaleString("en-US")); } return; }
+        var a = answered(read(c[0]), c[0]); if (a) { total += a; used.push(c[1] + " " + a.toLocaleString("en-US")); } });
       if (total) s.push(plural(total, "question") + " answered in " + plural(used.length, "contest"));
       if (used.length) s.push(used.join(", "));
+      if (wtot) s.push(plural(wtot, "piece") + " of writing saved in " + plural(wused.length, "writing contest"));
+      if (wused.length) s.push(wused.join(", "));
       return s;
     },
     prefs: {

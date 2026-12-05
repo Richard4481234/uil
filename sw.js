@@ -5,7 +5,7 @@
    Everything opened is kept; the start page's "Practice offline" saves whole contests ahead of time (knovay/uil-offline.js).
    Cache names are shared with uil-offline.js. The build writes the version below. */
 "use strict";
-var V = "25b5e99bfd7b";
+var V = "bc682782d42a";
 var SHELL = "uil-shell-" + V, PAGES = "uil-pages-v1", DATA = "uil-data-v1", EXT = "uil-ext-v1";
 var SHELL_FILES = ["/", "/knovay/uil-firebase.js", "/knovay/uil-labs.js", "/knovay/uil-plan.js", "/knovay/uil-sync-core.js", "/knovay/uil-sync.js", "/knovay/uil-offline.js", "/knovay/uil-print.js", "/favicon.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 

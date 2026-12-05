@@ -26,7 +26,10 @@ var state = { busy: false, last: 0, error: "", pendingPull: false, teams: {}, at
 // short contest keys, as the coach view uses them
 var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "acct-practice-v1": "ac",
   "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce",
-  "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc" };
+  "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc",
+  "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
+  "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apsp-practice-v1": "psp",
+  "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw" };
 var timer = null;
 function pending(){ return uid ? ALL.some(function(k){ return K.journal(k, uid).e.length; }) : false; }
 function schedule(){ clearTimeout(timer); timer = setTimeout(function(){ sync(null); }, 2500); render(); }
@@ -84,8 +87,9 @@ async function sync(want, quiet){
 
 /* ---------- teams: the summary a student shares with each team's coach ---------- */
 // per contest: answered and right (overall and by topic number), retry-list length, best past-test scores, last practiced.
-// Never essays, drafts, settings or individual answers.
+// For the writing contests, counts and the student's own scores (summarizeWriting). Never essays, drafts, settings or individual answers.
 function summarize(k, m){
+  if (WRITE[k]) return summarizeWriting(k, m);
   var n = Array.isArray(m.n) ? m.n : null, a = 0, r = 0, j;
   if (n) { if (k === "ce-practice-v1") { a = (+n[0] || 0) + (+n[2] || 0); r = (+n[1] || 0) + (+n[3] || 0); } else { a = +n[0] || 0; r = +n[1] || 0; } }
   else for (j in m.t || {}) { a += +m.t[j][0] || 0; r += +m.t[j][1] || 0; }
@@ -94,6 +98,29 @@ function summarize(k, m){
   for (j in m.mk || {}) if (typeof m.mk[j] === "number") mk[j] = m.mk[j];
   if (!a && !Object.keys(mk).length) return null;
   return { a: a, r: r, m: Array.isArray(m.missed) ? m.missed.length : 0, t: t, mk: mk, at: state.at[k] || 0 };
+}
+/* the writing contests: how many pieces are written (as each page counts them: at least `min` words; Headline Writing, any line),
+   how many under contest time (Headline Writing: contests of six stories), and the scores the student gave their own work.
+   [min words, the page's score scale, "jw" = the journalism pages' word count] — t_sync_write.py checks these against the pages. */
+var WRITE = { "rw-practice-v1": [50, 30], "aprw-practice-v1": [50, 200], "ew-practice-v1": [50, 20, "jw"], "fw-practice-v1": [50, 20, "jw"], "nw-practice-v1": [50, 20, "jw"],
+  "aped-practice-v1": [50, 12, "jw"], "apcw-practice-v1": [20, 20], "hw-practice-v1": [0, 0] };
+function words(t, jw){
+  var s = String(t || "");
+  if (jw) return (s.match(/[A-Za-z0-9$][A-Za-z0-9\u2019'\u2019.,%$-]*/g) || []).filter(function(w){ return /[A-Za-z0-9]/.test(w); }).length;
+  return (s.match(/[A-Za-z0-9][A-Za-z0-9\u2019'\u2019-]*/g) || []).length;
+}
+function summarizeWriting(k, m){
+  var spec = WRITE[k], ed = m.ed && typeof m.ed === "object" ? m.ed : {}, w = 0, x = 0, sc = [], hw = k === "hw-practice-v1";
+  for (var id in ed) { var e = ed[id]; if (!e || typeof e !== "object") continue;
+    var done = hw ? Array.isArray(e.ln) && e.ln.some(function(v){ return String(v || "").trim(); }) : words(e.tx, spec[2]) >= spec[0];
+    if (done) { w++; var lab = e.mk && typeof e.mk === "object" ? e.mk.label : e.mk; if (!hw && e.mk && lab !== "Left unfinished") x++; }
+    if (e.sc && typeof e.sc.pts === "number" && isFinite(e.sc.pts)) sc.push(e.sc.pts);
+  }
+  if (hw) x = Array.isArray(m.mx) ? m.mx.length : 0;
+  if (!w && !x && !sc.length) return null;
+  var o = { w: w, x: x, at: state.at[k] || 0 };
+  if (sc.length) { o.n = sc.length; o.b = Math.max.apply(null, sc); o.v = Math.round(10 * sc.reduce(function(s, v){ return s + v; }, 0) / sc.length) / 10; o.mx = spec[1]; }
+  return o;
 }
 var lastShare = 0, sharing = false, shareTimer = null;
 async function shareTeams(force){
@@ -178,7 +205,7 @@ async function pull(){
   var want = HUB ? ALL : [OWN];
   var got = await sync(want);
   if (!got) return;
-  var changed = want.filter(function(k){ var m = got[k]; return m && Object.keys(m).length && !K.same(m, K.parse(K.lget(k))); });
+  var changed = want.filter(function(k){ var m = got[k]; return m && Object.keys(m).length && !K.same(K.strip(m), K.strip(K.parse(K.lget(k)))); });
   if (!changed.length) { state.pendingPull = false; render(); return; }
   if (HUB) {                                        // the start page only displays progress: refresh it
     changed.forEach(function(k){ K.adopt(k, got[k]); });
@@ -403,7 +430,7 @@ function drawJoin(found, msg){
       : '<p>Your coach gives you a six-letter team code.</p>')
     + '<form novalidate>' + (found ? '' : '<label for="kv-code">Team code</label><input id="kv-code" autocomplete="off" spellcheck="false" maxlength="9" required>')
     + '<label for="kv-as">Your name, as your coach will see it</label><input id="kv-as" autocomplete="name" maxlength="60" required value="' + esc(found ? found.as : name) + '">'
-    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores, when you last practiced, and your progress on the team’s assignments. Not your essays, drafts or individual answers. You can leave the team at any time from this menu.</div>'
+    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores, when you last practiced, and your progress on the team’s assignments. For the writing contests: how many pieces you have written, how many under contest time, and the scores you gave them. Not your essays, stories, drafts or individual answers. You can leave the team at any time from this menu.</div>'
     + '<button class="go" type="submit">' + (found ? "Join " + esc(found.t.name) : "Find my team") + '</button></form>'
     + '<div class="msg" role="status">' + (msg ? esc(msg) : "") + '</div></div>';
   dlg.querySelector(".x").onclick = closeSign;
