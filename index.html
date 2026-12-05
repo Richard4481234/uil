@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -249,6 +249,9 @@ const CA = [
   {k: 'part', path: 'aplus-art/', name: 'Art', grades: 'Grades 4–6 and 7–8', store: 'apart-practice-v1', noun: 'questions', tests: 52, years: '2018–2026',
    what: 'Name 15 of the 30 paintings on the official list, then 30 questions on art elements and art history. Drill the names and titles, with each painting linked at its museum, and practice Part B by topic or as a timed mock.',
    facts: [['Part A', '15 paintings'], ['Part B', '30 questions'], ['Scoring', '+2, nothing off']]},
+  {k: 'pmm', path: 'aplus-music-memory/', name: 'Music Memory', grades: 'Grades 2, 3–4, 5–6 and 7–8', store: 'apmm-practice-v1', noun: 'quiz questions', list: 'every grades 7–8 quiz since 2017–18, plus the 20 pieces on the 2026–27 list',
+   what: 'Hear about 20 seconds of a piece and write its composer, major work and selection exactly as the list does. UIL’s links to every recording, name drills scored 2 or 1 for spelling, a listening test a helper can run, and the grades 7–8 quiz.',
+   facts: [['Pieces', '10 to 20'], ['Quiz', '20 questions, 7–8'], ['Scoring', '2 a name, 1 misspelled']]},
   {k: 'psp', path: 'aplus-spelling/', name: 'Spelling', grades: 'Grades 3–4, 5–6 and 7–8', store: 'apsp-practice-v1', noun: 'words', list: 'every word on the 2026–27 list',
    what: 'Each word read aloud with a short definition, five a minute at contest pace; type it and it’s graded the way UIL grades, capitals, hyphens and apostrophes included. Timed practice tests with the tiebreaker.',
    facts: [['Words', '50–110'], ['Pace', '5 a minute'], ['Scoring', '−1 a miss']]},
