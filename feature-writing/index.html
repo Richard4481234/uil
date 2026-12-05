@@ -444,9 +444,9 @@ footer{padding-bottom:92px}
       <div><h3>Yours</h3><div class="story num" id="scMine"></div></div>
       <div><h3><span>UIL’s sample</span><span class="chips" id="scPick" role="group" aria-label="Which sample"></span></h3><div class="story" id="scSample"></div></div>
     </div>
-    <section class="crit">
-      <h2>UIL’s contest tips for this fact sheet</h2>
-      <p class="muted">From the key UIL gives judges and returns to every contestant.</p>
+    <section class="crit" id="scTipsBox">
+      <h2 id="scTipsHead">UIL’s contest tips for this fact sheet</h2>
+      <p class="muted" id="scTipsNote">From the key UIL gives judges and returns to every contestant.</p>
       <ol class="tips" id="scTips"></ol>
     </section>
     <div class="scgrid crit">
@@ -615,8 +615,10 @@ for (const k of ['m', 'yr']) if (!Array.isArray(filt[k])) filt[k] = k === 'yr' ?
 function saveFilt() { store.f = {m: filt.m, yr: filt.yr}; save(); }
 const inFilt = p => filt.m.includes(p.l) && filt.yr.includes(p.y);
 const pool = () => BANK.filter(inFilt);
-const testName = p => `${p.y} ${LEVELS[p.l]}`;
-const pdfUrl = (p, pg) => `https://www.uiltexas.org/files/academics/${p.pf}#page=${pg || 1}`;
+const season = y => `${y - 1}–${String(y).slice(2)}`, yName = y => CFG.season ? season(y) : String(y);   // A+: school years
+const testName = p => `${yName(p.y)} ${LEVELS[p.l]}`;
+const pdfUrl = (p, pg) => `https://www.uiltexas.org/files/academics/${CFG.pdfDir || ''}${p.pf}#page=${pg || 1}`;
+const LVN = CFG.lv || ['Not yet', 'Partly', 'Yes'], LVP = CFG.pts || [0, 1, 2], MAXP = CRIT.length * Math.max(...LVP);   // the check's levels and points
 const ed = id => store.ed[id];
 
 // ---------- reading a story
@@ -640,7 +642,7 @@ function facts(p) {
   const t = factText(p);
   const nums = new Set((t.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, '').replace(/\.0+$/, '')));
   const toks = new Set(t.match(/[A-Za-zÀ-ÿ’'-]+/g) || []);
-  const names = p.src.map(s => { const w = s.n.split(/\s+/); return {full: s.n, first: w[0], last: w[w.length - 1]}; }).filter(n => n.first !== n.last);
+  const names = (p.nm || p.src.map(s => s.n)).map(n => { const w = n.split(/\s+/); return {full: n, first: w[0], last: w[w.length - 1]}; }).filter(n => n.first !== n.last);
   return FACTS[p.id] = {nums, toks, names};
 }
 function lev(a, b) {
@@ -656,15 +658,15 @@ function written() { return Object.values(store.ed).filter(e => e && words(e.tx)
 function totals() {
   const w = written(), sc = Object.values(store.ed).filter(e => e && e.sc && isFinite(e.sc.pts));
   $('#sW').textContent = w.length; $('#sS').textContent = sc.length;
-  $('#sB').textContent = sc.length ? `${Math.max(...sc.map(e => e.sc.pts))}/${CRIT.length * 2}` : '–';
+  $('#sB').textContent = sc.length ? `${Math.max(...sc.map(e => e.sc.pts))}/${MAXP}` : '–';
 }
 
 // ---------- the fact sheet as UIL prints it
 function factHTML(p, opts = {}) {
   let h = opts.meta === false ? '' : `<div class="meta"><a href="${pdfUrl(p)}" target="_blank" rel="noopener" data-noprint>${esc(testName(p))}</a><span class="tag">${esc(TOPICS[p.t])}</span></div>`;
   h += `<h2>${esc(p.h)}</h2><p class="sbx">${esc(p.sb)}</p>` + p.sit.map(x => `<p class="fp">${esc(x)}</p>`).join('');
-  if (p.sup) h += `<h3>The two sides</h3>` + [p.sup, p.opp].map(s => `<div class="side2"><h4>${esc(s.h)}</h4>${parasHTML(s.p)}</div>`).join('') + (p.oth ? p.oth.map(x => `<p class="fp">${esc(x)}</p>`).join('') : '');
-  h += `<h3>Sources</h3>` + p.src.map(s => `<div class="srcq"><h4>■ ${esc(s.n)}, <span>${esc(s.r)}</span></h4>${parasHTML(s.q)}</div>`).join('');
+  if (p.sup) h += `<h3>${CFG.sideHead || 'The two sides'}</h3>` + [p.sup, p.opp].map(s => `<div class="side2"><h4>${esc(s.h)}</h4>${parasHTML(s.p)}</div>`).join('') + (p.oth ? p.oth.map(x => `<p class="fp">${esc(x)}</p>`).join('') : '');
+  if (p.src.length) h += `<h3>Sources</h3>` + p.src.map(s => `<div class="srcq"><h4>■ ${esc(s.n)}, <span>${esc(s.r)}</span></h4>${parasHTML(s.q)}</div>`).join('');
   if (p.ad.length) h += `<h3>Additional information</h3>` + p.ad.map(x => `<p class="fp">${esc(x)}</p>`).join('');
   if (p.nt && opts.note !== false) h += `<p class="fnt">Note: ${esc(p.nt)}</p>`;
   return h;
@@ -704,7 +706,7 @@ const done = id => { const e = ed(id); return e && words(e.tx) >= 50; };
 function renderHome() {
   $('#filters').innerHTML = `<div><h3>Contest</h3><div class="chips" id="fMeet"></div></div><div><h3>Year</h3><div class="chips" id="fYear"></div></div>`;
   chipRow($('#fMeet'), LEVELS, i => filt.m.includes(i), i => toggle(filt.m, i), 'Contest');
-  chipRow($('#fYear'), YEARS.map(String), i => filt.yr.includes(YEARS[i]), i => toggle(filt.yr, YEARS[i]), 'Year');
+  chipRow($('#fYear'), YEARS.map(yName), i => filt.yr.includes(YEARS[i]), i => toggle(filt.yr, YEARS[i]), 'Year');
   const P = pool(), w = written().length, sc = Object.values(store.ed).filter(e => e && e.sc).length;
   $('#specials').innerHTML = [
     ['mock', 'Contest conditions', CFG.mockSub, 1],
@@ -742,7 +744,7 @@ function browse(t) {
   let h = '', yr = null;
   for (const p of list) {
     if (p.y !== yr) { if (yr !== null) h += '</ul>'; yr = p.y; h += `<h3 class="byr">${p.y}</h3><ul class="bl">`; }
-    const e = ed(p.id), mk = e && e.sc ? `${e.sc.pts}/${CRIT.length * 2}` : done(p.id) ? '✓' : '';
+    const e = ed(p.id), mk = e && e.sc ? `${e.sc.pts}/${MAXP}` : done(p.id) ? '✓' : '';
     h += `<li><button type="button" class="bq" data-id="${p.id}"><span class="bt">${esc(LEVELS[p.l])}</span><span class="gq">${esc(p.h)}</span><span class="m ok">${mk}</span></button></li>`;
   }
   $('#bList').innerHTML = h + (yr !== null ? '</ul>' : '<p class="bempty">No fact sheets match your filters.</p>');
@@ -780,7 +782,7 @@ function persist() {
   const pl = {}; $$('#wPlanBox [data-pl]').forEach(i => { if (i.value) pl[i.dataset.pl] = i.value; });
   if (!$('#wText').value && !Object.keys(pl).length && !store.ed[p.id]) return;
   const e = entry(p); e.tx = $('#wText').value; e.pl = pl; e.at = Date.now();
-  save();
+  save(); totals();
 }
 let saveT = null;
 const onInput = () => { wLast = Date.now(); clearTimeout(saveT); saveT = setTimeout(persist, 400); };
@@ -830,7 +832,8 @@ function checks(p, tx) {
   if (!n) return [[null, 'Start with the lead', CFG.leadHint]];
   // length
   const lo = CFG.sampleWords[0], hi = CFG.sampleWords[1];
-  if (K === 'ew') out.push([n <= 450, `${n.toLocaleString()} words`, n > 450 ? 'UIL’s tips cap an editorial at about 450 words. Tighten it.' : `UIL’s tips say 450 words at most; its sample editorials run ${lo}–${hi}.`]);
+  if (K === 'ew' && !CFG.maxWords) out.push([null, `${n.toLocaleString()} words`, lo ? `UIL’s sample editorials run ${lo}–${hi} words. Say what you need to, then stop.` : 'Say what you need to, then stop.']);
+  else if (K === 'ew') out.push([n <= 450, `${n.toLocaleString()} words`, n > 450 ? 'UIL’s tips cap an editorial at about 450 words. Tighten it.' : `UIL’s tips say 450 words at most; its sample editorials run ${lo}–${hi}.`]);
   else out.push([null, `${n.toLocaleString()} words`, `UIL’s sample ${CFG.unit === 'story' ? 'stories' : CFG.units} for these fact sheets run ${lo}–${hi} words.`]);
   // the lead
   const lead = ps[0] || '', lw = words(lead);
@@ -912,41 +915,43 @@ function openScore(id, from, note) {
   const p = BYID[id], e = store.ed[id] || {}, prev = e.sc || {};
   SC = {id, from, lv: CRIT.map((_, i) => (prev.lv && prev.lv[i] != null) ? prev.lv[i] : -1)};
   $('#scTitle').textContent = `Compare: ${p.h}`;
-  $('#scNote').innerHTML = (note ? esc(note) + ' ' : '') + `${esc(testName(p))} · ${words(e.tx).toLocaleString()} words${e.ms ? ` · ${mmss(e.ms)} writing` : ''}. <a href="${pdfUrl(p, p.pk)}" target="_blank" rel="noopener">UIL’s key</a>` + (p.pc ? ` · <a href="${pdfUrl(p, p.pc)}" target="_blank" rel="noopener">the six state champions’ entries</a>` : '');
+  $('#scNote').innerHTML = (note ? esc(note) + ' ' : '') + `${esc(testName(p))} · ${words(e.tx).toLocaleString()} words${e.ms ? ` · ${mmss(e.ms)} writing` : ''}.${p.pk ? ` <a href="${pdfUrl(p, p.pk)}" target="_blank" rel="noopener">${CFG.keyLabel || 'UIL’s key'}</a>` : ''}` + (p.pc ? ` · <a href="${pdfUrl(p, p.pc)}" target="_blank" rel="noopener">the six state champions’ entries</a>` : '');
   const mine = paraList(e.tx);
   $('#scMine').innerHTML = `<p class="wc">${words(e.tx).toLocaleString()} words, ${mine.length} paragraphs</p>` + (mine.length ? parasHTML(mine) : '<p class="muted">Nothing written yet.</p>');
   SMI = 0; renderSample(p);
-  $('#scTips').innerHTML = p.tips.map(t => `<li>${esc(t.x)}${t.ex.map(([lab, ps]) => `<div class="ex">${lab !== 'example' ? `<b>${esc(lab)}</b>` : ''}${parasHTML(ps)}</div>`).join('')}</li>`).join('');
+  $('#scTipsBox').hidden = !p.tips.length && !CFG.judgeTips;
+  $('#scTipsHead').textContent = p.tips.length ? 'UIL’s contest tips for this fact sheet' : CFG.judgeTipsHead || '';
+  $('#scTipsNote').textContent = p.tips.length ? 'From the key UIL gives judges and returns to every contestant.' : CFG.judgeTipsNote || '';
+  $('#scTips').innerHTML = !p.tips.length && CFG.judgeTips ? CFG.judgeTips.map(x => `<li>${esc(x)}</li>`).join('') : p.tips.map(t => `<li>${esc(t.x)}${t.ex.map(([lab, ps]) => `<div class="ex">${lab !== 'example' ? `<b>${esc(lab)}</b>` : ''}${parasHTML(ps)}</div>`).join('')}</li>`).join('');
   $('#scHow').textContent = CFG.critHow;
   $('#cmS').value = (prev.cm || {}).s || ''; $('#cmI').value = (prev.cm || {}).i || '';
   $('#scBack').textContent = from === 'exam' ? 'Write from another fact sheet' : from === 'essays' ? `Back to my ${CFG.units}` : `Back to your ${CFG.unit}`;
   renderRows(); show('score'); $('#scHint').textContent = '';
 }
 function renderSample(p) {
-  if (!p.sm.length) { $('#scPick').innerHTML = ''; $('#scSample').innerHTML = `<p class="muted">UIL’s PDF for this contest is missing its sample story. ${esc(p.nt || '')}</p>`; return; }
+  if (!p.sm.length) { $('#scPick').innerHTML = ''; $('#scSample').innerHTML = `<p class="muted">${p.nt ? esc(p.nt) : CFG.noSample || 'UIL’s PDF for this contest is missing its sample story.'}</p>`; return; }
   $('#scPick').innerHTML = p.sm.length > 1 ? p.sm.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === SMI}">${esc(s.h.replace(/^Sample editorial: /, ''))}</button>`).join('') : '';
   const s = p.sm[SMI];
   $('#scSample').innerHTML = `<p class="wc">${esc(s.h)} · ${s.w} words, ${s.p.length} paragraphs</p>${parasHTML(s.p)}`;
 }
 $('#scPick').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; SMI = +b.dataset.i; renderSample(BYID[SC.id]); });
-const LV3 = ['Not yet', 'Partly', 'Yes'];
 function renderRows() {
   $('#scRows').innerHTML = CRIT.map((c, i) => { const v = SC.lv[i];
-    return `<fieldset class="row"><legend>${esc(c.n)}</legend><div class="chips">${LV3.map((l, j) => `<button type="button" class="chip" data-r="${i}" data-l="${j}" aria-pressed="${v === j}">${l}</button>`).join('')}</div><p class="desc">${esc(c.d)}</p></fieldset>`; }).join('');
+    return `<fieldset class="row"><legend>${esc(c.n)}</legend><div class="chips">${LVN.map((l, j) => `<button type="button" class="chip" data-r="${i}" data-l="${j}" aria-pressed="${v === j}">${l}</button>`).join('')}</div><p class="desc">${esc(c.d)}</p></fieldset>`; }).join('');
   renderTotal();
 }
 $('#scRows').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; SC.lv[+b.dataset.r] = +b.dataset.l; const y = window.scrollY; renderRows(); window.scrollTo(0, y); });
-const scoreOf = lv => ({pts: lv.reduce((s, v) => s + Math.max(0, v), 0), all: lv.every(v => v >= 0), yes: lv.filter(v => v === 2).length});
+const scoreOf = lv => ({pts: lv.reduce((s, v) => s + (v >= 0 ? LVP[v] : 0), 0), all: lv.every(v => v >= 0), yes: lv.filter(v => v === LVN.length - 1).length});
 function renderTotal() {
-  const s = scoreOf(SC.lv), max = CRIT.length * 2;
-  $('#scTotal').innerHTML = `<h3>Your check</h3><p class="tot">${s.pts}/${max}</p><p class="muted" style="margin:0">${s.yes} of ${CRIT.length} criteria fully met.</p>` +
+  const s = scoreOf(SC.lv), max = MAXP;
+  $('#scTotal').innerHTML = `<h3>Your check</h3><p class="tot">${s.pts}/${max}</p><p class="muted" style="margin:0">${s.yes} of ${CRIT.length} ${CFG.lv ? `rated ${LVN[LVN.length - 1]}` : 'criteria fully met'}.</p>` +
     `<p class="muted" style="margin:10px 0 0">${s.all ? 'Judges don’t score entries; they rank them. Use this to see what to work on next.' : `Rate all ${CRIT.length} rows to finish.`}</p>`;
 }
 $('#scSave').onclick = () => {
   const s = scoreOf(SC.lv), e = store.ed[SC.id] || (store.ed[SC.id] = {tx: '', ms: 0});
   e.sc = {lv: SC.lv.slice(), pts: s.pts, all: s.all, cm: {s: $('#cmS').value, i: $('#cmI').value}, at: Date.now()};
   save(); totals();
-  $('#scHint').textContent = `Saved: ${s.pts}/${CRIT.length * 2}. Find it under My ${CFG.units}.`;
+  $('#scHint').textContent = `Saved: ${s.pts}/${MAXP}. Find it under My ${CFG.units}.`;
 };
 $('#scBack').onclick = () => {
   if (SC.from === 'essays') { openEssays(); return; }
@@ -961,7 +966,7 @@ function openMock() {
   if (M && !M.done) { show('exam'); return; }
   leaveWrite();
   $('#mSrc').innerHTML = [['real', 'A past contest'], ['rand', 'Surprise me']].map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${mSrc === k}">${t}</button>`).join('');
-  if (!$('#mYear').options.length) $('#mYear').innerHTML = [...YEARS].reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+  if (!$('#mYear').options.length) $('#mYear').innerHTML = [...YEARS].reverse().map(y => `<option value="${y}">${yName(y)}</option>`).join('');
   mLevels();
   if (!$('#mTime').options.length) $('#mTime').innerHTML = CFG.times.map(([t, m]) => `<option value="${m}">${t}</option>`).join('');
   syncMock(); show('mockset');
@@ -1067,7 +1072,7 @@ function renderEssays() {
   $('#eNote').textContent = L.length ? `${L.length} saved in this browser, newest first. They stay on this device; download any you want to keep.` : `Nothing yet. Pick a subject on the Write page and your ${CFG.units} will collect here.`;
   $('#eList').innerHTML = L.map(([id, e]) => { const p = BYID[id];
     return `<li><div><div class="et">${esc(p.h)}</div><div class="em">${esc(testName(p))} · ${words(e.tx).toLocaleString()} words${e.ms ? ` · ${mmss(e.ms)}` : ''}${e.mk ? ' · contest conditions' : ''}${e.at ? ` · ${new Date(e.at).toLocaleDateString()}` : ''}</div></div>` +
-      `<div class="es">${e.sc ? `${e.sc.pts}/${CRIT.length * 2}` : ''}</div><div class="ea"><button type="button" class="btn" data-open="${id}">Open</button><button type="button" class="btn" data-score="${id}">${e.sc ? 'Check again' : 'Compare and check'}</button><button type="button" class="btn lnk" data-del="${id}">Delete</button></div></li>`; }).join('');
+      `<div class="es">${e.sc ? `${e.sc.pts}/${MAXP}` : ''}</div><div class="ea"><button type="button" class="btn" data-open="${id}">Open</button><button type="button" class="btn" data-score="${id}">${e.sc ? 'Check again' : 'Compare and check'}</button><button type="button" class="btn lnk" data-del="${id}">Delete</button></div></li>`; }).join('');
 }
 $('#eList').addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), s = e.target.closest('[data-score]'), d = e.target.closest('[data-del]');
@@ -1106,8 +1111,8 @@ window.UIL_PAGE = {
   key: 'fw', noun: ["fact sheet", "fact sheets"],
   store: () => store, save: () => save(),
   ready: () => BANK.length > 0, has: id => !!BYID[id],
-  topics: () => TOPICS.slice(),
-  count: topic => pool().filter(p => p.t === topic).length,
+  topics: () => typeof TOPICS !== 'undefined' ? TOPICS.slice() : ['Picture pages'],
+  count: topic => pool().filter(p => p.t === undefined || p.t === topic).length,
   review: (ids, label) => { if (!ids.length) return; PLAN_LABEL = label || 'Chosen prompts'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i), mixed: () => start('mixed'),
   mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
@@ -1143,15 +1148,15 @@ window.UIL_PRINT = {
     const {p, label} = mockPick(); if (!p) return null;
     const lined = n => Array.from({length: n}, (_, i) => `<div class="rwl"><b>Page ${i + 1}</b>${'<i></i>'.repeat(26)}</div>`).join('');
     const ps = a => a.map(x => `<p>${esc(x)}</p>`).join('');
-    const tips = `<ol class="jt">${p.tips.map(t => `<li>${esc(t.x)}${t.ex.map(([lab, q]) => `<div class="ex">${lab !== 'example' ? `<b>${esc(lab)}</b>` : ''}${ps(q)}</div>`).join('')}</li>`).join('')}</ol>` +
+    const tips = (!p.tips.length && CFG.judgeTips ? `<h3>${esc(CFG.judgeTipsHead)}</h3><ul class="jt">${CFG.judgeTips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + `<ol class="jt">${p.tips.map(t => `<li>${esc(t.x)}${t.ex.map(([lab, q]) => `<div class="ex">${lab !== 'example' ? `<b>${esc(lab)}</b>` : ''}${ps(q)}</div>`).join('')}</li>`).join('')}</ol>` +
       p.sm.map(s => `<div class="js"><h3>${esc(s.h.replace(/^Sample editorial: (\w)/, (m, c) => 'Sample editorial, ' + c))}</h3>${ps(s.p)}</div>`).join('');
-    const crit = `<table class="jc"><tr><th>Criterion</th><th>Yes</th><th>Partly</th><th>Not yet</th></tr>${CRIT.map(c => `<tr><td><b>${esc(c.n)}.</b> ${esc(c.d)}</td><td class="c"></td><td class="c"></td><td class="c"></td></tr>`).join('')}</table>` +
+    const crit = `<table class="jc"><tr><th>Criterion</th>${[...LVN].reverse().map(l => `<th>${l}</th>`).join('')}</tr>${CRIT.map(c => `<tr><td><b>${esc(c.n)}.</b> ${esc(c.d)}</td>${LVN.map(() => '<td class="c"></td>').join('')}</tr>`).join('')}</table>` +
       '<p style="margin:.1in 0 0;font-weight:600">Strengths</p><div class="rwc"></div><p style="margin:.06in 0 0;font-weight:600">Areas to work on</p><div class="rwc"></div>';
-    return {label, mixed: false, noSheet: true, noKey: true, testName: 'Fact sheet', count: 'one fact sheet', who: ['Contestant number', 'Conference'],
+    return {label, mixed: false, noSheet: true, noKey: true, testName: 'Fact sheet', count: 'one fact sheet', who: CFG.season ? ['Contestant number', 'Grade'] : ['Contestant number', 'Conference'],
       foot: 'The fact sheet from UIL’s past contest, as printed by UIL.',
       sections: [{items: [{num: '1', html: `<div class="fact">${factHTML(p, {meta: false, note: false})}</div>`}]}],
       extras: [{id: 'paper', name: 'Lined paper (3 pages)', title: 'lined paper', html: lined(3), on: false},
-               {id: 'tips', name: 'UIL’s contest tips and sample', title: 'contest tips and sample', note: 'From UIL’s key, which judges use and contestants get back after the contest.', html: tips, on: false},
+               {id: 'tips', name: CFG.season ? 'What judges look for, and UIL’s sample' : 'UIL’s contest tips and sample', title: CFG.season ? 'what judges look for' : 'contest tips and sample', note: 'From UIL’s key, which judges use and contestants get back after the contest.', html: tips, on: false},
                {id: 'guide', name: 'Judging criteria checklist', title: 'judging criteria', note: 'UIL’s journalism judging criteria for this contest, in this site’s words. Judges rank the entries; grammar, spelling and punctuation only separate entries of similar journalistic quality.', html: crit}]};
   },
 };

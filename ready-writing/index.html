@@ -1079,8 +1079,8 @@ window.UIL_PAGE = {
   key: 'rw', noun: ["prompt", "prompts"],
   store: () => store, save: () => save(),
   ready: () => BANK.length > 0, has: id => !!BYID[id],
-  topics: () => TOPICS.slice(),
-  count: topic => pool().filter(p => p.t === topic).length,
+  topics: () => typeof TOPICS !== 'undefined' ? TOPICS.slice() : ['Picture pages'],
+  count: topic => pool().filter(p => p.t === undefined || p.t === topic).length,
   review: (ids, label) => { if (!ids.length) return; PLAN_LABEL = label || 'Chosen prompts'; try { start(null, null, ids); } finally { PLAN_LABEL = null; } },
   topic: i => start('t', i), mixed: () => start('mixed'),
   mockTest: (y, l) => { openMock(); try { const r = document.querySelector('#mSrc [data-k=real]'); if (r && r.getAttribute('aria-pressed') !== 'true') r.click();
