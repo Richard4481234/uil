@@ -645,7 +645,7 @@ function keyWords(t) {
   return out;
 }
 const stem = w => w.replace(/(ing|ed|es|s|ly)$/, '');
-function sentences(t) { return String(t || '').replace(/\n+/g, ' ').split(/(?<=[.!?]["”’)]?)\s+/).map(s => s.trim()).filter(s => words(s) > 0); }
+function sentences(t) { return String(t || '').replace(/\n+/g, ' ').replace(/([.!?]["”’)]?)\s+/g, '$1\u0001').split('\u0001').map(s => s.trim()).filter(s => words(s) > 0); }
 
 // ---------- header totals
 function written() { return Object.values(store.ed).filter(e => e && words(e.tx) >= 50); }
@@ -1071,7 +1071,7 @@ try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n)
 // ---------- links from search, the coach and the start page (no study plan: essays aren't right or wrong)
 let PLAN_LABEL = null;
 window.UIL_PAGE = {
-  key: 'prw', noun: ['prompt', 'prompts'],
+  key: 'prw', noun: ["prompt", "prompts"],
   store: () => store, save: () => save(),
   ready: () => BANK.length > 0, has: id => !!BYID[id],
   topics: () => TOPICS.slice(),
