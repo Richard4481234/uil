@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"psp":2300};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"psp":2300,"pcp":1728};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -234,6 +234,9 @@ const CA = [
   {k: 'psp', path: 'aplus-spelling/', name: 'Spelling', grades: 'Grades 3–4, 5–6 and 7–8', store: 'apsp-practice-v1', noun: 'words', list: 'every word on the 2026–27 list',
    what: 'Each word read aloud with a short definition, five a minute at contest pace; type it and it’s graded the way UIL grades, capitals, hyphens and apostrophes included. Timed practice tests with the tiebreaker.',
    facts: [['Words', '50–110'], ['Pace', '5 a minute'], ['Scoring', '−1 a miss']]},
+  {k: 'pcp', path: 'aplus-chess-puzzle/', name: 'Chess Puzzle', grades: 'Grades 2–3, 4–5 and 6–8', store: 'apcp-practice-v1', noun: 'puzzles', tests: 108, years: '2018–2026',
+   what: 'Chess diagrams to read: check or checkmate, who’s ahead, the best move, mates in one to four, promotion, en passant and castling. Answer on a board you can move pieces on, then play out the line that shows why.',
+   facts: [['Puzzles', '20'], ['Time', '30 min'], ['Scoring', '+1 each']]},
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0;
