@@ -18,7 +18,8 @@
     "aplus-maps-graphs-charts": "apmg-practice-v1", "aplus-social-studies": "apss-practice-v1", "aplus-dictionary-skills": "apds-practice-v1", "aplus-listening": "apls-practice-v1",
     "aplus-spelling": "apsp-practice-v1", "aplus-chess-puzzle": "apcp-practice-v1", "aplus-ready-writing": "aprw-practice-v1", "aplus-editorial-writing": "aped-practice-v1",
     "aplus-creative-writing": "apcw-practice-v1",
-    "aplus-impromptu-speaking": "apim-practice-v1" };
+    "aplus-impromptu-speaking": "apim-practice-v1",
+    "aplus-storytelling": "apst-practice-v1" };
   // the entries a browser linked before 2026-12-05 already added to its account when it first signed in
   var FIRST = ["ns-practice-v1", "ca-practice-v1", "ma-practice-v1", "sc-practice-v1", "cs-practice-v1", "acct-practice-v1", "sv-practice-v1", "lc-practice-v1",
     "ss-practice-v1", "cie-practice-v1", "ce-practice-v1", "apns-practice-v1", "apca-practice-v1", "apma-practice-v1", "apsc-practice-v1"];

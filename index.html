@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":30,"fw":30,"nw":30,"hw":180,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":30,"fw":30,"nw":30,"hw":180,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -264,6 +264,9 @@ const CA = [
   {k: 'pim', path: 'aplus-impromptu-speaking/', name: 'Impromptu Speaking', grades: 'Grades 6–8', store: 'apim-practice-v1', noun: 'topics', speeches: 1, unit: 'speech', units: 'speeches', verb: 'given', list: 'every topic from 2017–18 through 2025–26',
    what: 'Draw three topics and keep one: three minutes to prepare, then a speech of up to five minutes with no notes. Practice with a timekeeper’s card, record yourself if you like, then rate the speech on UIL’s evaluation sheet.',
    facts: [['Prep', '3 min'], ['Speech', '≤ 5 min'], ['Notes', 'None']]},
+  {k: 'pst', path: 'aplus-storytelling/', name: 'Storytelling', grades: 'Grades 2–3', store: 'apst-practice-v1', noun: 'stories', speeches: 1, unit: 'telling', units: 'tellings', verb: 'told', list: 'every story from 2018–19 through 2025–26',
+   what: 'A grown-up reads one of UIL’s stories aloud, once, from UIL’s packet. Then tell it back in your own words, with no notes. Record it if you like, count the plot elements you told and go over it with UIL’s evaluation sheet.',
+   facts: [['Read aloud', 'Once'], ['Time limit', 'None'], ['Notes', 'None']]},
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0, ess = 0;
