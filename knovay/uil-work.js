@@ -13,6 +13,9 @@
 import { db } from "./uil-firebase.js";
 import { doc, collection, getDocs, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+// false until the database rules for work/ are published: signed-out students and students without a team see no invitation
+// (a student on a team sees the bar only if the database lets them read their sent pieces, whatever this says)
+var INVITE = false;
 var PG = window.UIL_PAGE || null;
 var A = null;                                  // window.KVAccount (uil-sync.js)
 var S = { list: [], coach: {}, loaded: "", loading: null, off: false, at: 0, err: "" };   // list: [{code, wid, d}] for this contest
@@ -127,7 +130,7 @@ function bar(where, p){
   var el = document.getElementById(where === "score" ? "kvwScore" : where === "practice" ? "kvwPrac" : "kvwRes");
   if (!el) return;
   css();
-  if (!A || !A.known || S.off || !p) { el.hidden = true; el.innerHTML = ""; return; }
+  if (!A || !A.known || S.off || !p || (!INVITE && (!A.user || !codes().length))) { el.hidden = true; el.innerHTML = ""; return; }
   var u = ui[where] || (ui[where] = {}), one = UNIT[0], cs = codes(), h = '<div class="kvw-card" data-where="' + where + '">';
   if (!A.user) h += "<h3>Want your coach to score this?</h3><p>Sign in and join your team, then send your " + esc(one) + " from here. Your coach scores it with UIL’s rubric and you see the score here.</p>"
     + '<div class="kvw-acts"><button type="button" class="btn" data-w="sign">Sign in</button></div>';
