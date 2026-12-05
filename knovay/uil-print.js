@@ -157,7 +157,7 @@
     test += `<p class="kvp-foot">Printed from UIL Practice, uil.knovay.com. ${mixed ? 'A mixed test: each question comes from a past UIL test, listed on the answer key.' : 'Questions from UIL’s past test, as printed by UIL.'}</p>`;
 
     const withSheet = d.sections.filter(s => !s.noSheet);
-    let sheet = head(`${title}: answer sheet`, sub, true, null);
+    let sheet = head(`${title}: answer sheet`, sub, true, d.noTest ? A.rules : null);   // no question pages: the rules go on the sheet
     sheet += `<div class="kvp-score">${(A.score || ['Right', 'Wrong', 'Score']).map(t => `<span>${esc(t)} <i></i></span>`).join('')}</div>`;
     if (d.sheetNote) sheet += `<p class="kvp-rules" style="font-size:.88em;margin:4px 0">${d.sheetNote}</p>`;
     for (const sec of withSheet) {
@@ -173,7 +173,7 @@
     }
     if (d.keyTail) key += `<section class="kvp-sec kvp-kt">${d.keyTail}</section>`;
 
-    const parts = [['test', test], ...(d.noSheet ? [] : [['sheet', sheet]]), ...(d.extras || []).map(x => [x.id, head(`${title}: ${esc(x.title)}`, sub, false, x.note || null) + `<div class="kvp-x">${x.html}</div>`]), ['key', key]];
+    const parts = [...(d.noTest ? [] : [['test', test]]), ...(d.noSheet ? [] : [['sheet', sheet]]), ...(d.extras || []).map(x => [x.id, head(`${title}: ${esc(x.title)}`, sub, false, x.note || null) + `<div class="kvp-x">${x.html}</div>`]), ['key', key]];
     const doc = root.querySelector('.kvp-doc');
     doc.innerHTML = parts.map(([id, h]) => `<article class="kvp-part kvp-p-${id}" data-part="${id}">${h}</article>`).join('');
     doc.querySelectorAll('.kvp-p-test .kvp-q, .kvp-p-test .kvp-tail, .kvp-x, .kvp-kt').forEach(paper);
@@ -190,7 +190,7 @@
     }
     // parts offered: the page's defaults, then whatever the visitor last chose this session
     const box = root.querySelector('.kvp-parts');
-    const all = [PARTS[0], ...(d.noSheet ? [] : [PARTS[1]]), ...(d.extras || []).map(x => [x.id, x.name]), PARTS[2]];
+    const all = [...(d.noTest ? [] : [PARTS[0]]), ...(d.noSheet ? [] : [PARTS[1]]), ...(d.extras || []).map(x => [x.id, x.name]), PARTS[2]];
     const want = Object.assign({test: true, sheet: d.sheet !== false, key: true}, ...(d.extras || []).map(x => ({[x.id]: x.on !== false})), A.chosen || {});
     box.innerHTML = all.map(([id, name]) => `<label><input type="checkbox" data-part="${id}"${want[id] ? ' checked' : ''}> ${esc(name)}</label>`).join('');
     box.onchange = sync; sync();
