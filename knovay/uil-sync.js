@@ -15,7 +15,7 @@ import { app, db } from "./uil-firebase.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
          sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { doc, runTransaction, getDoc, setDoc, deleteDoc, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, collection, getDocs, runTransaction, getDoc, setDoc, deleteDoc, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 var K = window.KVSync;
 var ALL = K ? K.ALL : [], OWN = K ? K.OWN : null, HUB = !OWN;
@@ -30,7 +30,9 @@ var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": 
   "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
   "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apsp-practice-v1": "psp",
   "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw" };
-var timer = null;
+var timer = null, teamsSeen = "";
+function teamsChanged(){ var k = JSON.stringify(state.teams || {}); if (k === teamsSeen) return; teamsSeen = k;
+  try { window.dispatchEvent(new CustomEvent("kv-teams")); } catch (e) {} }
 function pending(){ return uid ? ALL.some(function(k){ return K.journal(k, uid).e.length; }) : false; }
 function schedule(){ clearTimeout(timer); timer = setTimeout(function(){ sync(null); }, 2500); render(); }
 if (K) K.onChange(function(){ if (uid) schedule(); });
@@ -76,7 +78,7 @@ async function sync(want, quiet){
     });
     // the account has everything up to `sent`: drop those journal entries
     for (var k in sent) { var j = K.journal(k, me); j.e = j.e.filter(function(e){ return e.s > sent[k]; }); K.lset("kv-sync-j:" + me + ":" + k, JSON.stringify(j)); }
-    state.last = Date.now(); K.lset("kv-sync-last:" + me, String(state.last));
+    state.last = Date.now(); K.lset("kv-sync-last:" + me, String(state.last)); teamsChanged();
     if (!quiet && Object.keys(state.teams).length) shareTeams(false);
     return out;
   } catch (e) {
@@ -183,16 +185,18 @@ async function joinTeam(code, as, team){
   await setDoc(doc(db, "uilTeams", code, "members", uid), { name: as, joined: now, updated: now, c: {} });
   var entry = {}; entry[code] = { team: team.name || code, as: as, joined: now };
   await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true });
-  state.teams[code] = entry[code];
+  state.teams[code] = entry[code]; teamsChanged();
   await shareTeams(true);
   loadAsg();
 }
 async function dropTeam(code, removed){
   var name = (state.teams[code] && state.teams[code].team) || code;
-  if (!removed) { try { await deleteDoc(doc(db, "uilTeams", code, "members", uid)); } catch (e) {} }
+  if (!removed) {
+    try { var ws = await getDocs(collection(db, "uilTeams", code, "members", uid, "work")); for (var i = 0; i < ws.docs.length; i++) await deleteDoc(ws.docs[i].ref || doc(db, "uilTeams", code, "members", uid, "work", ws.docs[i].id)); } catch (e) {}   // writing sent to this coach
+    try { await deleteDoc(doc(db, "uilTeams", code, "members", uid)); } catch (e) {} }
   var entry = {}; entry[code] = deleteField();
   try { await setDoc(doc(db, "users", uid), { uilTeams: entry }, { merge: true }); } catch (e) {}
-  delete state.teams[code];
+  delete state.teams[code]; teamsChanged();
   var cached = K.parse(K.lget("uil-asg"));
   if (Array.isArray(cached.list)) { cached.list = cached.list.filter(function(a){ return a.team !== code; }); K.lset("uil-asg", JSON.stringify(cached)); }
   state.notice = removed ? "You're no longer on the team " + name + "." : "You left " + name + ".";
@@ -250,13 +254,16 @@ window.addEventListener("storage", function(e){                 // changed in an
 var listeners = [];
 window.KVAccount = {
   get user(){ return user; }, get known(){ return authKnown; }, db: db,
+  get teams(){ return Object.assign({}, state.teams); },             // {code: {team, as, joined}}; "kv-teams" fires when it changes
   signIn: function(){ openSign(); },
+  join: function(){ if (uid) openJoin(); else openSign(); },
   onChange: function(f){ listeners.push(f); if (authKnown) f(user); }
 };
 if (auth) onAuthStateChanged(auth, async function(u){
   authKnown = true; user = u; uid = u ? u.uid : null;
   listeners.forEach(function(f){ try { f(u); } catch (e) {} });
   if (uid && K.uid() !== uid) K.link(uid);           // first sign-in on this browser
+  if (!uid) { state.teams = {}; teamsChanged(); }
   if (uid) state.last = +K.lget("kv-sync-last:" + uid) || 0;
   render();
   if (uid) { var u0 = K.parse(K.lget("uil-asg")); if (u0.uid && u0.uid !== uid) K.ldel("uil-asg"); await pull(); loadAsg(); syncPrefs(); }
@@ -430,7 +437,7 @@ function drawJoin(found, msg){
       : '<p>Your coach gives you a six-letter team code.</p>')
     + '<form novalidate>' + (found ? '' : '<label for="kv-code">Team code</label><input id="kv-code" autocomplete="off" spellcheck="false" maxlength="9" required>')
     + '<label for="kv-as">Your name, as your coach will see it</label><input id="kv-as" autocomplete="name" maxlength="60" required value="' + esc(found ? found.as : name) + '">'
-    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores, when you last practiced, and your progress on the team’s assignments. For the writing contests: how many pieces you have written, how many under contest time, and the scores you gave them. Not your essays, stories, drafts or individual answers. You can leave the team at any time from this menu.</div>'
+    + '<div class="share">Your coach will see this name and, for each contest: how many questions you have answered and got right (overall and by topic), how many are on your retry list, your best past-test scores, when you last practiced, and your progress on the team’s assignments. For the writing contests: how many pieces you have written, how many under contest time, and the scores you gave them. Not your essays, stories, drafts or individual answers, unless you send a piece to your coach yourself. You can leave the team at any time from this menu.</div>'
     + '<button class="go" type="submit">' + (found ? "Join " + esc(found.t.name) : "Find my team") + '</button></form>'
     + '<div class="msg" role="status">' + (msg ? esc(msg) : "") + '</div></div>';
   dlg.querySelector(".x").onclick = closeSign;

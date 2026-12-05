@@ -406,6 +406,7 @@ footer{padding-bottom:92px}
   <p class="loading" id="loading">Loading prompts…</p>
 
   <section class="view" id="home" hidden>
+    <div class="kvw" id="kvwNews" hidden></div>
     <div class="panel filters" aria-label="Which prompts to use" id="filters"></div>
     <div class="specials" id="specials"></div>
     <div class="sheethead"><h2>Practice by kind of writing</h2><span class="muted" id="matchNote"></span></div>
@@ -476,6 +477,7 @@ footer{padding-bottom:92px}
       <button class="btn" type="button" id="scAnother">Write another</button>
     </div>
     <p class="hint" id="scHint"></p>
+    <div class="kvw" id="kvwScore" hidden></div>
   </section>
 
   <section class="view" id="mockset" hidden>
@@ -1091,6 +1093,24 @@ function planSearchNow() {   // #q=<id>,<id>…: prompts opened from /search/
 }
 function planReviewNow() { history.replaceState(null, '', location.pathname + location.search); return false; }
 
+// ---------- "Send it to your coach" (knovay/uil-work.js)
+const kvwTell = (...a) => { try { if (window.UILWork) UILWork.view(...a); } catch (e) {} };
+const kvwMk = x => !x.mk ? (x.ms ? `${mmss(x.ms)} writing` : '') : x.mk.label === 'Left unfinished' ? 'Left unfinished under contest conditions' : `Contest conditions (${x.mk.label}${x.mk.used ? ', ' + mmss(x.mk.used) : ''})`;
+Object.assign(window.UIL_PAGE, {
+  unit: ["essay", "essays"],
+  piece: id => { const p = BYID[id]; if (!p) return null; const x = store.ed[id] || {}, sc = x.sc && isFinite(x.sc.pts) ? x.sc : null, n = words(x.tx);
+    return {key: id, id, ti: x.ti || '', tx: x.tx || '', wc: n, ok: n >= 20, why: 'Write at least 20 words, then send it to your coach.',
+      lab: `${testName(p)}, ${AP ? 'Topic: ' + p.h : topicName(p)}`, q: String(shortQ(p)).slice(0, 900), mk: kvwMk(x),
+      self: sc ? {pts: sc.pts, max: CFG.scale.max, lv: (sc.lv || []).slice(), rows: RUB.rows.map((r, i) => ({n: r.n, l: sc.lv && sc.lv[i] >= 0 ? RUB.levels[sc.lv[i]] : ''})), cm: {s: (sc.cm || {}).s || '', i: (sc.cm || {}).i || ''}} : null}; },
+  can: key => !!BYID[key],
+  open: key => openScore(key, 'essays'),
+  now: () => ({v: view, id: view === 'score' && typeof SC !== 'undefined' && SC ? SC.id : view === 'practice' && typeof curP === 'function' && curP() ? curP().id : null}),
+});
+openScore = (f => function (id) { const r = f.apply(this, arguments); kvwTell('score', id); return r; })(openScore);
+$('#scSave').addEventListener('click', () => { if (SC) kvwTell('score', SC.id); });
+renderEssays = (f => function () { const r = f.apply(this, arguments); kvwTell('list'); return r; })(renderEssays);
+renderHome = (f => function () { const r = f.apply(this, arguments); kvwTell('home'); return r; })(renderHome);
+
 // ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
 const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
@@ -1130,5 +1150,6 @@ window.UIL_PRINT = {
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>
 <script type="module" src="../knovay/uil-sync.js"></script>
+<script type="module" src="../knovay/uil-work.js"></script>
 </body>
 </html>

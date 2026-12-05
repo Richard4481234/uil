@@ -362,6 +362,7 @@ footer{padding-bottom:92px}
   <p class="loading" id="loading">Loading the stories…</p>
 
   <section class="view" id="home" hidden>
+    <div class="kvw" id="kvwNews" hidden></div>
     <div class="panel filters" aria-label="Which stories to use" id="filters"></div>
     <div class="specials" id="specials"></div>
     <div class="sheethead"><h2>Practice by kind of headline</h2><span class="muted" id="matchNote"></span></div>
@@ -393,6 +394,7 @@ footer{padding-bottom:92px}
         <p class="hint" id="pHint">Saved on this device as you type.</p>
         <div class="sidecard" id="pChecks"></div>
         <div class="keyc" id="pKey" hidden></div>
+        <div class="kvw" id="kvwPrac" hidden></div>
       </div>
     </div>
   </section>
@@ -430,6 +432,7 @@ footer{padding-bottom:92px}
     </div>
     <ol class="res" id="rList"></ol>
     <div class="acts"><button class="btn pri" type="button" id="rAgain">Another contest</button></div>
+    <div class="kvw" id="kvwRes" hidden></div>
   </section>
 
   <section class="view" id="essays" hidden>
@@ -897,6 +900,28 @@ function planSearchNow() {   // #q=<id>,<id>…: prompts opened from /search/
 }
 function planReviewNow() { history.replaceState(null, '', location.pathname + location.search); return false; }
 
+// ---------- "Send it to your coach" (knovay/uil-work.js)
+const kvwTell = (...a) => { try { if (window.UILWork) UILWork.view(...a); } catch (e) {} };
+const kvwItem = id => { const p = BYID[id]; if (!p) return null; const x = store.ed[id] || {}, ln = Array.isArray(x.ln) ? x.ln : [];
+  return {id, lab: `${testName(p)}, story ${p.n}`, sp: p.sp, ln: p.ln.map((L, i) => norm(ln[i] || '')), cnt: p.ln.map((L, i) => ({c: count(ln[i] || ''), a: L.a, b: L.b, n: lineName(p, i)}))}; };
+Object.assign(window.UIL_PAGE, {
+  unit: ["headline", "headlines"],
+  piece: id => { const p = BYID[id]; if (!p) return null; const x = store.ed[id] || {}, it = kvwItem(id);
+    return {key: id, id, ti: '', tx: it.ln.join(' / '), wc: 0, ok: it.ln.some(Boolean), why: 'Write the headline, then send it to your coach.',
+      lab: it.lab, q: p.sp, mk: x.mk ? `Contest conditions (${x.mk})` : '', self: null, items: [it]}; },
+  set: (ids, label) => { const its = ids.map(kvwItem).filter(i => i && i.ln.some(Boolean)), last = store.mx[store.mx.length - 1] || {};
+    return {key: `set:${label}:${last.label === label ? last.at || 0 : 0}`, id: '', ti: '', tx: its.map(i => i.ln.join(' / ')).join('\n'), wc: 0, ok: its.length > 0,
+      why: 'Write at least one headline, then send them to your coach.', lab: `${label}: ${its.length} headline${its.length === 1 ? '' : 's'} under contest conditions`, q: '', mk: 'Contest conditions', self: null, items: its}; },
+  can: key => !!BYID[key],
+  open: key => start(null, null, [key], 'My headlines'),
+  now: () => ({v: view, id: view === 'score' && typeof SC !== 'undefined' && SC ? SC.id : view === 'practice' && typeof curP === 'function' && curP() ? curP().id : null}),
+});
+openStory = (f => function () { const r = f.apply(this, arguments); const p = curP(); if (p) kvwTell('practice', p.id); return r; })(openStory);
+$('#pCheck').addEventListener('click', () => { const p = curP(); if (p) kvwTell('practice', p.id); });
+showResults = (f => function (ids, V, note, label) { const r = f.apply(this, arguments); kvwTell('results', ids, label); return r; })(showResults);
+renderEssays = (f => function () { const r = f.apply(this, arguments); kvwTell('list'); return r; })(renderEssays);
+renderHome = (f => function () { const r = f.apply(this, arguments); kvwTell('home'); return r; })(renderHome);
+
 // ---------- printable tests (knovay/uil-print.js lays out the paper: test, answer sheet and key)
 const PR_TXT = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 const PR_SRC = (p, num) => `${p.y} ${PR_TXT(LEVELS[p.l])}, ${num}`;
@@ -930,5 +955,6 @@ window.UIL_PRINT = {
 <script src="../knovay/uil-labs.js" defer></script>
 <script type="module" src="../knovay/uil-firebase.js"></script>
 <script type="module" src="../knovay/uil-sync.js"></script>
+<script type="module" src="../knovay/uil-work.js"></script>
 </body>
 </html>
