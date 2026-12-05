@@ -82,6 +82,16 @@ h2{font:700 28px/1.1 Tinos,serif;margin:0}
 .timebar i{display:block;height:100%;width:100%;background:var(--ink);transition:width .25s linear}
 @media(prefers-reduced-motion:reduce){.timebar i{transition:none}}
 .xmsg{min-height:24px;margin-top:10px;font-size:15px;color:var(--soft)}
+/* the answer sheet under a mock-test problem: open any blank, answered ones are locked */
+.xsheet{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
+.xsh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.xsh .owe{color:var(--amber);font-weight:600}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
+.xs{min-height:34px;padding:0;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:600 13px "Public Sans",system-ui,sans-serif;cursor:pointer}
+.xs:hover:not(:disabled){border-color:var(--ink)}
+.xs.a{background:var(--tint);border-color:transparent;color:var(--soft);cursor:default}
+.xs.s{border-style:dashed;border-color:var(--amber);color:var(--amber)}
+.xs[aria-current=true]{background:var(--yel);border-color:#141518;color:#141518}
 .topics{columns:2 360px;column-gap:48px;margin-top:6px}
 .tgroup{break-inside:avoid;margin:14px 0 4px;font:600 14px "Public Sans",sans-serif;color:var(--soft);display:flex;align-items:center;gap:8px}
 .tgroup i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
@@ -453,10 +463,10 @@ footer{padding-bottom:92px}
       <h2>Mock test</h2>
       <p>80 problems and 30 minutes, just like the real test. Have your calculator ready.</p>
       <ul class="rules">
-        <li>Work in order. Enter locks in your answer and moves you to the next problem.</li>
-        <li>You may skip a problem, but a skip before your last answer is scored like a wrong one (−4). Blanks after your last answer cost nothing.</li>
+        <li>Enter locks in your answer and moves you to the next problem.</li>
+        <li>You may skip a problem and come back to it: choose Skip, or open any blank on the answer sheet under the problem. A problem still blank at the end is scored like a wrong one (−4) if it comes before your last answer. Blanks after your last answer cost nothing.</li>
         <li>Nothing is graded until the end.</li>
-        <li>When the clock hits 0:00 the test ends. Whatever is written in the current blank counts, like writing down the number on your display.</li>
+        <li>When the clock hits 0:00 the test ends. Whatever is written in a blank counts, like writing down the number on your display.</li>
         <li>Scoring is UIL's: +5 for each right answer and −4 for each wrong or skipped one, up to your last attempted problem.</li>
       </ul>
       <div class="chips" id="mSrc"></div>
@@ -476,7 +486,8 @@ footer{padding-bottom:92px}
       <form id="xForm" autocomplete="off"><div id="xProb"></div></form>
       <div class="xmsg" id="xMsg" role="status" aria-live="polite"></div>
       <div class="acts"><button class="btn pri" type="submit" form="xForm">Next problem</button><button class="btn" type="button" id="xSkip">Skip</button><button class="btn lnk" type="button" id="xTurnIn">Turn in test</button></div>
-      <p class="hint">Enter locks in your answer and moves on. You'll see your score and every answer when the test ends.</p>
+      <p class="hint">Enter locks in your answer and moves on. Skip leaves a problem blank; open it again from the answer sheet below. A blank before your last answer is scored like a wrong answer. You'll see your score and every answer when the test ends.</p>
+      <div class="xsheet" aria-label="Answer sheet"><div class="xsh" id="xSum"></div><div class="xgrid" id="xGrid"></div></div>
     </div>
   </section>
 
@@ -648,8 +659,8 @@ function render(s, inl) {
         i = j + 1; continue;
       }
     }
-    // one-letter subscripts written x_o
-    if (ch === '_' && /[A-Za-z0-9]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
+    // one-letter subscripts written x_o, or σ_x
+    if (ch === '_' && /[A-Za-z0-9α-ωΑ-Ω]/.test(s[i - 1] || '') && /[A-Za-z0-9]/.test(s[i + 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
       h += `<sub>${esc(s[i + 1])}</sub>`; i += 2; continue;
     }
     // answer blanks
@@ -1345,17 +1356,21 @@ function mockPick() {   // the questions of a mock test: the Start button and Pr
 }
 $('#mStart').addEventListener('click', () => {
   const {list, label} = mockPick();
-  M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, res: [], start: Date.now(), deadline: Date.now() + MOCK_MS};
+  M = {key: mSrc === 'real' ? `${+$('#mYear').value}-${+$('#mLevel').value}` : null, label, ids: list.map(p => p.id), i: 0, ans: {}, seen: {}, draft: {}, start: Date.now(), deadline: Date.now() + MOCK_MS};
   // warm up the figures so they show the moment a geometry problem comes up
   for (const p of list) if (p.img) { const im = new Image(); im.src = `fig/${p.id}.png`; }
   show('exam'); xRender();
   clearInterval(xTimer); xTimer = setInterval(xTick, 250); xTick();
 });
+const SKIP_COST = 4;   // a blank before the last answer is scored like a wrong one: −4
 function xRender() {
   const p = BYID[M.ids[M.i]];
+  M.seen[M.i] = true;
   $('#xCount').textContent = `Problem ${M.i + 1} of ${M.ids.length}`;
   $('#xProb').innerHTML = probHTML(p, 'xAns');
+  $('#xAns').value = M.draft[M.i] || '';
   $('#xMsg').textContent = '';
+  xSheet();
   $('#xAns').focus({preventScroll: true});
 }
 function xTick() {
@@ -1366,23 +1381,46 @@ function xTick() {
   $('#xClock').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
   $('#xBar').style.width = (100 * left / MOCK_MS) + '%';
 }
-function xAdvance() { if (M.i + 1 >= M.ids.length) finishMock('done'); else { M.i++; xRender(); } }
 $('#xForm').addEventListener('submit', e => {
   e.preventDefault();
   if (!M || M.done) return;
   const v = $('#xAns').value;
-  if (!v.trim()) { $('#xMsg').textContent = 'Write an answer, or choose Skip. A skip before your last answer is scored like a wrong one.'; $('#xAns').focus(); return; }
+  if (!v.trim()) { $('#xMsg').textContent = 'Write an answer, or choose Skip to leave this one blank and come back to it.'; $('#xAns').focus(); return; }
   const p = BYID[M.ids[M.i]], g = grade(v, p);
   if (g.why === 'unread') { $('#xMsg').textContent = 'Type a number, like 6.91, -0.0176 or 1.76x10^-2.'; $('#xAns').focus(); return; }
-  M.res.push({id: p.id, given: v, ok: g.ok, sd: !!g.sd});
-  xAdvance();
+  M.ans[M.i] = {id: p.id, given: v, ok: g.ok, sd: !!g.sd}; delete M.draft[M.i];
+  xOnward();
 });
+// ---------- skipping: the answer sheet under the problem. Answered blanks are locked; a skipped or unreached one opens any time.
+// Every problem up to the last one answered is graded, so a blank among them is scored like a wrong answer.
+function xNext(from) {   // the next blank after `from`, wrapping round to skipped ones; -1 when every blank is filled
+  const n = M.ids.length;
+  for (let k = 1; k < n; k++) { const j = (from + k) % n; if (!M.ans[j]) return j; }
+  return -1;
+}
+function xLast() { let last = 0; for (const j in M.ans) last = Math.max(last, +j + 1); return last; }
+function xSheet() {
+  const last = xLast(), n = M.ids.length;
+  let answered = 0, skipped = 0, owed = 0;
+  for (let j = 0; j < n; j++) { if (M.ans[j]) answered++; else { if (M.seen[j] && j !== M.i) skipped++; if (j < last) owed++; } }
+  $('#xSum').innerHTML = `<span>${answered} answered · ${skipped} skipped</span><span${owed ? ' class="owe"' : ''}>${owed ? `${owed} blank${owed === 1 ? '' : 's'} before your last answer: −${SKIP_COST * owed} if left blank` : 'No blanks before your last answer'}</span>`;
+  $('#xGrid').innerHTML = M.ids.map((id, j) => { const p = BYID[id], st = M.ans[j] ? 'a' : j !== M.i && M.seen[j] ? 's' : '';
+    return `<button type="button" class="xs${st ? ' ' + st : ''}" data-i="${j}" aria-current="${j === M.i}"${M.ans[j] ? ' disabled' : ''} aria-label="Problem ${p.n}: ${M.ans[j] ? 'answered' : st === 's' ? 'skipped' : 'blank'}">${p.n}</button>`; }).join('');
+}
+function xKeep() { const inp = $('#xAns'); if (inp && M && !M.done && !M.ans[M.i]) { if (inp.value) M.draft[M.i] = inp.value; else delete M.draft[M.i]; } }
+function xGo(j, msg) { M.i = j; xRender(); $('#xMsg').textContent = msg || ''; }
+function xOnward(msg) {   // after an answer or a skip: the next blank, back round to the skipped ones, or the end
+  const j = xNext(M.i);
+  if (j < 0) { finishMock('done'); return; }
+  xGo(j, (j < M.i ? `Back to problem ${BYID[M.ids[j]].n}, which you skipped. ` : '') + (msg || ''));
+}
 $('#xSkip').addEventListener('click', () => {
   if (!M || M.done) return;
-  const p = BYID[M.ids[M.i]];
-  M.res.push({id: p.id, given: '', ok: false, skipped: true});
-  xAdvance();
+  if (xNext(M.i) < 0) { $('#xMsg').textContent = 'This is the only blank left. Answer it, or turn in your test.'; $('#xAns').focus(); return; }
+  const p = BYID[M.ids[M.i]]; delete M.draft[M.i];
+  xOnward(`Skipped problem ${p.n}. If it is still blank at the end and comes before your last answer, it costs ${SKIP_COST} points.`);
 });
+$('#xGrid').addEventListener('click', e => { const b = e.target.closest('.xs'); if (!b || b.disabled || !M || M.done || +b.dataset.i === M.i) return; xKeep(); xGo(+b.dataset.i); $('#xCount').scrollIntoView({block: 'nearest'}); });
 $('#xTurnIn').addEventListener('click', () => {
   if (!xArmed) { xArmed = true; $('#xTurnIn').textContent = 'Click again to turn in your test'; setTimeout(() => { xArmed = false; $('#xTurnIn').textContent = 'Turn in test'; }, 4000); return; }
   xArmed = false; $('#xTurnIn').textContent = 'Turn in test'; finishMock('turnin');
@@ -1391,26 +1429,25 @@ const mmss = ms => { const t = Math.round(ms / 1000); return `${Math.floor(t / 6
 function finishMock(reason) {
   clearInterval(xTimer);
   if (!M || M.done) return;
-  const cur = $('#xAns');
-  if (cur && cur.value.trim() && M.res.length === M.i) { const p = BYID[M.ids[M.i]], g = grade(cur.value, p); if (g.why !== 'unread') M.res.push({id: p.id, given: cur.value, ok: g.ok, sd: !!g.sd}); }
+  xKeep();   // whatever is written in a blank counts, like writing down the number on your display
+  for (const j in M.draft) if (!M.ans[j] && M.draft[j].trim()) { const p = BYID[M.ids[j]], g = grade(M.draft[j], p); if (g.why !== 'unread') M.ans[j] = {id: p.id, given: M.draft[j], ok: g.ok, sd: !!g.sd}; }
   M.done = true;
   const used = Math.min(MOCK_MS, Date.now() - M.start);
-  // trailing skips after the last answer are not attempted, so they carry no penalty
-  let last = M.res.length; while (last > 0 && M.res[last - 1].skipped) last--;
-  const graded = M.res.slice(0, last);
+  // every problem up to the last one answered is graded; a blank among them counts like a wrong answer
+  const last = xLast(), graded = M.ids.slice(0, last).map((id, j) => M.ans[j] || {id, given: '', ok: false, skipped: true});
   for (const r of graded) record(BYID[r.id], r.ok);
-  const right = graded.filter(r => r.ok).length, sd = graded.filter(r => r.sd).length, skipped = graded.filter(r => r.skipped).length;
+  const answered = Object.keys(M.ans).length, right = graded.filter(r => r.ok).length, sd = graded.filter(r => r.sd).length, skipped = graded.filter(r => r.skipped).length;
   const incorrect = last - right - sd;
   const score = 5 * right - 4 * (last - right);
   const tb = graded.reduce((s, r) => { const k = BYID[r.id].k; return s + (k > 0 ? (r.ok ? 5 : r.sd ? 3 : 0) : 0); }, 0);
-  const why = reason === 'time' ? `time ran out on problem ${M.i + 1}` : reason === 'turnin' ? `turned in at problem ${M.i + 1}` : 'all 80 problems done';
+  const why = reason === 'time' ? `time ran out with ${answered} answered` : reason === 'turnin' ? `turned in with ${answered} answered` : `all ${M.ids.length} problems answered`;
   $('#rScore').textContent = `${signed(score)} pts`;
   $('#rTitle').textContent = `${M.label}: ${why}`;
-  $('#rFigs').innerHTML = [['Last attempted', last], ['Right (+5)', right], ['Wrong or skipped (−4)', last - right], ['Not graded (no penalty)', M.ids.length - last], ['Time used', mmss(used)]]
+  $('#rFigs').innerHTML = [['Last attempted', last], ['Right (+5)', right], ['Wrong (−4)', last - right - skipped], ['Skipped (−4)', skipped], ['Not graded (no penalty)', M.ids.length - last], ['Time used', mmss(used)]]
     .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join('');
   lastMissed = graded.filter(r => !r.ok).map(r => r.id);
-  $('#rActs').innerHTML = `<button class="btn pri" type="button" data-a="mock">Take another mock test</button>` + (lastMissed.length ? `<button class="btn" type="button" data-a="retry">Practice the ${lastMissed.length} you missed</button>` : '') + `<button class="btn lnk" type="button" data-a="home">Back to topics</button>`;
-  $('#rList').innerHTML = gradedItems(M.res);
+  $('#rActs').innerHTML = `<button class="btn pri" type="button" data-a="mock">Take another mock test</button>` + (lastMissed.length ? `<button class="btn" type="button" data-a="retry">Practice the ${lastMissed.length} you missed or skipped</button>` : '') + `<button class="btn lnk" type="button" data-a="home">Back to topics</button>`;
+  $('#rList').innerHTML = gradedItems(graded);
   if (!$('#exam').hidden) show('results');
 }
 
