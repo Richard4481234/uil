@@ -29,7 +29,7 @@ var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": 
   "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc",
   "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
   "apmg-practice-v1": "pmg", "apss-practice-v1": "pss", "apds-practice-v1": "pds", "apls-practice-v1": "pls", "apsp-practice-v1": "psp",
-  "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw" };
+  "apcp-practice-v1": "pcp", "aprw-practice-v1": "prw", "aped-practice-v1": "ped", "apcw-practice-v1": "pcw", "apim-practice-v1": "pim" };
 var timer = null, teamsSeen = "";
 function teamsChanged(){ var k = JSON.stringify(state.teams || {}); if (k === teamsSeen) return; teamsSeen = k;
   try { window.dispatchEvent(new CustomEvent("kv-teams")); } catch (e) {} }
@@ -105,13 +105,24 @@ function summarize(k, m){
    how many under contest time (Headline Writing: contests of six stories), and the scores the student gave their own work.
    [min words, the page's score scale, "jw" = the journalism pages' word count] — t_sync_write.py checks these against the pages. */
 var WRITE = { "rw-practice-v1": [50, 30], "aprw-practice-v1": [50, 200], "ew-practice-v1": [50, 20, "jw"], "fw-practice-v1": [50, 20, "jw"], "nw-practice-v1": [50, 20, "jw"],
-  "aped-practice-v1": [50, 12, "jw"], "apcw-practice-v1": [20, 20], "hw-practice-v1": [0, 0] };
+  "aped-practice-v1": [50, 12, "jw"], "apcw-practice-v1": [20, 20], "hw-practice-v1": [0, 0],
+  "apim-practice-v1": [0, 40, "sp"] };   // A+ Impromptu Speaking: speeches (sp) of at least 20 seconds, contest rounds, self-ratings out of 40
 function words(t, jw){
   var s = String(t || "");
   if (jw) return (s.match(/[A-Za-z0-9$][A-Za-z0-9\u2019'\u2019.,%$-]*/g) || []).filter(function(w){ return /[A-Za-z0-9]/.test(w); }).length;
   return (s.match(/[A-Za-z0-9][A-Za-z0-9\u2019'\u2019-]*/g) || []).length;
 }
 function summarizeWriting(k, m){
+  if (WRITE[k][2] === "sp") {
+    var sp = m.sp && typeof m.sp === "object" ? m.sp : {}, gw = 0, gx = 0, gs = [];
+    for (var sid in sp) { var s = sp[sid]; if (!s || typeof s !== "object") continue;
+      if ((+s.ms || 0) >= 20000) { gw++; if (s.mk) gx++; }
+      if (s.sc && typeof s.sc.pts === "number" && isFinite(s.sc.pts)) gs.push(s.sc.pts); }
+    if (!gw && !gs.length) return null;
+    var go = { w: gw, x: gx, at: state.at[k] || 0 };
+    if (gs.length) { go.n = gs.length; go.b = Math.max.apply(null, gs); go.v = Math.round(10 * gs.reduce(function(a, v){ return a + v; }, 0) / gs.length) / 10; go.mx = 40; }
+    return go;
+  }
   var spec = WRITE[k], ed = m.ed && typeof m.ed === "object" ? m.ed : {}, w = 0, x = 0, sc = [], hw = k === "hw-practice-v1";
   for (var id in ed) { var e = ed[id]; if (!e || typeof e !== "object") continue;
     var done = hw ? Array.isArray(e.ln) && e.ln.some(function(v){ return String(v || "").trim(); }) : words(e.tx, spec[2]) >= spec[0];
