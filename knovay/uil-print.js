@@ -116,7 +116,7 @@
 
   function head(title, sub, who, rules) {
     return `<header class="kvp-h"><div class="kvp-t"><b>${title}</b><span>${sub}</span></div>` +
-      (who ? `<div class="kvp-who"><span>Name <i></i></span><span>School <i></i></span></div>` : '') +
+      (who ? `<div class="kvp-who">${(who === true ? ['Name', 'School'] : who).map(w => `<span>${esc(w)} <i></i></span>`).join('')}</div>` : '') +
       (rules ? `<p class="kvp-rules">${rules}</p>` : '') + '</header>';
   }
 
@@ -148,16 +148,16 @@
     const d = D, mixed = d.mixed;
     const sub = esc(d.label.replace(/\b(Test [A-C](?: \([^)]*\))?) test$/, '$1'));   // "Grades 4–6, Test B test" reads "Grades 4–6, Test B"
     const title = esc(A.contest);
-    let test = head(title, sub, true, A.rules);
+    let test = head(title, sub, d.who || true, A.rules);
     for (const sec of d.sections.filter(s => !s.noTest)) {
       test += `<section class="kvp-sec">${sec.title ? `<h3>${sec.title}</h3>` : ''}${sec.note ? `<p class="kvp-note">${sec.note}</p>` : ''}<div class="kvp-qs${sec.cols === 2 ? ' c2' : ''}">` +
         sec.items.map(it => `<div class="kvp-q${it.long ? ' long' : ''}" data-q="${esc(it.num)}">${it.html}</div>`).join('') + '</div></section>';
     }
     if (d.tail) test += `<section class="kvp-sec kvp-tail${d.tailBreak === false ? ' nb' : ''}">${d.tail}</section>`;
-    test += `<p class="kvp-foot">Printed from UIL Practice, uil.knovay.com. ${mixed ? 'A mixed test: each question comes from a past UIL test, listed on the answer key.' : 'Questions from UIL’s past test, as printed by UIL.'}</p>`;
+    test += `<p class="kvp-foot">Printed from UIL Practice, uil.knovay.com. ${d.foot || (mixed ? 'A mixed test: each question comes from a past UIL test, listed on the answer key.' : 'Questions from UIL’s past test, as printed by UIL.')}</p>`;
 
     const withSheet = d.sections.filter(s => !s.noSheet);
-    let sheet = head(`${title}: answer sheet`, sub, true, d.noTest ? A.rules : null);   // no question pages: the rules go on the sheet
+    let sheet = head(`${title}: answer sheet`, sub, d.who || true, d.noTest ? A.rules : null);   // no question pages: the rules go on the sheet
     sheet += `<div class="kvp-score">${(A.score || ['Right', 'Wrong', 'Score']).map(t => `<span>${esc(t)} <i></i></span>`).join('')}</div>`;
     if (d.sheetNote) sheet += `<p class="kvp-rules" style="font-size:.88em;margin:4px 0">${d.sheetNote}</p>`;
     for (const sec of withSheet) {
@@ -173,7 +173,7 @@
     }
     if (d.keyTail) key += `<section class="kvp-sec kvp-kt">${d.keyTail}</section>`;
 
-    const parts = [...(d.noTest ? [] : [['test', test]]), ...(d.noSheet ? [] : [['sheet', sheet]]), ...(d.extras || []).map(x => [x.id, head(`${title}: ${esc(x.title)}`, sub, false, x.note || null) + `<div class="kvp-x">${x.html}</div>`]), ['key', key]];
+    const parts = [...(d.noTest ? [] : [['test', test]]), ...(d.noSheet ? [] : [['sheet', sheet]]), ...(d.extras || []).map(x => [x.id, head(`${title}: ${esc(x.title)}`, sub, false, x.note || null) + `<div class="kvp-x">${x.html}</div>`]), ...(d.noKey ? [] : [['key', key]])];   // noKey: Ready Writing has no answer key
     const doc = root.querySelector('.kvp-doc');
     doc.innerHTML = parts.map(([id, h]) => `<article class="kvp-part kvp-p-${id}" data-part="${id}">${h}</article>`).join('');
     doc.querySelectorAll('.kvp-p-test .kvp-q, .kvp-p-test .kvp-tail, .kvp-x, .kvp-kt').forEach(paper);
@@ -190,12 +190,12 @@
     }
     // parts offered: the page's defaults, then whatever the visitor last chose this session
     const box = root.querySelector('.kvp-parts');
-    const all = [...(d.noTest ? [] : [PARTS[0]]), ...(d.noSheet ? [] : [PARTS[1]]), ...(d.extras || []).map(x => [x.id, x.name]), PARTS[2]];
+    const all = [...(d.noTest ? [] : [[PARTS[0][0], d.testName || PARTS[0][1]]]), ...(d.noSheet ? [] : [PARTS[1]]), ...(d.extras || []).map(x => [x.id, x.name]), ...(d.noKey ? [] : [PARTS[2]])];
     const want = Object.assign({test: true, sheet: d.sheet !== false, key: true}, ...(d.extras || []).map(x => ({[x.id]: x.on !== false})), A.chosen || {});
     box.innerHTML = all.map(([id, name]) => `<label><input type="checkbox" data-part="${id}"${want[id] ? ' checked' : ''}> ${esc(name)}</label>`).join('');
     box.onchange = sync; sync();
     root.querySelector('[data-a="mix"]').hidden = !mixed;
-    root.querySelector('.kvp-bar h2').innerHTML = `Print this test<small>${title} · ${sub}${d.count ? ` · ${d.count}` : ''}</small>`;
+    root.querySelector('.kvp-bar h2').innerHTML = `${esc(A.printTitle || 'Print this test')}<small>${title} · ${sub}${d.count ? ` · ${d.count}` : ''}</small>`;
   }
   function sync() {
     const on = {};
