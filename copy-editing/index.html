@@ -853,7 +853,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(stor
 if (!Array.isArray(store.n) || store.n.length !== 4) store.n = [0, 0, 0, 0];
 for (const k of ['t', 'h', 'mk', 'p2', 'br']) if (!store[k]) store[k] = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), pt: [1, 2], order: 'easy', len: 20}, store.f || {});
+const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), pt: [1, 2], order: 'easy', len: 20}, store.f || {}); if (!store.v18) { if (store.f && Array.isArray(filt.yr)) for (const y of [2018, 2019, 2020]) if (YEARS.includes(y) && !filt.yr.includes(y)) filt.yr.push(y); store.v18 = 1; }   // saved year filters from before the 2018–2020 tests
 if (!Array.isArray(filt.pt) || !filt.pt.length) filt.pt = [1, 2];
 
 // ---------- Part 1: the sentence with its choices in place

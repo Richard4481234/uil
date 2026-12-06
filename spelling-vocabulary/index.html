@@ -729,7 +729,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(stor
 store.s = Object.assign({rate: 0.85, readDef: true, showDef: true, auto: true, voice: ''}, store.s || {});
 store.h = store.h || {}; store.mk = store.mk || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const filt = Object.assign({lv: [0, 1, 2], yr: YEARS.slice(), order: 'mix', len: 20}, store.f || {});
+const filt = Object.assign({lv: [0, 1, 2], yr: YEARS.slice(), order: 'mix', len: 20}, store.f || {}); if (!store.v18) { if (store.f && Array.isArray(filt.yr)) for (const y of [2018, 2019, 2020]) if (YEARS.includes(y) && !filt.yr.includes(y)) filt.yr.push(y); store.v18 = 1; }   // saved year filters from before the 2018–2020 tests
 function record(q, ok, skipped, undo) {
   if (undo) { store.n[1] += 1; for (const i of topsOf(q)) { const t = store.t[i]; if (t) t[1] += 1; } store.h[q.id] = 1; store.missed = store.missed.filter(id => id !== q.id); save(); totals(); return; }
   if (!skipped) { store.n[0] += 1; if (ok) store.n[1] += 1; for (const i of topsOf(q)) { const t = store.t[i] || (store.t[i] = [0, 0]); t[0] += 1; if (ok) t[1] += 1; } }

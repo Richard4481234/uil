@@ -771,7 +771,7 @@ if (!Array.isArray(store.n)) store.n = [0, 0];
 if (!store.ed) store.ed = {};
 if (!store.mk) store.mk = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), pt: [1, 2, 3], order: 'easy', len: 20}, store.f || {});
+const filt = Object.assign({lv: [0, 1, 2, 3, 4], yr: YEARS.slice(), pt: [1, 2, 3], order: 'easy', len: 20}, store.f || {}); if (!store.v18) { if (store.f && Array.isArray(filt.yr)) for (const y of [2018, 2019, 2020]) if (YEARS.includes(y) && !filt.yr.includes(y)) filt.yr.push(y); store.v18 = 1; }   // saved year filters from before the 2018–2020 tests
 if (!store.v27) { if (!filt.yr.includes(2027)) filt.yr.push(2027); store.v27 = 1; }   // saved filters from before the 2026–27 practice
 
 // ---------- filters

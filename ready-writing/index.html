@@ -630,7 +630,7 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
 if (!store.ed || typeof store.ed !== 'object') store.ed = {};
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { const h = $('#wHint'); if (h) h.textContent = 'This browser’s storage is full, so the latest changes aren’t saved. Download your essay to keep it.'; } }
-const filt = Object.assign({m: CFG.meets.map((_, i) => i), d: [0, 1, 2], yr: YEARS.slice()}, store.f || {});
+const filt = Object.assign({m: CFG.meets.map((_, i) => i), d: [0, 1, 2], yr: YEARS.slice()}, store.f || {}); if (!store.v18) { if (store.f && Array.isArray(filt.yr)) for (const y of [2018, 2019, 2020]) if (YEARS.includes(y) && !filt.yr.includes(y)) filt.yr.push(y); store.v18 = 1; }   // saved year filters from before the 2018–2020 tests
 for (const k of ['m', 'd', 'yr']) if (!Array.isArray(filt[k])) filt[k] = k === 'yr' ? YEARS.slice() : k === 'm' ? CFG.meets.map((_, i) => i) : [0, 1, 2];
 function saveFilt() { store.f = {m: filt.m, d: filt.d, yr: filt.yr}; save(); }
 const meetOf = p => AP ? p.l % 3 : p.l, divOf = p => AP ? Math.floor(p.l / 3) : 0;
