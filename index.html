@@ -68,6 +68,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-u
 .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
 h1{font:700 clamp(34px,5vw,58px)/1.02 Tinos,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 .head p{margin:0;max-width:64ch;font-size:17px}
+.head .indep-top{margin-top:6px;font-size:14px;font-weight:600}
 .hfind{display:flex;gap:8px;margin-top:18px;max-width:620px}
 .hfind input{flex:1;min-width:0;height:50px;padding:6px 14px;border:2px solid #141518;border-radius:8px;background:#fff;color:#141518;font:400 20px/1.2 Tinos,"Times New Roman",serif}
 .hfind input::placeholder{color:#6b6e75}
@@ -151,6 +152,7 @@ footer a{color:inherit}
     <div>
       <h1>UIL Academic Contest Practice</h1>
       <p>Every question from UIL’s past tests for the high-school academic contests and the A+ contests in grades 2–8. Practice by topic, take timed mock tests, and learn how each contest is run and scored.</p>
+      <p class="indep-top">An independent practice site made by Knovay, not affiliated with UIL.</p>
       <form class="hfind" role="search" action="search/"><label class="sr" for="hq">Search every question</label><input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search every question"><button type="submit">Search</button></form>
     </div>
     <table class="score" aria-label="Your totals across every contest on this device">
@@ -186,7 +188,7 @@ footer a{color:inherit}
 <footer class="band"><div class="wrap">
   <p>Problems, figures, answer keys, Science worked solutions and Computer Science explanations: UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (Invitational A and B, District, Region and State), 2018–2026 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Spelling and Vocabulary, Copy Editing, Literary Criticism, Social Studies and Accounting; 2021–2026 for the rest. Spelling definitions written for the site; poems printed only where in the public domain, and news reporting quoted in essay prompts or adapted into Copy Editing news briefs not reprinted.</p>
   <p>Part of the Knovay learning labs: <a href="https://knovay.com/">Knovay home</a>, <a href="https://geoproof.knovay.com/">GeoProof</a>, <a href="https://physica.knovay.com/">Physica</a>, <a href="https://calculo.knovay.com/">Calculo</a>, <a href="https://knovay.com/games/">Math Games</a>, <a href="https://knovay.com/privacy.html">Privacy</a>, <a href="https://knovay.com/settings/">Settings</a>.</p>
-</div></footer>
+<p class="indep" style="flex-basis:100%;margin:6px 0 0">UIL Practice is an independent site made by Knovay. It is not affiliated with, endorsed by or sponsored by the University Interscholastic League (UIL).</p></div></footer>
 <script src="knovay/uil-plan.js"></script>
 <script>
 {
