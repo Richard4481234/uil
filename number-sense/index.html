@@ -440,7 +440,7 @@ footer{padding-bottom:92px}
       <h2>Newer material to add to your study list</h2>
       <ul>
         <li>Double integrals, such as ∫₀¹ ∫₀⁹ (x+y) dxdy: 7 problems from 2024 to 2026, always at #75–78.</li>
-        <li>Determinants and matrices: on 17 of the 30 tests, at #61–69.</li>
+        <li>Determinants and matrices: on 17 of the 30 tests from 2021–2026, at #61–69.</li>
         <li>Polar ↔ rectangular coordinates: on 7 tests, at #68–75.</li>
         <li>Unusual units: Texas land measures (varas, labors, leagues) in 2025, Egyptian cubits in 2026, fathoms in 2024–2025.</li>
       </ul>
@@ -455,7 +455,7 @@ footer{padding-bottom:92px}
 
     <section class="src">
       <h3>Sources</h3>
-      <p>Rules: <a href="https://uiltexas.org/files/academics/Number_Sense_Handbook__2026-2027.pdf">UIL Number Sense Handbook 2026–27</a> and <a href="https://www.uiltexas.org/policy/constitution/academics/number-sense">Section 944 of the UIL Constitution and Contest Rules</a>. Problem order: UIL's problem sequencing chart, as presented by state contest director Larry White (<a href="https://uiltexas.org/files/academics/White_NS_Sequencing.pdf">sequencing slides</a>). UIL lists a 2026–27 handbook (revised August 2026) on its <a href="https://www.uiltexas.org/academics/resources/contest-handbooks-manuals">handbooks page</a>; check it for any changes. Patterns: the 30 tests in this bank.</p>
+      <p>Rules: <a href="https://uiltexas.org/files/academics/Number_Sense_Handbook__2026-2027.pdf">UIL Number Sense Handbook 2026–27</a> and <a href="https://www.uiltexas.org/policy/constitution/academics/number-sense">Section 944 of the UIL Constitution and Contest Rules</a>. Problem order: UIL's problem sequencing chart, as presented by state contest director Larry White (<a href="https://uiltexas.org/files/academics/White_NS_Sequencing.pdf">sequencing slides</a>). UIL lists a 2026–27 handbook (revised August 2026) on its <a href="https://www.uiltexas.org/academics/resources/contest-handbooks-manuals">handbooks page</a>; check it for any changes. Patterns: the tests in this bank (the slot and problem-type tables use the 30 tests from 2021–2026).</p>
     </section>
   </section>
 
@@ -876,7 +876,7 @@ function renderHome() {
     ['est', 'Estimation (±5%)', `${est} problems: #10, 20 … 80`, est],
     ['missed', 'Problems you missed', missed ? `${missed} waiting for another try` : 'None yet', missed],
   ].map(([k, t, s, n]) => `<button type="button" class="sp${k === 'mock' ? ' mock' : ''}" data-k="${k}" ${n ? '' : 'disabled'}><b>${t}</b><span class="muted">${s}</span></button>`).join('');
-  $('#matchNote').textContent = `${pool.length.toLocaleString()} of 2,400 problems match your filters`;
+  $('#matchNote').textContent = `${pool.length.toLocaleString()} of ${BANK.length.toLocaleString()} problems match your filters`;
   $('#topics').innerHTML = TOPICS.map((t, i) => {
     const st = store.t[i], pct = st && st[0] ? Math.round(100 * st[1] / st[0]) : null;
     return `<div class="tpw"><button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="no">(${i + 1})</span><span class="nm">${esc(t)}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button><button type="button" class="tpall" data-b="${i}" ${per[i] ? '' : 'disabled'} aria-label="See all ${per[i]} ${esc(t)} problems">See all ${per[i]}</button></div>`;
