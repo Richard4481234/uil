@@ -1367,7 +1367,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.ACQ = {grade, byId: id => BYID[id], group: id => GBY[id], bank: () => BANK, groups: () => GROUPS, begin, start, startMock, mock: () => M, sess: () => S, slicesOf, keyHTML};
 // ---------- load
-fetch('bank.json?v=c73e7636ab').then(r => r.json()).then(data => {
+fetch('bank.json?v=5013a9787d').then(r => r.json()).then(data => {
   BANK = data.q; GROUPS = data.g;
   for (const g of GROUPS) { GBY[g.id] = g; GQ[g.id] = []; (TESTS[testKey(g)] || (TESTS[testKey(g)] = [])).push(g); }
   for (const q of BANK) { BYID[q.id] = q; GQ[q.g].push(q); }

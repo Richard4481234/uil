@@ -1423,7 +1423,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id], fenPos, applyUci, divOf, mock: () => M && {ids: M.ids, ans: M.ans, i: M.i}, boardClick: (id, sq) => { const svg = document.querySelector(`svg.board[data-id="${id}"]`); if (svg) boardClick(svg, sq); }};
 // ---------- load
-fetch('bank.json?v=356819a942').then(r => r.json()).then(data => {
+fetch('bank.json?v=dd248793a2').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();

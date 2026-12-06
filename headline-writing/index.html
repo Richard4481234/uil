@@ -870,7 +870,7 @@ function record() {}   // the study plan's hook on other pages
 window.HWQ = {byId: id => BYID[id], store: () => store, count, rules, fits, mock: () => M, drill: () => D};
 
 // ---------- load
-fetch('bank.json?v=7a468225e4').then(r => r.json()).then(data => {
+fetch('bank.json?v=4a0bf89f96').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) BYID[p.id] = p;
   if (store.cur && store.cur.v) {   // a contest left mid-way: keep what was written
     for (const [id, v] of Object.entries(store.cur.v)) if (BYID[id] && v.some(norm) && !written(store.ed[id])) store.ed[id] = {ln: v, tx: v.join(' / '), at: store.cur.at, mk: 'Left unfinished'};

@@ -1302,7 +1302,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
-fetch('bank.json?v=7512c5392e').then(r => r.json()).then(data => {
+fetch('bank.json?v=9eb6074893').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();

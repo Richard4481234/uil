@@ -1245,7 +1245,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 // ---------- load
 window.NS = {grade, val, norm};
-fetch('bank.json?v=5113e0b526').then(r => r.json()).then(data => {
+fetch('bank.json?v=b12a89061e').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p;
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
 }).catch(() => { $('#loading').textContent = 'The problem file did not load. Reload the page to try again.'; });
