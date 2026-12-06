@@ -368,7 +368,7 @@ footer{padding-bottom:92px}
   <div class="wrap">
     <div>
       <h1>Science Practice</h1>
-      <p>2,580 multiple-choice questions from the UIL High School Science tests, 2018–2026: biology, chemistry and physics, with every figure, the data pages, UIL’s worked solutions for chemistry and physics, and a short explanation for every biology question. Practice by topic or sit a timed two-hour mock test.</p>
+      <p>2,580 multiple-choice questions from the UIL High School Science tests, 2018–2026: biology, chemistry and physics, with every figure, the data pages, UIL’s worked solutions for chemistry and physics, and short explanations written for this site for the 2021–2026 biology questions and every physics reading question. Practice by topic or sit a timed two-hour mock test.</p>
       <nav class="nav" aria-label="Pages"><a href="#" id="navPractice">Practice</a><a href="#test-guide" id="navGuide">How the test works</a></nav>
     </div>
     <table class="score" aria-label="Your totals on this device">
@@ -573,7 +573,7 @@ footer{padding-bottom:92px}
 
 <footer class="band">
   <div class="wrap">
-    <span>Questions, figures, data pages, answer keys and the chemistry and physics worked solutions: UIL High School Science, Invitational A and B, District, Region and State, 2018–2026 (for 2020, Invitational A and B and District only: UIL posted no Region or State test that year). Each question links to its page in UIL’s PDF. UIL prints no biology solutions; the biology explanations were written for this site and checked against UIL’s keys.</span>
+    <span>Questions, figures, data pages, answer keys and the chemistry and physics worked solutions: UIL High School Science, Invitational A and B, District, Region and State, 2018–2026 (for 2020, Invitational A and B and District only: UIL posted no Region or State test that year). Each question links to its page in UIL’s PDF. UIL prints no biology solutions; the biology explanations (2021–2026) and the physics reading-question explanations were written for this site and checked against UIL’s keys.</span>
     <span class="fl"><a href="../#offline">Practice offline</a><a href="https://knovay.com/privacy.html">Privacy</a><a href="https://knovay.com/settings/">Settings</a><button class="btn lnk" id="reset" type="button">Reset my progress</button></span>
   </div>
 </footer>
@@ -868,6 +868,9 @@ const TOPICS = META.topics.map(t => t[1]), WHAT = META.topics.map(t => t[2]), TS
 const L = 'ABCDEFGH';
 const PACE = 120 * 1000;
 const BOOKS = [
+  [2018, 'Astrophysics for People in a Hurry', 'Neil deGrasse Tyson'],
+  [2019, 'Mapping the Heavens', 'Priyamvada Natarajan'],
+  [2020, 'How to Teach Quantum Physics to Your Dog', 'Chad Orzel'],
   [2021, 'Seven Brief Lessons on Physics', 'Carlo Rovelli'],
   [2022, 'The God Equation', 'Michio Kaku'],
   [2023, 'QED: The Strange Theory of Light and Matter', 'Richard Feynman'],
@@ -932,7 +935,10 @@ function solHTML(p) {
   if (!p.sol) return '';
   const book = p.s === 'P' && p.n <= 3;
   const link = `<a href="${pdfUrl(p, p.sp)}" target="_blank" rel="noopener">UIL’s solution page</a>`;
-  if (book) return `<details class="sol" open><summary>Where the answer is in the book</summary><div class="mtext">${p.sol.map(l => `<p>${line(l)}</p>`).join('')}</div><p class="src">Page numbers are from the edition UIL used. The book is in copyright, so the passage isn’t quoted here; ${link} quotes it.</p></details>`;
+  if (book) {   // UIL's solutions quote the book, which is in copyright: our own short explanation plus UIL's page reference
+    const b = bookOf(p.y), where = `UIL’s answer: ${p.sol.map(l => line(l)).join(' ')}${b ? ` in <i>${esc(b[1])}</i>` : ''}.`;
+    return `<details class="sol" open><summary>${p.bx ? `Why ${L[p.k]} is right` : 'Where the answer is in the book'}</summary><div class="mtext">${(p.bx || []).map(l => `<p>${line(l)}</p>`).join('')}<p>${where}</p></div><p class="src">${p.bx ? 'Written for this site from UIL’s solution and checked against UIL’s key. ' : ''}The book is in copyright, so it isn’t quoted here; page numbers are from the edition UIL used, and ${link} quotes the passage.</p></details>`;
+  }
   // the solution exactly as UIL printed it; the typed text is its description for screen readers
   const alt = esc(p.sol.join(' ')).replace(/"/g, '&quot;');
   const img = p.si ? `<img class="solimg" src="sol/${p.id}.png" width="${Math.round(p.si[0] * 0.9)}" height="${Math.round(p.si[1] * 0.9)}" alt="${alt}" loading="lazy">` : `<div class="mtext">${p.sol.map(l => `<p>${line(l)}</p>`).join('')}</div>`;
@@ -1389,7 +1395,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.SCQ = {probHTML, byId: id => BYID[id], openRefs, mock: () => M};
 // ---------- load
-fetch('bank.json?v=e50d9463b4').then(r => r.json()).then(data => {
+fetch('bank.json?v=39d93d4f6f').then(r => r.json()).then(data => {
   BANK = data; setTimeout(mLevels); for (const p of data) { BYID[p.id] = p; BYKEY[`${testKey(p)}-${p.s}${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
