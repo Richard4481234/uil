@@ -932,7 +932,7 @@ function solHTML(p) {
   if (!p.sol) return '';
   const book = p.s === 'P' && p.n <= 3;
   const link = `<a href="${pdfUrl(p, p.sp)}" target="_blank" rel="noopener">UIL’s solution page</a>`;
-  if (book) return `<details class="sol" open><summary>Where the answer is in the book</summary><div class="mtext">${p.sol.map(l => `<p>${line(l)}</p>`).join('')}</div><p class="src">Page numbers are from the edition UIL used. ${link}.</p></details>`;
+  if (book) return `<details class="sol" open><summary>Where the answer is in the book</summary><div class="mtext">${p.sol.map(l => `<p>${line(l)}</p>`).join('')}</div><p class="src">Page numbers are from the edition UIL used. The book is in copyright, so the passage isn’t quoted here; ${link} quotes it.</p></details>`;
   // the solution exactly as UIL printed it; the typed text is its description for screen readers
   const alt = esc(p.sol.join(' ')).replace(/"/g, '&quot;');
   const img = p.si ? `<img class="solimg" src="sol/${p.id}.png" width="${Math.round(p.si[0] * 0.9)}" height="${Math.round(p.si[1] * 0.9)}" alt="${alt}" loading="lazy">` : `<div class="mtext">${p.sol.map(l => `<p>${line(l)}</p>`).join('')}</div>`;
@@ -1389,7 +1389,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.SCQ = {probHTML, byId: id => BYID[id], openRefs, mock: () => M};
 // ---------- load
-fetch('bank.json?v=487221d815').then(r => r.json()).then(data => {
+fetch('bank.json?v=e50d9463b4').then(r => r.json()).then(data => {
   BANK = data; setTimeout(mLevels); for (const p of data) { BYID[p.id] = p; BYKEY[`${testKey(p)}-${p.s}${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
