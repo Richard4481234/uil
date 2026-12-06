@@ -1512,7 +1512,7 @@ window.addEventListener('hashchange', route);
 $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (!(M && !M.done)) { clearInterval(timer); S = null; M = null; } route(); });
 
 // ---------- load
-fetch('bank.json?v=0f67382b43').then(r => r.json()).then(data => {
+fetch('bank.json?v=b229acc6ec').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p; mLevels();
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)

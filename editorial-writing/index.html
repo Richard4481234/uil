@@ -1114,7 +1114,7 @@ function record() {}   // the study plan's hook on other pages; nothing here is 
 window.JWQ = {byId: id => BYID[id], store: () => store, checks, factHTML, CRIT, CFG, scoreOf, mock: () => M, drill: () => D};
 
 // ---------- load
-fetch('bank.json?v=af93e51471').then(r => r.json()).then(data => {
+fetch('bank.json?v=c785eea314').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) BYID[p.id] = p;
   if (store.cur && store.cur.tx && BYID[store.cur.id] && ((store.ed[store.cur.id] || {}).at || 0) < store.cur.at) {   // a contest entry left mid-way: keep what was written, as turning it in would
     store.ed[store.cur.id] = {tx: store.cur.tx, ms: 0, at: store.cur.at, mk: {label: 'Left unfinished'}};

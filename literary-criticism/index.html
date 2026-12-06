@@ -1285,7 +1285,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.LCQ = {byId: id => BYID[id], all: () => BANK, passages: () => PS, essays: () => ES, start, mock: () => M, sess: () => S, xGo, finishMock, openEssay};
 // ---------- load
-fetch('bank.json?v=66177b8fb5').then(r => r.json()).then(data => {
+fetch('bank.json?v=3395079fda').then(r => r.json()).then(data => {
   BANK = data.q; for (const p of BANK) BYID[p.id] = p;
   mLevels();
   for (const s of data.ps) PS[s.id] = s;

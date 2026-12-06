@@ -1651,7 +1651,7 @@ function PRINT_EXTRAS(list) {   // knovay/uil-print.js: the script, for whoever 
     html: `<div class="kvp-script">${passageHTML(ps, true, -1).replace(/<span class="mk">([^<]*)<[/]span>/g, '<b style="border:1.5px solid #000;border-radius:3px;padding:0 4px;margin:0 4px 0 2px;font-size:.9em;white-space:nowrap">$1</b>')}</div>`}];
 }
 // ---------- load
-fetch('bank.json?v=89e20f3edb').then(r => r.json()).then(data => {
+fetch('bank.json?v=23828cc1b6').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.pt) PS[p.ps] = buildPassage(p); }
   for (const p of data) PS[p.ps].ids.push(p.id);
   for (const k in PS) PS[k].ids.sort((a, b) => BYID[a].n - BYID[b].n);
