@@ -401,6 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 footer{padding-bottom:92px}
 .fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
 @media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -425,7 +426,7 @@ footer{padding-bottom:92px}
 
   <section class="view" id="home" hidden>
     <div class="panel filters" aria-label="Which questions to use">
-      <div><h3>Contest</h3><div class="chips" id="fLevel"></div></div>
+      <div><h2 class="vh">Choose what to practice</h2><h3>Contest</h3><div class="chips" id="fLevel"></div></div>
       <div><h3>Year</h3><div class="chips" id="fYear"></div></div>
       <div><h3>Order and length</h3><div class="chips" id="fOrder"></div><div class="chips" id="fLen" style="margin-top:6px"></div></div>
       <div><h3>Words read aloud</h3><div class="chips" id="fVoice"></div><p class="muted vnote" id="vNote"></p></div>
@@ -449,7 +450,7 @@ footer{padding-bottom:92px}
     <div class="blist" id="bList"></div>
   </section>
 
-  <section class="view" id="practice" hidden>
+  <section class="view" id="practice" hidden><h2 class="vh">Practice</h2>
     <div class="prac">
       <div>
         <div class="card qcard" id="card">
@@ -560,7 +561,7 @@ footer{padding-bottom:92px}
     </div>
   </section>
 
-  <section class="view" id="exam" hidden>
+  <section class="view" id="exam" hidden><h2 class="vh">Test</h2>
     <div class="examhead"><b id="xCount"></b><span class="xtools"><span class="clock" id="xClock" aria-live="off"></span></span></div>
     <div class="timebar" aria-hidden="true"><i id="xBar"></i></div>
     <div class="exam">
@@ -787,7 +788,7 @@ function renderHome() {
   $('#matchNote').textContent = `${pool.length.toLocaleString()} of ${ALL.length.toLocaleString()} questions match your filters`;
   $('#topics').innerHTML = 'DPV'.split('').map(s => `<div class="sec"><h3>${SECN[s]} <span class="muted">${SECW[s]}</span></h3>${TOPICS.map((t, i) => [t, i]).filter(([t]) => t.s === s).map(([t, i]) => {
     const st = store.t[i], pct = st && st[0] ? Math.round(100 * st[1] / st[0]) : null;
-    return `<div class="tpw"><button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="nm">${esc(t.n)}</span><span class="what">${esc(t.w)}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button><button type="button" class="tpall" data-b="${i}" ${per[i] ? '' : 'disabled'} aria-label="See all ${per[i]} in ${esc(t.n)}">See all ${per[i].toLocaleString()}</button></div>`; }).join('')}</div>`).join('');
+    return `<div class="tpw"><button type="button" class="tp" data-t="${i}" ${per[i] ? '' : 'disabled'}><span class="nm">${esc(t.n)}</span><span class="what">${esc(t.w)}</span><span class="acc">${pct === null ? '' : `<i style="width:${Math.max(4, pct)}px"></i>${pct}% of ${st[0]}`}</span></button><button type="button" class="tpall" data-b="${i}" ${per[i] ? '' : 'disabled'} aria-label="See all ${per[i].toLocaleString()} in ${esc(t.n)}">See all ${per[i].toLocaleString()}</button></div>`; }).join('')}</div>`).join('');
 }
 $('#topics').addEventListener('click', e => { const a = e.target.closest('.tpall'); if (a) { if (!a.disabled) openBrowse(+a.dataset.b); return; } const b = e.target.closest('.tp'); if (b && !b.disabled) start('t', +b.dataset.t); });
 $('#specials').addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b || b.disabled) return; if (b.dataset.k === 'mock') openMock(); else start(b.dataset.k); });
@@ -843,11 +844,11 @@ const INPUT = id => `<input id="${id}" class="spin" type="text" autocomplete="of
 function probHTML(q, mode) {
   const k = kindOf(q);
   if (k === 'v') {
-    const stem = esc(q.q).replace(/_{2,}/g, '<span class="blank" aria-label="blank"></span>');
+    const stem = esc(q.q).replace(/_{2,}/g, '<span class="blank" role="img" aria-label="blank"></span>');
     return `<p class="q mtext"><span class="pn">${q.n}.</span> ${stem}</p><div class="opts w2" role="group" aria-label="Answer choices">${q.o.map((o, i) => `<button type="button" class="opt" data-k="${i}"><span class="ol">${LET[i]}.</span><span class="ot">${esc(o)}</span></button>`).join('')}</div>`;
   }
   if (k === 'p') return `<p class="q ask"><span class="pn">${q.n}.</span> One entry is misspelled. Choose it, then write it correctly.</p><div class="ents" role="group" aria-label="The five entries">${q.e.map((e, i) => `<button type="button" class="ent" data-e="${i}"><span class="en">${i + 1}</span>${esc(e)}</button>`).join('')}</div><div class="wr"><label for="${mode}In">Correctly spelled</label>${INPUT(mode + 'In')}</div>${accentKeys()}`;
-  return `<div class="dict"><button type="button" class="say" data-a="say" aria-label="Say the word again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Say it</span></button>
+  return `<div class="dict"><button type="button" class="say" data-a="say" aria-label="Say it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Say it</span></button>
     <div class="dw"><span class="dn">${q.n}.</span><p class="def"${store.s.showDef ? '' : ' hidden'}>${esc(q.d)}</p><button type="button" class="btn lnk dtog" data-a="def">${store.s.showDef ? 'Hide the definition' : 'Show the definition'}</button></div></div>
     <div class="wr"><label for="${mode}In">Your spelling</label>${INPUT(mode + 'In')}</div>${accentKeys()}`;
 }
@@ -1345,6 +1346,32 @@ window.UIL_PRINT = {
 };
 
 }
+</script>
+<script>
+(() => {   // boxes that scroll (wide tables, long work, graded lists) get tabindex=0 and a name from the heading above them,
+           // so the arrow keys can scroll them; boxes that fit, or hold a link or button already, are left alone
+  const SEL = '.scroll,.tscroll,.gl,.bq .gq,.how li,.prob.k0,.notes-peek pre,.story,.fact,.essayres .yours,pre.code,.quote.long,.essay-read,.verdict pre,.story-read,.sheet,.rows,.ptext,.psgpane,.io pre,.gtext,.booklet .pages,#wkd .ppr';
+  let q = 0; const seen = new WeakSet();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => later()) : null;
+  const head = e => { for (let x = e; x && x !== document.body; x = x.parentElement) for (let y = x.previousElementSibling; y; y = y.previousElementSibling) { const h = /^H[2-4]$/.test(y.tagName) ? y : y.querySelector && [...y.querySelectorAll('h2,h3,h4')].pop(); if (h && h.textContent.trim()) return h.textContent.trim(); } return 'Section'; };
+  const scrolls = e => { const cs = getComputedStyle(e), a = v => v === 'auto' || v === 'scroll';
+    return (a(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (a(cs.overflowY) && e.scrollHeight > e.clientHeight + 1); };
+  const fix = () => { q = 0; const names = new Map();
+    for (const e of document.querySelectorAll(SEL)) {
+      if (ro && !seen.has(e)) { seen.add(e); ro.observe(e); if (e.firstElementChild) ro.observe(e.firstElementChild); }
+      const mine = e.dataset.kvScroll;
+      if (!mine && e.hasAttribute('tabindex')) continue;
+      const need = e.offsetParent && scrolls(e) && !e.querySelector('a[href],button,input,select,textarea,[tabindex]');
+      if (need) {
+        let n = head(e) + (e.querySelector('table') ? ' (table, scrolls)' : ' (scrolls)'); const k = (names.get(n) || 0) + 1; names.set(n, k); if (k > 1) n += ' ' + k;
+        e.tabIndex = 0; e.dataset.kvScroll = 1; if (/^(DIV|SECTION)$/.test(e.tagName) && (!e.hasAttribute('role') || mine)) { e.setAttribute('role', 'region'); e.setAttribute('aria-label', n); }   // lists, paragraphs and code keep their own role and name
+      } else if (mine) { e.removeAttribute('tabindex'); if (e.getAttribute('role') === 'region') { e.removeAttribute('role'); e.removeAttribute('aria-label'); } delete e.dataset.kvScroll; }
+    } };
+  const later = () => { if (!q) q = setTimeout(fix, 60); };
+  addEventListener('resize', later); addEventListener('hashchange', later); addEventListener('load', later);
+  if (document.fonts) document.fonts.ready.then(later);
+  new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
+})();
 </script>
 <script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>

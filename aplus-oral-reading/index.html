@@ -409,6 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 footer{padding-bottom:92px}
 .fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
 @media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -450,7 +451,7 @@ footer{padding-bottom:92px}
     <div class="acts"><button class="btn pri" type="button" id="iGo"></button><button class="btn" type="button" id="iGo2" hidden></button><span class="saved" id="iSaved" aria-live="polite"></span></div>
   </section>
 
-  <section class="view" id="speak" hidden>
+  <section class="view" id="speak" hidden><h2 class="vh">Speak</h2>
     <div class="examhead"><b id="sLabel"></b><span class="clock" id="sClock" aria-live="off">0:00</span></div>
     <div class="topichead"><p class="src" id="sSrc"></p><p class="t" id="sTopic"></p></div>
     <div class="rgrid">
@@ -685,7 +686,7 @@ const toggle = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) { if (arr.len
 function renderHome() {
   const sp = Object.values(store.sp), g = sp.filter(done).length, rated = sp.filter(s => s && s.sc).length, P = pool(), told = doneOn();
   $('#filters').hidden = LEVELS.length < 2;
-  if (LEVELS.length > 1) { $('#filters').innerHTML = `<div><h3>${esc(CFG.levelHead)}</h3><div class="chips" id="fLev"></div></div>`; chipRow($('#fLev'), LEVELS, i => filt.l.includes(i), i => toggle(filt.l, i), CFG.levelHead); }
+  if (LEVELS.length > 1) { $('#filters').innerHTML = `<h2 class="vh">Choose what to practice</h2><div><h3>${esc(CFG.levelHead)}</h3><div class="chips" id="fLev"></div></div>`; chipRow($('#fLev'), LEVELS, i => filt.l.includes(i), i => toggle(filt.l, i), CFG.levelHead); }
   $('#specials').innerHTML = [
     ['mock', 'Contest practice', CFG.mockLine, 1],
     ...(OR ? [['add', 'Add my selection', 'Your poem or prose: title, author, where it was published, and the text to read from', 1]] : [['mixed', 'Pick a topic for me', 'One you haven’t practiced yet', BANK.length]]),
@@ -700,7 +701,7 @@ function renderHome() {
     h += `<section class="rgroup"><h3>Practice pieces</h3><p class="muted tphint">${esc(CFG.pieceNote)}</p><div class="cards">${P.map(p => `<article class="icard"><span class="t">${esc(p.t)}</span><span class="by">by ${esc(p.by)}, ${esc(p.yr)} · ${esc(LEVELS[p.l])}</span><span class="why">${esc(p.why)}</span><span class="by">${esc(p.len)}</span>`
       + `<span class="row"><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Read it at ${esc(p.site)}</a><button type="button" class="btn pri" data-go="${p.id}">Practice reading it</button>${told.has(p.id) ? '<span class="ok" title="You’ve read it">✓ read</span>' : ''}</span></article>`).join('') || '<p class="bempty">Turn on a division to see its pieces.</p>'}</div></section>`;
   } else {
-    h += `<section class="rgroup"><h3>UIL’s 2026–27 topics</h3><p class="muted tphint">Choose one topic and prepare it all year: the research notebook keeps your notes, sources and draft in this browser.</p><div class="cards">${BANK.map(p => { const n = store.pr[p.id] || {}, w = words(n.dr), np = (n.pro || []).filter(x => x.p).length + (n.con || []).filter(x => x.p).length;
+    h += `<h2 class="vh">Topics</h2><section class="rgroup"><h3>UIL’s 2026–27 topics</h3><p class="muted tphint">Choose one topic and prepare it all year: the research notebook keeps your notes, sources and draft in this browser.</p><div class="cards">${BANK.map(p => { const n = store.pr[p.id] || {}, w = words(n.dr), np = (n.pro || []).filter(x => x.p).length + (n.con || []).filter(x => x.p).length;
       return `<article class="icard"><span class="by">Topic ${p.n}</span><span class="t">${esc(p.t)}</span><span class="by">${np || w ? `${np} pro and con points${w ? `, a draft of ${w} words (about ${Math.max(1, Math.round(w / WPM))} min)` : ''}` : 'Not started'}</span>`
         + `<span class="row"><button type="button" class="btn pri" data-nb="${p.id}">${np || w ? 'Open my notebook' : 'Start my notebook'}</button><button type="button" class="btn" data-go="${p.id}">Practice the speech</button>${told.has(p.id) ? '<span class="ok" title="You’ve given it">✓ given</span>' : ''}</span></article>`; }).join('')}</div></section>`;
   }
@@ -1003,6 +1004,32 @@ window.UIL_PRINT = {
 };
 
 }
+</script>
+<script>
+(() => {   // boxes that scroll (wide tables, long work, graded lists) get tabindex=0 and a name from the heading above them,
+           // so the arrow keys can scroll them; boxes that fit, or hold a link or button already, are left alone
+  const SEL = '.scroll,.tscroll,.gl,.bq .gq,.how li,.prob.k0,.notes-peek pre,.story,.fact,.essayres .yours,pre.code,.quote.long,.essay-read,.verdict pre,.story-read,.sheet,.rows,.ptext,.psgpane,.io pre,.gtext,.booklet .pages,#wkd .ppr';
+  let q = 0; const seen = new WeakSet();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => later()) : null;
+  const head = e => { for (let x = e; x && x !== document.body; x = x.parentElement) for (let y = x.previousElementSibling; y; y = y.previousElementSibling) { const h = /^H[2-4]$/.test(y.tagName) ? y : y.querySelector && [...y.querySelectorAll('h2,h3,h4')].pop(); if (h && h.textContent.trim()) return h.textContent.trim(); } return 'Section'; };
+  const scrolls = e => { const cs = getComputedStyle(e), a = v => v === 'auto' || v === 'scroll';
+    return (a(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (a(cs.overflowY) && e.scrollHeight > e.clientHeight + 1); };
+  const fix = () => { q = 0; const names = new Map();
+    for (const e of document.querySelectorAll(SEL)) {
+      if (ro && !seen.has(e)) { seen.add(e); ro.observe(e); if (e.firstElementChild) ro.observe(e.firstElementChild); }
+      const mine = e.dataset.kvScroll;
+      if (!mine && e.hasAttribute('tabindex')) continue;
+      const need = e.offsetParent && scrolls(e) && !e.querySelector('a[href],button,input,select,textarea,[tabindex]');
+      if (need) {
+        let n = head(e) + (e.querySelector('table') ? ' (table, scrolls)' : ' (scrolls)'); const k = (names.get(n) || 0) + 1; names.set(n, k); if (k > 1) n += ' ' + k;
+        e.tabIndex = 0; e.dataset.kvScroll = 1; if (/^(DIV|SECTION)$/.test(e.tagName) && (!e.hasAttribute('role') || mine)) { e.setAttribute('role', 'region'); e.setAttribute('aria-label', n); }   // lists, paragraphs and code keep their own role and name
+      } else if (mine) { e.removeAttribute('tabindex'); if (e.getAttribute('role') === 'region') { e.removeAttribute('role'); e.removeAttribute('aria-label'); } delete e.dataset.kvScroll; }
+    } };
+  const later = () => { if (!q) q = setTimeout(fix, 60); };
+  addEventListener('resize', later); addEventListener('hashchange', later); addEventListener('load', later);
+  if (document.fonts) document.fonts.ready.then(later);
+  new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
+})();
 </script>
 <script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>

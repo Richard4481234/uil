@@ -414,6 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 footer{padding-bottom:92px}
 .fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
 @media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -438,7 +439,7 @@ footer{padding-bottom:92px}
 
   <section class="view" id="home" hidden>
     <div class="panel filters" aria-label="Which questions to use">
-      <div><h3>Contest</h3><div class="chips" id="fLevel"></div></div>
+      <div><h2 class="vh">Choose what to practice</h2><h3>Contest</h3><div class="chips" id="fLevel"></div></div>
       <div><h3>Season</h3><div class="chips" id="fYear"></div></div>
       <div><h3>Order and length</h3><div class="chips" id="fOrder"></div><div class="chips" id="fLen" style="margin-top:6px"></div></div>
     </div>
@@ -461,7 +462,7 @@ footer{padding-bottom:92px}
     <div class="blist" id="bList"></div>
   </section>
 
-  <section class="view" id="practice" hidden>
+  <section class="view" id="practice" hidden><h2 class="vh">Practice</h2>
     <div class="prac">
       <div>
         <div class="card" id="card">
@@ -589,7 +590,7 @@ footer{padding-bottom:92px}
     </div>
   </section>
 
-  <section class="view" id="exam" hidden>
+  <section class="view" id="exam" hidden><h2 class="vh">Test</h2>
     <div class="examhead"><b id="xCount"></b><span class="clock" id="xClock" aria-live="off">1:00:00</span></div>
     <div class="timebar" id="xBarWrap" aria-hidden="true"><i id="xBar"></i></div>
     <div class="exam">
@@ -1256,6 +1257,32 @@ window.UIL_PRINT = {
 };
 
 }
+</script>
+<script>
+(() => {   // boxes that scroll (wide tables, long work, graded lists) get tabindex=0 and a name from the heading above them,
+           // so the arrow keys can scroll them; boxes that fit, or hold a link or button already, are left alone
+  const SEL = '.scroll,.tscroll,.gl,.bq .gq,.how li,.prob.k0,.notes-peek pre,.story,.fact,.essayres .yours,pre.code,.quote.long,.essay-read,.verdict pre,.story-read,.sheet,.rows,.ptext,.psgpane,.io pre,.gtext,.booklet .pages,#wkd .ppr';
+  let q = 0; const seen = new WeakSet();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => later()) : null;
+  const head = e => { for (let x = e; x && x !== document.body; x = x.parentElement) for (let y = x.previousElementSibling; y; y = y.previousElementSibling) { const h = /^H[2-4]$/.test(y.tagName) ? y : y.querySelector && [...y.querySelectorAll('h2,h3,h4')].pop(); if (h && h.textContent.trim()) return h.textContent.trim(); } return 'Section'; };
+  const scrolls = e => { const cs = getComputedStyle(e), a = v => v === 'auto' || v === 'scroll';
+    return (a(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (a(cs.overflowY) && e.scrollHeight > e.clientHeight + 1); };
+  const fix = () => { q = 0; const names = new Map();
+    for (const e of document.querySelectorAll(SEL)) {
+      if (ro && !seen.has(e)) { seen.add(e); ro.observe(e); if (e.firstElementChild) ro.observe(e.firstElementChild); }
+      const mine = e.dataset.kvScroll;
+      if (!mine && e.hasAttribute('tabindex')) continue;
+      const need = e.offsetParent && scrolls(e) && !e.querySelector('a[href],button,input,select,textarea,[tabindex]');
+      if (need) {
+        let n = head(e) + (e.querySelector('table') ? ' (table, scrolls)' : ' (scrolls)'); const k = (names.get(n) || 0) + 1; names.set(n, k); if (k > 1) n += ' ' + k;
+        e.tabIndex = 0; e.dataset.kvScroll = 1; if (/^(DIV|SECTION)$/.test(e.tagName) && (!e.hasAttribute('role') || mine)) { e.setAttribute('role', 'region'); e.setAttribute('aria-label', n); }   // lists, paragraphs and code keep their own role and name
+      } else if (mine) { e.removeAttribute('tabindex'); if (e.getAttribute('role') === 'region') { e.removeAttribute('role'); e.removeAttribute('aria-label'); } delete e.dataset.kvScroll; }
+    } };
+  const later = () => { if (!q) q = setTimeout(fix, 60); };
+  addEventListener('resize', later); addEventListener('hashchange', later); addEventListener('load', later);
+  if (document.fonts) document.fonts.ready.then(later);
+  new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
+})();
 </script>
 <script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>

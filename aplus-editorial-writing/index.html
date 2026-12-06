@@ -374,6 +374,7 @@ details.plan[open] summary::before{transform:rotate(90deg);transform-origin:3px 
 footer{padding-bottom:92px}
 .fl{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
 @media(min-width:861px){.desk{height:calc((100vh - var(--wtop,170px) - 88px) / var(--kvz,1))}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -414,7 +415,7 @@ footer{padding-bottom:92px}
     <div class="blist" id="bList"></div>
   </section>
 
-  <section class="view" id="write" hidden>
+  <section class="view" id="write" hidden><h2 class="vh">Write</h2>
     <div class="jgrid">
       <article class="fact" id="wFact" aria-label="The fact sheet"></article>
       <div>
@@ -482,7 +483,7 @@ footer{padding-bottom:92px}
     </div>
   </section>
 
-  <section class="view" id="exam" hidden>
+  <section class="view" id="exam" hidden><h2 class="vh">Test</h2>
     <div class="examhead"><b id="xLabel"></b><span class="clock" id="xClock" aria-live="off">45:00</span></div>
     <div class="timebar" id="xBar"><i></i></div>
     <p class="warn" id="xWarn" role="status" hidden></p>
@@ -622,7 +623,9 @@ if (!store.ed || typeof store.ed !== 'object') store.ed = {};
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { const h = $('#wHint'); if (h) h.textContent = 'This browser’s storage is full, so the latest changes aren’t saved. Download your work to keep it.'; } }
 const filt = Object.assign({m: LEVELS.map((_, i) => i), yr: YEARS.slice()}, store.f || {});
 for (const k of ['m', 'yr']) if (!Array.isArray(filt[k])) filt[k] = k === 'yr' ? YEARS.slice() : LEVELS.map((_, i) => i);
-function saveFilt() { store.f = {m: filt.m, yr: filt.yr}; save(); }
+// years added since the filter was saved (2018–2020 joined in Dec. 2026) start switched on
+{ const seen = Array.isArray(filt.ys) ? filt.ys : YEARS; for (const y of YEARS) if (!seen.includes(y) && !filt.yr.includes(y)) filt.yr.push(y); filt.yr.sort((a, b) => a - b); }
+function saveFilt() { store.f = {m: filt.m, yr: filt.yr, ys: YEARS.slice()}; save(); }
 const inFilt = p => filt.m.includes(p.l) && filt.yr.includes(p.y);
 const pool = () => BANK.filter(inFilt);
 const season = y => `${y - 1}–${String(y).slice(2)}`, yName = y => CFG.season ? season(y) : String(y);   // A+: school years
@@ -714,7 +717,7 @@ function chipRow(el, labels, on, set, name) {
 const toggle = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) { if (arr.length > 1) arr.splice(i, 1); } else arr.push(v); arr.sort((a, b) => a - b); };
 const done = id => { const e = ed(id); return e && words(e.tx) >= 50; };
 function renderHome() {
-  $('#filters').innerHTML = `<div><h3>Contest</h3><div class="chips" id="fMeet"></div></div><div><h3>Year</h3><div class="chips" id="fYear"></div></div>`;
+  $('#filters').innerHTML = `<h2 class="vh">Choose what to practice</h2><div><h3>Contest</h3><div class="chips" id="fMeet"></div></div><div><h3>Year</h3><div class="chips" id="fYear"></div></div>`;
   chipRow($('#fMeet'), LEVELS, i => filt.m.includes(i), i => toggle(filt.m, i), 'Contest');
   chipRow($('#fYear'), YEARS.map(yName), i => filt.yr.includes(YEARS[i]), i => toggle(filt.yr, YEARS[i]), 'Year');
   const P = pool(), w = written().length, sc = Object.values(store.ed).filter(e => e && e.sc).length;
@@ -1191,6 +1194,32 @@ window.UIL_PRINT = {
 };
 
 }
+</script>
+<script>
+(() => {   // boxes that scroll (wide tables, long work, graded lists) get tabindex=0 and a name from the heading above them,
+           // so the arrow keys can scroll them; boxes that fit, or hold a link or button already, are left alone
+  const SEL = '.scroll,.tscroll,.gl,.bq .gq,.how li,.prob.k0,.notes-peek pre,.story,.fact,.essayres .yours,pre.code,.quote.long,.essay-read,.verdict pre,.story-read,.sheet,.rows,.ptext,.psgpane,.io pre,.gtext,.booklet .pages,#wkd .ppr';
+  let q = 0; const seen = new WeakSet();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => later()) : null;
+  const head = e => { for (let x = e; x && x !== document.body; x = x.parentElement) for (let y = x.previousElementSibling; y; y = y.previousElementSibling) { const h = /^H[2-4]$/.test(y.tagName) ? y : y.querySelector && [...y.querySelectorAll('h2,h3,h4')].pop(); if (h && h.textContent.trim()) return h.textContent.trim(); } return 'Section'; };
+  const scrolls = e => { const cs = getComputedStyle(e), a = v => v === 'auto' || v === 'scroll';
+    return (a(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (a(cs.overflowY) && e.scrollHeight > e.clientHeight + 1); };
+  const fix = () => { q = 0; const names = new Map();
+    for (const e of document.querySelectorAll(SEL)) {
+      if (ro && !seen.has(e)) { seen.add(e); ro.observe(e); if (e.firstElementChild) ro.observe(e.firstElementChild); }
+      const mine = e.dataset.kvScroll;
+      if (!mine && e.hasAttribute('tabindex')) continue;
+      const need = e.offsetParent && scrolls(e) && !e.querySelector('a[href],button,input,select,textarea,[tabindex]');
+      if (need) {
+        let n = head(e) + (e.querySelector('table') ? ' (table, scrolls)' : ' (scrolls)'); const k = (names.get(n) || 0) + 1; names.set(n, k); if (k > 1) n += ' ' + k;
+        e.tabIndex = 0; e.dataset.kvScroll = 1; if (/^(DIV|SECTION)$/.test(e.tagName) && (!e.hasAttribute('role') || mine)) { e.setAttribute('role', 'region'); e.setAttribute('aria-label', n); }   // lists, paragraphs and code keep their own role and name
+      } else if (mine) { e.removeAttribute('tabindex'); if (e.getAttribute('role') === 'region') { e.removeAttribute('role'); e.removeAttribute('aria-label'); } delete e.dataset.kvScroll; }
+    } };
+  const later = () => { if (!q) q = setTimeout(fix, 60); };
+  addEventListener('resize', later); addEventListener('hashchange', later); addEventListener('load', later);
+  if (document.fonts) document.fonts.ready.then(later);
+  new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
+})();
 </script>
 <script src="../knovay/uil-print.js" defer></script>
 <script src="../knovay/uil-sync-core.js" defer></script>
