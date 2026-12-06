@@ -579,7 +579,7 @@ footer{padding-bottom:92px}
     </section>
     <section class="src">
       <h3>Sources</h3>
-      <p>Rules: <a href="https://www.uiltexas.org/policy/constitution/academics/computer-science">Section 928 of the UIL Constitution and Contest Rules</a>, UIL’s <a href="https://www.uiltexas.org/files/academics/Computer_Science_Handbook_2025-26.pdf">Computer Science Handbook</a>, the <a href="https://www.uiltexas.org/academics/stem/computer-science">Computer Science page</a> and the general notes in each problem packet. Problems, sample and judge data and solutions: UIL’s Computer Science programming packets and data files, 2019–2026.</p>
+      <p>Rules: <a href="https://www.uiltexas.org/policy/constitution/academics/computer-science">Section 928 of the UIL Constitution and Contest Rules</a>, UIL’s <a href="https://www.uiltexas.org/files/academics/Computer_Science_Handbook_2026-2027.pdf">Computer Science Handbook</a>, the <a href="https://www.uiltexas.org/academics/stem/computer-science">Computer Science page</a> and the general notes in each problem packet. Problems, sample and judge data and solutions: UIL’s Computer Science programming packets and data files, 2019–2026.</p>
     </section>
   </section>
 </div>
@@ -756,7 +756,7 @@ $('#iStmt').addEventListener('click', e => {
 $('#iBack').onclick = () => { if (R && CUR && R.c === CUR.c) { openBoard(); return; } CUR = null; if (QUEUE && QUEUE.back === 'essays') { QUEUE = null; openEssays(); return; } QUEUE = null; renderHome(); show('home'); };
 
 // ---------- checking output: white space at the ends of lines or after the last line never counts (UIL’s Computer Science
-// Handbook, 2025–26); \r\n and \n are the same here too
+// Handbook, 2026–27); \r\n and \n are the same here too
 const norm = t => { const L = String(t).replace(/^﻿/, '').replace(/\r\n?/g, '\n').split('\n').map(l => l.replace(/[ \t]+$/, '')); while (L.length && L[L.length - 1] === '') L.pop(); return L; };
 const OUTS = {};
 const getData = f => fetch('data/' + f).then(r => { if (!r.ok) throw 0; return r.text(); });   // the judge's files and UIL's solutions, fetched when needed
