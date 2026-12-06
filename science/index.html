@@ -1395,7 +1395,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.SCQ = {probHTML, byId: id => BYID[id], openRefs, mock: () => M};
 // ---------- load
-fetch('bank.json?v=27d1659514').then(r => r.json()).then(data => {
+fetch('bank.json?v=4a02584c5d').then(r => r.json()).then(data => {
   BANK = data; setTimeout(mLevels); for (const p of data) { BYID[p.id] = p; BYKEY[`${testKey(p)}-${p.s}${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();

@@ -1259,7 +1259,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 // ---------- load
 window.NS = {grade, val, norm};
-fetch('bank.json?v=b5c5f65fda').then(r => r.json()).then(data => {
+fetch('bank.json?v=1e4b97a91d').then(r => r.json()).then(data => {
   BANK = data; for (const p of data) BYID[p.id] = p; mLevels();
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
