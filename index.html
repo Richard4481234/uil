@@ -137,7 +137,7 @@ footer a{color:inherit}
   <div class="wrap">
     <div>
       <h1>UIL Academic Contest Practice</h1>
-      <p>Every question from the UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (2018–2026 for Number Sense, Calculator Applications, Mathematics, Science and Computer Science written; 2021–2026 for the rest), plus UIL A+ contests for grades 2–8. Practice by topic, take timed mock tests, and learn how each contest is run and scored.</p>
+      <p>Every question from the UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (2018–2026 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science written and Spelling and Vocabulary; 2021–2026 for the rest), plus UIL A+ contests for grades 2–8. Practice by topic, take timed mock tests, and learn how each contest is run and scored.</p>
       <form class="hfind" role="search" action="search/"><label class="sr" for="hq">Search every question</label><input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search every question"><button type="submit">Search</button></form>
     </div>
     <table class="score" aria-label="Your totals across every contest on this device">
@@ -149,7 +149,7 @@ footer a{color:inherit}
 <main class="band">
   <div class="wrap">
     <section id="kvp-hub" hidden></section>
-    <div class="grp" id="high-school"><h2>High school</h2><p>Sixteen contests: every question from the 2021–2026 tests (from 2018 for Number Sense, Calculator Applications, Mathematics, Science and Computer Science), every journalism and Ready Writing prompt since 2018, and Computer Science’s programming problems since 2019</p></div>
+    <div class="grp" id="high-school"><h2>High school</h2><p>Sixteen contests: every question from the 2021–2026 tests (from 2018 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science and Spelling and Vocabulary), every journalism and Ready Writing prompt since 2018, and Computer Science’s programming problems since 2019</p></div>
     <div class="grid" id="cards"></div>
     <div class="grp ap" id="grades-2-8" hidden><h2>Grades 2–8</h2><p>UIL A+ Academics, from UIL’s posted past tests</p></div>
     <div class="grid" id="cards-ap"></div>
@@ -163,14 +163,14 @@ footer a{color:inherit}
   </div>
 </main>
 <footer class="band"><div class="wrap">
-  <p>Problems, figures, answer keys, Science worked solutions and Computer Science explanations: UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (Invitational A and B, District, Region and State), 2018–2026 for Number Sense, Calculator Applications, Mathematics, Science and Computer Science written; 2021–2026 for the rest. Spelling definitions written for the site; poems printed only where in the public domain, and news reporting quoted in essay prompts or adapted into Copy Editing news briefs not reprinted.</p>
+  <p>Problems, figures, answer keys, Science worked solutions and Computer Science explanations: UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (Invitational A and B, District, Region and State), 2018–2026 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science written and Spelling and Vocabulary; 2021–2026 for the rest. Spelling definitions written for the site; poems printed only where in the public domain, and news reporting quoted in essay prompts or adapted into Copy Editing news briefs not reprinted.</p>
   <p>Part of the Knovay learning labs: <a href="https://knovay.com/">Knovay home</a>, <a href="https://geoproof.knovay.com/">GeoProof</a>, <a href="https://physica.knovay.com/">Physica</a>, <a href="https://calculo.knovay.com/">Calculo</a>, <a href="https://knovay.com/games/">Math Games</a>, <a href="https://knovay.com/privacy.html">Privacy</a>, <a href="https://knovay.com/settings/">Settings</a>.</p>
 </div></footer>
 <script src="knovay/uil-plan.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":3440,"ca":3010,"ma":2579,"sc":2580,"cs":1720,"csp":384,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48,"por":18,"pmo":5};
+const COUNTS = {"ns":3440,"ca":3010,"ma":2579,"sc":2580,"cs":1720,"csp":384,"ac":2400,"sv":3240,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48,"por":18,"pmo":5};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems', tests: 43, years: '2018–2026',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -193,7 +193,7 @@ const C = [
   {k: 'ac', path: 'accounting/', name: 'Accounting', store: 'acct-practice-v1', noun: 'questions',
    what: 'Question groups about one business’s journals, work sheet and statements, answered with amounts, letter codes, DR or CR. A four-function calculator is allowed.',
    facts: [['Questions', '80'], ['Time', '60 min'], ['Scoring', '+5, no penalty']]},
-  {k: 'sv', path: 'spelling-vocabulary/', name: 'Spelling &amp; Vocabulary', store: 'sv-practice-v1', noun: 'questions',
+  {k: 'sv', path: 'spelling-vocabulary/', name: 'Spelling &amp; Vocabulary', store: 'sv-practice-v1', noun: 'questions', tests: 27, years: '2018–2026',
    what: 'Proofreading and vocabulary in 15 minutes, then 90 words read aloud with definitions to spell. Capitals and accent marks count.',
    facts: [['Part I', '30 in 15 min'], ['Words', '70 + 20'], ['Scoring', '1 point each']], tests: 18},
   {k: 'lc', path: 'literary-criticism/', name: 'Literary Criticism', store: 'lc-practice-v1', noun: 'questions',
