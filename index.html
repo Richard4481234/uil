@@ -79,40 +79,51 @@ h1{font:700 clamp(34px,5vw,58px)/1.02 Tinos,"Times New Roman",serif;letter-spaci
 .score td{font:700 26px/1.1 Caveat,cursive;color:#d1121f;min-width:72px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main{padding-block:clamp(26px,3.4vw,44px)}
-.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px;scroll-margin-top:16px}
-.grp h2{font:700 clamp(26px,2.6vw,32px)/1.1 Tinos,"Times New Roman",serif;margin:0}
-.grp p{margin:0;color:var(--soft);font-size:15px}
-.grp.ap{margin-top:40px;border-top:2px solid var(--ink);padding-top:18px}
-.contest .gr{font:600 14px "Public Sans",sans-serif;color:var(--soft);margin:-6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
-.contest{border:2px solid var(--ink);border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
-.contest h2{font:700 clamp(28px,2.8vw,34px)/1.05 Tinos,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+/* two levels, one shown at a time: folder tabs on the edge of the sheet */
+.tabs{display:flex;gap:8px;border-bottom:2px solid var(--ink);margin:0 0 14px}
+.tab{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0 0 -2px;padding:9px 20px 9px;border:2px solid var(--ink);border-radius:10px 10px 0 0;background:var(--tint);color:var(--soft);font:700 clamp(21px,2.2vw,26px)/1.1 Tinos,"Times New Roman",serif;cursor:pointer;text-align:left}
+.tab small{font:600 13px/1.2 "Public Sans",sans-serif}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);border-bottom-color:var(--bg);box-shadow:inset 0 4px 0 var(--yel)}
+.tab[aria-selected=true] small{color:var(--soft)}
+.panel{scroll-margin-top:110px}
+.lead{margin:0 0 16px;color:var(--soft);font-size:15px;max-width:90ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
+.contest{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);position:relative}
+.contest h2{font:700 24px/1.08 Tinos,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
 .contest h2 a{color:inherit;text-decoration:none}
 .contest h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.contest .what{margin:0;color:var(--soft);font-size:15px;min-height:2.9em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-.facts div{border-top:2px solid var(--ink);padding-top:6px}
-.facts dt{font-size:13px;color:var(--soft)}
-.facts dd{margin:0;font:700 24px/1.15 Tinos,serif;white-space:nowrap}
-@media(max-width:600px){.facts dd{font-size:19px;white-space:normal}}
-.bank{margin:0;font-size:15px}
-.mine{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0;min-height:34px;font-size:14px;color:var(--soft)}
-.mine b{font:700 26px/1 Caveat,cursive;color:var(--red);margin-right:3px}
+.contest .gr{font:600 13px/1.3 "Public Sans",sans-serif;color:var(--soft);margin:3px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:1px 14px;margin:0;font-size:14px;line-height:1.4}
+.facts div{display:flex;align-items:baseline;gap:5px}
+.facts dt{font-size:12.5px;color:var(--soft)}
+.facts dd{margin:0;font-weight:700;white-space:nowrap}
+.bank{margin:0;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.bank a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.mine{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:0;font-size:13.5px;color:var(--soft)}
+.mine:empty{display:none}
+.mine b{font:700 22px/1 Caveat,cursive;color:var(--red);margin-right:3px}
 .mine a{color:inherit}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:2px}
+.contest .btn{min-height:42px;padding:7px 12px;font-size:15px}
+.nw{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none}
 .btn.pri{background:var(--ink);color:var(--bg)}
 .btn.lnk{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:8px}
 .btn:hover{filter:brightness(.95)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.notes{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px;font-size:15px;color:var(--soft);max-width:1100px}
+.notes{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px;font-size:15px;color:var(--soft);max-width:1100px}
 .notes p{margin:0}
 .notes b{color:var(--ink)}
-/* practice offline: one ruled line per contest, like an answer sheet */
-.offline{margin-top:34px;border-top:2px solid var(--ink);padding-top:18px;scroll-margin-top:20px}
-.offline .off-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
-.offline h2{font:700 clamp(26px,2.6vw,32px)/1.1 Tinos,"Times New Roman",serif;margin:0}
-.offline .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+/* practice offline: folded away until asked for; one ruled line per contest, like an answer sheet */
+.offline{margin-top:28px;border-top:2px solid var(--ink);padding-top:10px;scroll-margin-top:20px}
+.offline h2{font:700 clamp(22px,2.2vw,26px)/1.1 Tinos,"Times New Roman",serif;margin:0}
+.off-box>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;cursor:pointer;list-style:none;padding:6px 0;border-radius:6px}
+.off-box>summary::-webkit-details-marker{display:none}
+.off-box>summary::before{content:"";align-self:center;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s}
+.off-box[open]>summary::before{transform:rotate(45deg)}
+.off-sum{color:var(--soft);font-size:15px}
+.offline .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
 .off-note{margin:10px 0 14px;color:var(--soft);font-size:15px;max-width:76ch}
 .off-note b{color:var(--ink)}
 .off-err{margin:0 0 12px;color:var(--red);font-size:15px}
@@ -128,16 +139,18 @@ main{padding-block:clamp(26px,3.4vw,44px)}
 footer{border-top:1px solid var(--rule);padding-block:22px 92px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
 footer a{color:inherit}
-@media(max-width:600px){.head .wrap{grid-template-columns:minmax(0,1fr)}.score td{min-width:56px;font-size:22px}.contest{padding:18px 16px}.contest .what{min-height:0}}
+@media(max-width:600px){.head .wrap{grid-template-columns:minmax(0,1fr)}.score td{min-width:56px;font-size:22px}.contest{padding:12px 14px}.tabs{gap:6px}.tab{flex:1;padding:8px 12px}.contest .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.off-box>summary::before{transition:none}}
+.contests .wrap[hidden]{display:none}
 </style>
 </head>
 <body data-v="home">
-<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="number-sense/">Number Sense</a><a href="calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="science/">Science</a><a href="computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="computer-science-programming/"><span class="lg">Computer Science Programming</span><span class="sh">CS Programming</span></a><a href="accounting/">Accounting</a><a href="spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="social-studies/">Social Studies</a><a href="current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="copy-editing/">Copy Editing</a><a href="ready-writing/">Ready Writing</a><a href="editorial-writing/"><span class="lg">Editorial Writing</span><span class="sh">Editorial</span></a><a href="feature-writing/"><span class="lg">Feature Writing</span><span class="sh">Feature</span></a><a href="news-writing/"><span class="lg">News Writing</span><span class="sh">News</span></a><a href="headline-writing/"><span class="lg">Headline Writing</span><span class="sh">Headline</span></a><a class="grp" href="./#grades-2-8">Grades 2–8</a></div></nav>
+<nav class="contests" aria-label="UIL contests"><div class="wrap" data-level="hs"><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="number-sense/">Number Sense</a><a href="calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="science/">Science</a><a href="computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="computer-science-programming/"><span class="lg">Computer Science Programming</span><span class="sh">CS Programming</span></a><a href="accounting/">Accounting</a><a href="spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="social-studies/">Social Studies</a><a href="current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="copy-editing/">Copy Editing</a><a href="ready-writing/">Ready Writing</a><a href="editorial-writing/"><span class="lg">Editorial Writing</span><span class="sh">Editorial</span></a><a href="feature-writing/"><span class="lg">Feature Writing</span><span class="sh">Feature</span></a><a href="news-writing/"><span class="lg">News Writing</span><span class="sh">News</span></a><a href="headline-writing/"><span class="lg">Headline Writing</span><span class="sh">Headline</span></a><a class="grp" href="./#grades-2-8">Grades 2–8</a></div><div class="wrap" data-level="ap" hidden><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="aplus-number-sense/"><span class="lg">Number Sense (grades 4–8)</span><span class="sh">Number Sense</span></a><a href="aplus-calculator-applications/"><span class="lg">Calculator Applications (grades 6–8)</span><span class="sh">Calculator</span></a><a href="aplus-mathematics/"><span class="lg">Mathematics (grades 6–8)</span><span class="sh">Math</span></a><a href="aplus-science/"><span class="lg">Science (grades 6–8)</span><span class="sh">Science</span></a><a href="aplus-maps-graphs-charts/"><span class="lg">Maps, Graphs &amp; Charts (grades 5–8)</span><span class="sh">Maps & Charts</span></a><a href="aplus-social-studies/"><span class="lg">Social Studies (grades 5–8)</span><span class="sh">Social Studies</span></a><a href="aplus-dictionary-skills/"><span class="lg">Dictionary Skills (grades 5–8)</span><span class="sh">Dictionary</span></a><a href="aplus-listening/"><span class="lg">Listening (grades 5–8)</span><span class="sh">Listening</span></a><a href="aplus-art/"><span class="lg">Art (grades 4–8)</span><span class="sh">Art</span></a><a href="aplus-music-memory/"><span class="lg">Music Memory (grades 2–8)</span><span class="sh">Music Memory</span></a><a href="aplus-spelling/"><span class="lg">Spelling (grades 3–8)</span><span class="sh">Spelling</span></a><a href="aplus-chess-puzzle/"><span class="lg">Chess Puzzle (grades 2–8)</span><span class="sh">Chess</span></a><a href="aplus-ready-writing/"><span class="lg">Ready Writing (grades 3–8)</span><span class="sh">Ready Writing</span></a><a href="aplus-editorial-writing/"><span class="lg">Editorial Writing (grades 6–8)</span><span class="sh">Editorial</span></a><a href="aplus-creative-writing/"><span class="lg">Creative Writing (grade 2)</span><span class="sh">Creative Writing</span></a><a href="aplus-impromptu-speaking/"><span class="lg">Impromptu Speaking (grades 6–8)</span><span class="sh">Impromptu</span></a><a href="aplus-storytelling/"><span class="lg">Storytelling (grades 2–3)</span><span class="sh">Storytelling</span></a><a href="aplus-oral-reading/"><span class="lg">Oral Reading (grades 4–9)</span><span class="sh">Oral Reading</span></a><a href="aplus-modern-oratory/"><span class="lg">Modern Oratory (grades 6–8)</span><span class="sh">Oratory</span></a><a class="grp" href="./#high-school">High school</a></div></nav>
 <header class="band head">
   <div class="wrap">
     <div>
       <h1>UIL Academic Contest Practice</h1>
-      <p>Every question from the UIL High School Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Accounting, Spelling and Vocabulary, Literary Criticism, Social Studies, Current Issues and Events, and Copy Editing tests (2018–2026 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science written, Spelling and Vocabulary, Copy Editing, Literary Criticism, Social Studies and Accounting; 2021–2026 for the rest), plus UIL A+ contests for grades 2–8. Practice by topic, take timed mock tests, and learn how each contest is run and scored.</p>
+      <p>Every question from UIL’s past tests for the high-school academic contests and the A+ contests in grades 2–8. Practice by topic, take timed mock tests, and learn how each contest is run and scored.</p>
       <form class="hfind" role="search" action="search/"><label class="sr" for="hq">Search every question</label><input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search every question"><button type="submit">Search</button></form>
     </div>
     <table class="score" aria-label="Your totals across every contest on this device">
@@ -149,10 +162,18 @@ footer a{color:inherit}
 <main class="band">
   <div class="wrap">
     <section id="kvp-hub" hidden></section>
-    <div class="grp" id="high-school"><h2>High school</h2><p>Sixteen contests: every question from the 2021–2026 tests (from 2018 for Number Sense, Calculator Applications, Mathematics, Science, Computer Science, Spelling and Vocabulary, Copy Editing, Literary Criticism, Social Studies and Accounting), every journalism and Ready Writing prompt since 2018, and Computer Science’s programming problems since 2019</p></div>
-    <div class="grid" id="cards"></div>
-    <div class="grp ap" id="grades-2-8" hidden><h2>Grades 2–8</h2><p>UIL A+ Academics, from UIL’s posted past tests</p></div>
-    <div class="grid" id="cards-ap"></div>
+    <div class="tabs" role="tablist" aria-label="Contest level">
+      <button type="button" class="tab" role="tab" id="tab-hs" aria-controls="high-school" aria-selected="true">High school<small id="nHS">16 contests</small></button>
+      <button type="button" class="tab" role="tab" id="tab-ap" aria-controls="grades-2-8" aria-selected="false" tabindex="-1">Grades 2–8<small id="nAP">UIL A+, elementary and middle school</small></button>
+    </div>
+    <section class="panel" id="high-school" role="tabpanel" aria-labelledby="tab-hs">
+      <p class="lead">Every question from UIL’s 2018–2026 tests (2021–2026 for Current Issues and Events), every journalism and Ready Writing prompt since 2018, and the programming problems since 2019.</p>
+      <div class="grid" id="cards"></div>
+    </section>
+    <section class="panel" id="grades-2-8" role="tabpanel" aria-labelledby="tab-ap" hidden>
+      <p class="lead">UIL A+ Academics for elementary and middle school, from UIL’s posted past tests.</p>
+      <div class="grid" id="cards-ap"></div>
+    </section>
     <section class="offline" id="offline" aria-labelledby="offH"></section>
     <div class="notes">
       <p><b>Graded the way UIL grades.</b> Number Sense answer forms, Calculator Applications significant digits, the +6/−2 of Mathematics, Science and Computer Science, the typed short answers that end the Computer Science test, Accounting's amounts, letter codes, DR/CR and bracketed losses, Spelling's capitals and accent marks, the 1-, 2- and 3-point parts of Literary Criticism and Social Studies, the 2-point questions of Current Issues and Events, and the first four corrections of Copy Editing, each by its contest's rules.</p>
@@ -293,22 +314,53 @@ function render() {
   const card = c => {
     const p = progress(c); A += p.a; R += p.r;
     const mine = (p.ess ? `<span><b>${p.ess}</b>${p.ess === 1 ? (c.unit || 'essay') : (c.units || (c.unit || 'essay') + 's')} ${c.verb || 'written'}</span>` : '') + (p.a ? `<span><b>${p.a.toLocaleString()}</b>answered</span><span><b>${Math.round(100 * p.r / p.a)}%</b>right</span>` : '')
-      + (p.due ? `<a href="${c.path}#review"><b>${p.due}</b>due for review</a>` : '') || 'Not started on this device yet.';
+      + (p.due ? `<a href="${c.path}#review"><b>${p.due}</b>due for review</a>` : '');
+    // the one-line description is kept for screen readers and as the name's tooltip, so the cards stay short
     return `<article class="contest" aria-labelledby="h-${c.k}">
-      <h2 id="h-${c.k}"><a href="${c.path}">${c.name}</a></h2>${c.grades ? `\n      <p class="gr">${c.grades}</p>` : ''}
-      <p class="what">${c.what}</p>
+      <div><h2 id="h-${c.k}"><a href="${c.path}" title="${c.what.replace(/"/g, '&quot;')}" aria-describedby="d-${c.k}">${c.name}</a></h2>${c.grades ? `<p class="gr">${c.grades}</p>` : ''}<p class="sr" id="d-${c.k}">${c.what}</p></div>
       <dl class="facts">${c.facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-      <p class="bank">${c.list ? `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun}: ${c.list}` : ''}${c.list ? '' : `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, ${c.years || '2021–2026'}${Array.isArray(COUNTS[c.k]) ? `, plus ${COUNTS[c.k][1].toLocaleString()} for 2026–27 practice` : ''}`}</p>
+      <p class="bank">${(c.list ? `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun}: ${c.list}` : `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, ${c.years || '2021–2026'}${Array.isArray(COUNTS[c.k]) ? `, plus ${COUNTS[c.k][1].toLocaleString()} for 2026–27 practice` : ''}`).replace(/\d{4}–\d{2,4}/g, '<span class="nw">$&</span>')}. <a href="${c.path}#test-guide">${c.speeches || c.essays || c.solves ? 'How the contest works' : 'How the test works'}</a></p>
       <p class="mine">${mine}</p>
-      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">${c.mock || (c.speeches ? 'Contest practice' : c.essays ? 'Contest conditions' : 'Mock test')}</a><a class="btn lnk" href="${c.path}#test-guide">${c.speeches || c.essays || c.solves ? 'How the contest works' : 'How the test works'}</a></div>
+      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">${c.mock || (c.speeches ? 'Contest practice' : c.essays ? 'Contest conditions' : 'Mock test')}</a></div>
     </article>`;
   };
   $('#cards').innerHTML = C.map(card).join('');
-  $('#cards-ap').innerHTML = CA.map(card).join(''); $('#grades-2-8').hidden = !CA.length;
+  $('#cards-ap').innerHTML = CA.map(card).join('');
   try { if (window.UILPlan) UILPlan.hub($('#kvp-hub'), C.concat(CA).map(c => ({k: c.k, path: c.path, name: c.name, label: c.name.replace(/&amp;/g, '&') + (c.grades ? ` (${c.grades.toLowerCase()})` : ''), store: c.store, noun: c.noun}))); } catch (e) {}
   $('#sAns').textContent = A.toLocaleString(); $('#sRight').textContent = R.toLocaleString(); $('#sAcc').textContent = A ? Math.round(100 * R / A) + '%' : '–';
 }
 render();
+const LV = {hs: ['#tab-hs', '#high-school'], ap: ['#tab-ap', '#grades-2-8']};
+$('#nHS').textContent = new Set(C.map(c => c.k === 'csp' ? 'cs' : c.k)).size + ' contests';
+$('#nAP').textContent = CA.length ? `UIL A+, ${CA.length} contests` : '';
+if (!CA.length) $('#tab-ap').hidden = true;
+function fromHash() { return location.hash === '#grades-2-8' ? 'ap' : location.hash === '#high-school' ? 'hs' : null; }
+function show(lv, how) {
+  if (lv !== 'ap' || !CA.length) lv = 'hs';
+  document.body.dataset.level = lv;
+  for (const k in LV) {
+    const on = k === lv, t = $(LV[k][0]);
+    t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(LV[k][1]).hidden = !on;
+  }
+  // the contest strip lists the contests of the level shown
+  document.querySelectorAll('nav.contests .wrap[data-level]').forEach(w => { w.hidden = w.dataset.level !== lv; });
+  try { localStorage.setItem('uil-level', lv); } catch (e) {}
+  if (how === 'click' || how === 'key') {
+    try { history.replaceState(null, '', lv === 'ap' ? '#grades-2-8' : location.pathname + location.search); } catch (e) {}
+    if (how === 'key') $(LV[lv][0]).focus();
+  }
+  window.dispatchEvent(new Event('uil-level'));
+}
+let saved = null; try { saved = localStorage.getItem('uil-level'); } catch (e) {}
+show(fromHash() || saved || 'hs');
+$('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) show(t.id === 'tab-ap' ? 'ap' : 'hs', 'click'); });
+$('.tabs').addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || !CA.length) return;
+  e.preventDefault();
+  const cur = document.body.dataset.level;
+  show(e.key === 'Home' ? 'hs' : e.key === 'End' ? 'ap' : cur === 'hs' ? 'ap' : 'hs', 'key');
+});
+window.addEventListener('hashchange', () => { const lv = fromHash(); if (lv) show(lv); });
 // fresh numbers when you come back with the browser's back button or from another tab
 window.addEventListener('pageshow', render);
 window.addEventListener('storage', render);
