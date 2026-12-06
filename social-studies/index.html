@@ -689,6 +689,7 @@ const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
 const season = y => `${y - 1}–${String(y).slice(2)}`;
 const KINDS = ['g', 'p', 's'], KINDN = {g: 'General knowledge', p: 'Primary reading', s: 'Supplemental readings'};
 const TOPICS = META.topics.map(t => t[1]), WHAT = META.topics.map(t => t[2]), TKIND = META.topics.map(t => t[0]), TYEAR = META.topics.map(t => t[3]);
+const TOPIC_LABELS = TOPICS.map((n, i) => `${n}: ${KINDN[TKIND[i]].toLowerCase()}, ${TYEAR[i] - 1}–${String(TYEAR[i]).slice(2)}`);   // the coach view lists topics by these (several names repeat across parts and seasons)
 const SEAS = META.seasons;
 const L = 'ABCD';
 const PACE = 60 * 1000;
@@ -1271,7 +1272,7 @@ fetch('bank.json?v=52ce910cc0').then(r => r.json()).then(data => {
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
-try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+try { window.UIL_TOPICS = (typeof TOPIC_LABELS !== 'undefined' ? TOPIC_LABELS : TOPICS).map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
 let PLAN_LABEL = null, planTok = null;
 record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);

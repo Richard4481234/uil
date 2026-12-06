@@ -398,6 +398,7 @@ pre.code,.io pre{font:400 14px/1.45 "JetBrains Mono",ui-monospace,Menlo,Consolas
 .board td.pts{font:700 18px Tinos,serif;text-align:right;white-space:nowrap}
 .board .btn{min-height:36px;padding:3px 12px;font-size:14px}
 .pfig{margin:4px 0 14px;max-width:100%}.pfig img{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px;padding:4px}
+.stmt p.subb, p.subb { margin-left: 1.6em; }
 .stmt sup,.stmt sub{font-size:.72em;line-height:0}
 .tot2{font:700 clamp(30px,4vw,42px)/1 Tinos,serif;margin:6px 0}
 .solbox{margin-top:18px}
@@ -691,7 +692,8 @@ let CUR = null, QUEUE = null;
 const rich = s => esc(s).replace(/\x01/g, '<sup>').replace(/\x02/g, '</sup>').replace(/\x03/g, '<sub>').replace(/\x04/g, '</sub>');   // superscripts and subscripts read from UIL's PDF
 const plain = s => String(s || '').replace(/[\x01-\x04]/g, '');
 const figHTML = b => `<figure class="pfig"><img src="fig/${b.f}.png" alt="${esc(b.s ? 'From UIL’s packet: ' + b.s.slice(0, 400) : 'A figure from UIL’s packet')}" style="width:${Math.round(b.w * 4 / 3)}px" loading="lazy"></figure>`;
-const block = b => b.t === 'lab' ? `<h3>${rich(b.s)}</h3>` : b.t === 'pre' ? `<pre class="code">${esc(b.s)}</pre>` : b.t === 'fig' ? figHTML(b) : `<p>${rich(b.s)}</p>`;
+const paras = s => String(s).split(/\s+(?=[●•▪]\s|o\s+[A-Z])/).map(x => /^o\s/.test(x) ? `<p class="subb">◦ ${rich(x.slice(2))}</p>` : `<p>${rich(x)}</p>`).join('');   // a bulleted list read from the PDF as one run of text: one line per bullet (UIL's "o" sub-bullets indented)
+const block = b => b.t === 'lab' ? `<h3>${rich(b.s)}</h3>` : b.t === 'pre' ? `<pre class="code">${esc(b.s)}</pre>` : b.t === 'fig' ? figHTML(b) : paras(b.s);
 function dl(name, text) { const u = URL.createObjectURL(new Blob([text], {type: 'text/plain'})); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
 function openProblem(id, label) {
   const p = BYID[id]; if (!p) return;
@@ -968,13 +970,13 @@ $('#reset').addEventListener('click', e => { const b = e.currentTarget; if (b.da
 window.PGQ = {byId: id => BYID[id], store: () => store, round: () => R, norm, compare, sha256, sha256js, finish: () => finishContest('ended'), CFG};
 
 // ---------- load
-fetch('bank.json?v=ec2de6454e').then(r => r.json()).then(data => {
+fetch('bank.json?v=8448c1af8c').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) { BYID[p.id] = p; (BYC[p.c] = BYC[p.c] || []).push(p); }
   if (store.run && CBY[store.run.c] && store.run.ends) { R = store.run; if (Date.now() >= R.ends) finishContest('time'); else startTick(); }
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The page did not load. Reload it to try again.'; });
-try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+try { window.UIL_TOPICS = (typeof TOPIC_LABELS !== 'undefined' ? TOPIC_LABELS : TOPICS).map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- links from search, the coach and the start page (no study plan: essays aren't right or wrong)
 let PLAN_LABEL = null;
 window.UIL_PAGE = {

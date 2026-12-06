@@ -712,6 +712,7 @@ const testKey = p => `${p.y}-${p.l}`;
 const tname = p => p.kv ? `2026–27 practice, ${LEVELS[p.l]} set` : `${p.y} ${LEVELS[p.l]}`;
 const P2 = META.topics.map((t, i) => i).filter(i => META.topics[i][0] === 2);
 const WK = i => META.works[P2.indexOf(i)];
+const TOPIC_LABELS = TOPICS.map((n, i) => { const w = P2.includes(i) && WK(i); return w && w.y ? `${n} (${w.y - 1}–${String(w.y).slice(2)} reading list)` : n; });   // for the coach view: some works were on more than one list
 const P27 = P2.filter(i => /2026–27 practice/.test(META.topics[i][2]));   // Lost in Yonkers, Hawthorne, Bradstreet (the 2018–2020 lists come after them)
 const UB = () => BANK.filter(p => !p.kv);
 const pdfUrl = (f, page) => `https://www.uiltexas.org/files/academics/${f}#page=${page}`;
@@ -1284,7 +1285,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.LCQ = {byId: id => BYID[id], all: () => BANK, passages: () => PS, essays: () => ES, start, mock: () => M, sess: () => S, xGo, finishMock, openEssay};
 // ---------- load
-fetch('bank.json?v=305252adf3').then(r => r.json()).then(data => {
+fetch('bank.json?v=66177b8fb5').then(r => r.json()).then(data => {
   BANK = data.q; for (const p of BANK) BYID[p.id] = p;
   mLevels();
   for (const s of data.ps) PS[s.id] = s;
@@ -1292,7 +1293,7 @@ fetch('bank.json?v=305252adf3').then(r => r.json()).then(data => {
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
-try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+try { window.UIL_TOPICS = (typeof TOPIC_LABELS !== 'undefined' ? TOPIC_LABELS : TOPICS).map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
 let PLAN_LABEL = null, planTok = null;
 record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);

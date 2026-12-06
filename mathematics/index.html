@@ -976,7 +976,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 // linked questions (one setup, code, figure or table) stay together, in printed order
 const LK = {};
 // a choice printed twice (same text as the key) counts as the key too
-const isKey = (p, j) => j === p.k || (j >= 0 && p.o && p.o[j] !== undefined && String(p.o[j]).trim() === String(p.o[p.k]).trim());
+const isKey = (p, j) => j === p.k || (j >= 0 && p.o && p.o[j] !== undefined && String(p.o[j]).trim() === String(p.o[p.k]).trim() && !/^\(?see\b/i.test(String(p.o[j]).trim()));
 function units(list) {
   const g = new Map();
   for (const p of list) { const k = p.lk || p.id; if (!g.has(k)) g.set(k, []); g.get(k).push(p); }
@@ -1290,13 +1290,13 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.MAQ = {probHTML, byId: id => BYID[id]};
 // ---------- load
-fetch('bank.json?v=d6a15a2a2a').then(r => r.json()).then(data => {
+fetch('bank.json?v=0290cdc705').then(r => r.json()).then(data => {
   BANK = data; setTimeout(mLevels); for (const p of data) { BYID[p.id] = p; BYKEY[`${p.y}-${p.l}-${p.n}`] = p; if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p); }
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
-try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+try { window.UIL_TOPICS = (typeof TOPIC_LABELS !== 'undefined' ? TOPIC_LABELS : TOPICS).map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days
 let PLAN_LABEL = null, planTok = null;
 record = (f => function (q, ok, skipped, undo) { try { if (window.UILPlan) { if (undo) UILPlan.undo(store, planTok, q.id); else planTok = UILPlan.note(store, q.id, ok, skipped); } } catch (e) {} return f.apply(this, arguments); })(record);

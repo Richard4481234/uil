@@ -880,7 +880,7 @@ fetch('bank.json?v=4a0bf89f96').then(r => r.json()).then(data => {
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
   window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The stories did not load. Reload the page to try again.'; });
-try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
+try { window.UIL_TOPICS = (typeof TOPIC_LABELS !== 'undefined' ? TOPIC_LABELS : TOPICS).map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- links from search, the coach and the start page (no study plan: essays aren't right or wrong)
 let PLAN_LABEL = null;
 window.UIL_PAGE = {
