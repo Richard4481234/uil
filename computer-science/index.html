@@ -1299,6 +1299,7 @@ fetch('bank.json?v=7aa056e5fa').then(r => r.json()).then(data => {
   for (const p of data) if (p.lk) (LK[p.lk] || (LK[p.lk] = [])).push(p);
   for (const k in LK) LK[k].sort((a, b) => a.n - b.n);
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
+  window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The question file did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- study plan (knovay/uil-plan.js): missed questions come back after 1, 4 and 14 days

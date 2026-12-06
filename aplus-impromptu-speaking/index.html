@@ -931,6 +931,7 @@ window.IMQ = {byId: id => BYID[id], store: () => store, round: () => R, scoreOf,
 fetch('bank.json?v=2210cd07ab').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) BYID[p.id] = p;
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
+  window.addEventListener('hashchange', () => { if (location.hash === '#mock') openMock(); });   // a #mock link on a page that's already open (after the page's own router)
 }).catch(() => { $('#loading').textContent = 'The topics did not load. Reload the page to try again.'; });
 try { window.UIL_TOPICS = TOPICS.map(t => typeof t === 'string' ? t : (t && t.n) || ''); } catch (e) {}
 // ---------- links from search, the coach and the start page (no study plan: essays aren't right or wrong)

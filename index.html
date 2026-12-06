@@ -267,7 +267,7 @@ const CA = [
   {k: 'pcw', path: 'aplus-creative-writing/', name: 'Creative Writing', grades: 'Grade 2', store: 'apcw-practice-v1', noun: 'picture pages', essays: 1, min: 20, unit: 'story', units: 'stories', list: 'every one from 2017–18 through 2025–26',
    what: 'Five pictures with their names: write a story about at least one of them in 30 minutes, on wide-ruled paper, then score it with UIL’s evaluation sheet.',
    facts: [['Pictures', '5'], ['Time', '30 min'], ['Creativity', '60%']]},
-  {k: 'pim', path: 'aplus-impromptu-speaking/', name: 'Impromptu Speaking', grades: 'Grades 6–8', store: 'apim-practice-v1', noun: 'topics', speeches: 1, unit: 'speech', units: 'speeches', verb: 'given', list: 'every topic from 2017–18 through 2025–26',
+  {k: 'pim', mock: 'A contest round', path: 'aplus-impromptu-speaking/', name: 'Impromptu Speaking', grades: 'Grades 6–8', store: 'apim-practice-v1', noun: 'topics', speeches: 1, unit: 'speech', units: 'speeches', verb: 'given', list: 'every topic from 2017–18 through 2025–26',
    what: 'Draw three topics and keep one: three minutes to prepare, then a speech of up to five minutes with no notes. Practice with a timekeeper’s card, record yourself if you like, then rate the speech on UIL’s evaluation sheet.',
    facts: [['Prep', '3 min'], ['Speech', '≤ 5 min'], ['Notes', 'None']]},
   {k: 'pst', path: 'aplus-storytelling/', name: 'Storytelling', grades: 'Grades 2–3', store: 'apst-practice-v1', noun: 'stories', speeches: 1, unit: 'telling', units: 'tellings', verb: 'told', list: 'every story from 2018–19 through 2025–26',
@@ -297,7 +297,7 @@ function render() {
       <dl class="facts">${c.facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <p class="bank">${c.list ? `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun}: ${c.list}` : ''}${c.list ? '' : `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, ${c.years || '2021–2026'}${Array.isArray(COUNTS[c.k]) ? `, plus ${COUNTS[c.k][1].toLocaleString()} for 2026–27 practice` : ''}`}</p>
       <p class="mine">${mine}</p>
-      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">Mock test</a><a class="btn lnk" href="${c.path}#test-guide">How the test works</a></div>
+      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">${c.mock || (c.speeches ? 'Contest practice' : c.essays ? 'Contest conditions' : 'Mock test')}</a><a class="btn lnk" href="${c.path}#test-guide">${c.speeches || c.essays ? 'How the contest works' : 'How the test works'}</a></div>
     </article>`;
   };
   $('#cards').innerHTML = C.map(card).join('');
