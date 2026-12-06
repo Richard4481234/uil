@@ -711,6 +711,7 @@ const testKey = p => `${p.y}-${p.l}`;
 const tname = p => p.kv ? `2026–27 practice, ${LEVELS[p.l]} set` : `${p.y} ${LEVELS[p.l]}`;
 const P2 = META.topics.map((t, i) => i).filter(i => META.topics[i][0] === 2);
 const WK = i => META.works[P2.indexOf(i)];
+const P27 = P2.filter(i => /2026–27 practice/.test(META.topics[i][2]));   // Lost in Yonkers, Hawthorne, Bradstreet (the 2018–2020 lists come after them)
 const UB = () => BANK.filter(p => !p.kv);
 const pdfUrl = (f, page) => `https://www.uiltexas.org/files/academics/${f}#page=${page}`;
 function show(v) { for (const id of ['home', 'browse', 'practice', 'results', 'guide', 'rl27', 'mockset', 'exam', 'essay']) $('#' + id).hidden = id !== v; document.body.dataset.v = v; window.scrollTo(0, 0); }
@@ -750,7 +751,7 @@ const stop = h => /[.?!…]\s*(<\/i>)?$/.test(h) ? '' : '.';
 function keyRef(p) {
   if (!p.r) return '';
   if (p.kv) {
-    const src = p.t === P2[P2.length - 3] ? `<i>Lost in Yonkers</i>${/^Acts? /.test(p.r) ? ', ' + esc(p.r.toLowerCase()) : ''}` : `${p.t === P2[P2.length - 2] ? 'Hawthorne' : 'Bradstreet'}, ${esc(p.r)}`;
+    const src = p.t === P27[0] ? `<i>Lost in Yonkers</i>${/^Acts? /.test(p.r) ? ', ' + esc(p.r.toLowerCase()) : ''}` : `${p.t === P27[1] ? 'Hawthorne' : 'Bradstreet'}, ${esc(p.r)}`;
     return `<p class="keyref">Knovay practice question · ${src} · <a href="#reading-2026-27">Notes on the 2026–27 list</a></p>`;
   }
   if (p.p === 2) {
@@ -1260,7 +1261,7 @@ function renderRL() {
   const R = META.rl27, LN = {ABD: 'Invitational A, Invitational B and District', RS: 'Region and State'};
   const li = a => `<ul class="know">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const prac = (t, n) => `<button type="button" class="btn rlgo" data-t="${t}">Practice ${n}</button>`;
-  const [tY, tH, tB] = P2.slice(-3);
+  const [tY, tH, tB] = P27;
   let h = `<div class="scroll"><table class="grid rled"><thead><tr><th>Part 2</th><th>Work</th><th>Edition</th></tr></thead><tbody>${R.ed.map(([k, w, e]) => `<tr><td>${esc(k)}</td><td>${w}</td><td>${e}</td></tr>`).join('')}</tbody></table></div>`;
   h += `<section class="rlsec" id="rl-st"><div class="rlhead"><h3>Hawthorne’s stories</h3>${prac(tH, 'the stories')}</div>`;
   for (const ls of ['ABD', 'RS']) {
