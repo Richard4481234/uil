@@ -970,7 +970,7 @@ $('#reset').addEventListener('click', e => { const b = e.currentTarget; if (b.da
 window.PGQ = {byId: id => BYID[id], store: () => store, round: () => R, norm, compare, sha256, sha256js, finish: () => finishContest('ended'), CFG};
 
 // ---------- load
-fetch('bank.json?v=8448c1af8c').then(r => r.json()).then(data => {
+fetch('bank.json?v=fdb340f574').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) { BYID[p.id] = p; (BYC[p.c] = BYC[p.c] || []).push(p); }
   if (store.run && CBY[store.run.c] && store.run.ends) { R = store.run; if (Date.now() >= R.ends) finishContest('time'); else startTick(); }
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();

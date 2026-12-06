@@ -1298,7 +1298,7 @@ $('#navPractice').addEventListener('click', e => { e.preventDefault(); B = null;
 
 window.CSQ = {probHTML, byId: id => BYID[id], openRefs, mock: () => M, gradeSA, start, mixedTest, bank: () => BANK};
 // ---------- load
-fetch('bank.json?v=e189b1857e').then(r => r.json()).then(data => {
+fetch('bank.json?v=02c1089ce8').then(r => r.json()).then(data => {
   BANK = data; setTimeout(mLevels);
   for (const p of data) { BYID[p.id] = p; BYKEY[`${testKey(p)}-${p.n}`] = p; if (p.g) (GRP[p.g] || (GRP[p.g] = [])).push(p); }
   for (const g in GRP) GRP[g].sort((a, b) => a.n - b.n);
