@@ -24,7 +24,7 @@ var auth = null;
 try { if (K && app) auth = getAuth(app); } catch (e) {}
 var state = { busy: false, last: 0, error: "", pendingPull: false, teams: {}, at: {}, notice: "" };
 // short contest keys, as the coach view uses them
-var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "acct-practice-v1": "ac",
+var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "csp-practice-v1": "csp", "acct-practice-v1": "ac",
   "sv-practice-v1": "sv", "lc-practice-v1": "lc", "ss-practice-v1": "ss", "cie-practice-v1": "ci", "ce-practice-v1": "ce",
   "apns-practice-v1": "pns", "apca-practice-v1": "pca", "apma-practice-v1": "pma", "apsc-practice-v1": "psc",
   "rw-practice-v1": "rw", "ew-practice-v1": "ew", "fw-practice-v1": "fw", "nw-practice-v1": "nw", "hw-practice-v1": "hw",
@@ -109,13 +109,23 @@ var WRITE = { "rw-practice-v1": [50, 30], "aprw-practice-v1": [50, 200], "ew-pra
   "apim-practice-v1": [0, 40, "sp"],    // A+ Impromptu Speaking: speeches (sp) of at least 20 seconds, contest rounds, self-ratings out of 40
   "apst-practice-v1": [0, 9, "sp"],    // A+ Storytelling: tellings (sp) of at least 20 seconds, contest practice, yes answers out of UIL's nine
   "apor-practice-v1": [0, 12, "sp"],   // A+ Oral Reading: readings (sp), contest practice, yes answers to UIL's twelve questions
-  "apmo-practice-v1": [0, 8, "sp"] };  // A+ Modern Oratory: speeches (sp), contest practice, yes answers to UIL's eight questions
+  "apmo-practice-v1": [0, 8, "sp"],   // A+ Modern Oratory: speeches (sp), contest practice, yes answers to UIL's eight questions
+  "csp-practice-v1": [0, 720, "pg"] }; // Computer Science Programming: problems solved (pg), contests taken, contest scores out of 720
 function words(t, jw){
   var s = String(t || "");
   if (jw) return (s.match(/[A-Za-z0-9$][A-Za-z0-9\u2019'\u2019.,%$-]*/g) || []).filter(function(w){ return /[A-Za-z0-9]/.test(w); }).length;
   return (s.match(/[A-Za-z0-9][A-Za-z0-9\u2019'\u2019-]*/g) || []).length;
 }
 function summarizeWriting(k, m){
+  if (WRITE[k][2] === "pg") {   // problems whose output matched the judges' (cp[id].ok), contests (sp, each with mk), contest scores
+    var cp = m.cp && typeof m.cp === "object" ? m.cp : {}, cs = m.sp && typeof m.sp === "object" ? m.sp : {}, pw = 0, px = 0, ps = [];
+    for (var pid in cp) if (cp[pid] && typeof cp[pid] === "object" && cp[pid].ok) pw++;
+    for (var cid in cs) { var c = cs[cid]; if (!c || typeof c !== "object") continue; if (c.mk) px++; if (c.sc && typeof c.sc.pts === "number" && isFinite(c.sc.pts)) ps.push(c.sc.pts); }
+    if (!pw && !px) return null;
+    var po = { w: pw, x: px, at: state.at[k] || 0 };
+    if (ps.length) { po.n = ps.length; po.b = Math.max.apply(null, ps); po.v = Math.round(10 * ps.reduce(function(a, v){ return a + v; }, 0) / ps.length) / 10; po.mx = WRITE[k][1]; }
+    return po;
+  }
   if (WRITE[k][2] === "sp") {
     var sp = m.sp && typeof m.sp === "object" ? m.sp : {}, gw = 0, gx = 0, gs = [];
     for (var sid in sp) { var s = sp[sid]; if (!s || typeof s !== "object") continue;

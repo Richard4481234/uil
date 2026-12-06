@@ -10,7 +10,7 @@
   function plural(n, a, b) { return n.toLocaleString('en-US') + ' ' + (n === 1 ? a : (b || a + 's')); }
 
   var C = [["ns-practice-v1", "Number Sense"], ["ca-practice-v1", "Calculator Applications"], ["ma-practice-v1", "Mathematics"], ["sc-practice-v1", "Science"],
-           ["cs-practice-v1", "Computer Science"], ["acct-practice-v1", "Accounting"], ["sv-practice-v1", "Spelling & Vocabulary"], ["lc-practice-v1", "Literary Criticism"],
+           ["cs-practice-v1", "Computer Science"], ["csp-practice-v1", "Computer Science Programming"], ["acct-practice-v1", "Accounting"], ["sv-practice-v1", "Spelling & Vocabulary"], ["lc-practice-v1", "Literary Criticism"],
            ["ss-practice-v1", "Social Studies"], ["cie-practice-v1", "Current Issues & Events"], ["ce-practice-v1", "Copy Editing"],
            ["rw-practice-v1", "Ready Writing"], ["ew-practice-v1", "Editorial Writing"], ["fw-practice-v1", "Feature Writing"], ["nw-practice-v1", "News Writing"], ["hw-practice-v1", "Headline Writing"],
            ["apns-practice-v1", "Number Sense, grades 4–8"], ["apca-practice-v1", "Calculator Applications, grades 6–8"], ["apma-practice-v1", "Mathematics, grades 6–8"], ["apsc-practice-v1", "Science, grades 6–8"],
@@ -37,6 +37,8 @@
       C.forEach(function (c) {
         if (c[0] === "apim-practice-v1") { var sp = read(c[0]), ns = obj(sp) && obj(sp.sp) ? Object.keys(sp.sp).length : 0; if (ns) s2.push(plural(ns, "speech", "speeches") + " in Impromptu Speaking"); return; }
         if (c[0] === "apst-practice-v1") { var st = read(c[0]), nt = obj(st) && obj(st.sp) ? Object.keys(st.sp).length : 0; if (nt) s2.push(plural(nt, "telling", "tellings") + " in Storytelling"); return; }
+        if (c[0] === "apor-practice-v1" || c[0] === "apmo-practice-v1") { var so = read(c[0]), no = obj(so) && obj(so.sp) ? Object.keys(so.sp).length : 0; if (no) s2.push(c[0] === "apor-practice-v1" ? plural(no, "reading") + " in Oral Reading" : plural(no, "speech", "speeches") + " in Modern Oratory"); return; }
+        if (c[0] === "csp-practice-v1") { var sc = read(c[0]), cp = obj(sc) && obj(sc.cp) ? sc.cp : {}, np = Object.keys(cp).filter(function (k) { return obj(cp[k]) && cp[k].ok; }).length; if (np) s2.push(plural(np, "problem") + " solved in Computer Science Programming"); return; }
         if (WRITE[c[0]]) { var w = pieces(read(c[0])); if (w) { wtot += w; wused.push(c[1] + " " + w.toLocaleString("en-US")); } return; }
         var a = answered(read(c[0]), c[0]); if (a) { total += a; used.push(c[1] + " " + a.toLocaleString("en-US")); } });
       if (total) s.push(plural(total, "question") + " answered in " + plural(used.length, "contest"));

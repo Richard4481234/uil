@@ -132,7 +132,7 @@ footer a{color:inherit}
 </style>
 </head>
 <body data-v="home">
-<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="number-sense/">Number Sense</a><a href="calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="science/">Science</a><a href="computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="accounting/">Accounting</a><a href="spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="social-studies/">Social Studies</a><a href="current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="copy-editing/">Copy Editing</a><a href="ready-writing/">Ready Writing</a><a href="editorial-writing/"><span class="lg">Editorial Writing</span><span class="sh">Editorial</span></a><a href="feature-writing/"><span class="lg">Feature Writing</span><span class="sh">Feature</span></a><a href="news-writing/"><span class="lg">News Writing</span><span class="sh">News</span></a><a href="headline-writing/"><span class="lg">Headline Writing</span><span class="sh">Headline</span></a><a class="grp" href="./#grades-2-8">Grades 2–8</a></div></nav>
+<nav class="contests" aria-label="UIL contests"><div class="wrap"><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="number-sense/">Number Sense</a><a href="calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="science/">Science</a><a href="computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="computer-science-programming/"><span class="lg">Computer Science Programming</span><span class="sh">CS Programming</span></a><a href="accounting/">Accounting</a><a href="spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="social-studies/">Social Studies</a><a href="current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="copy-editing/">Copy Editing</a><a href="ready-writing/">Ready Writing</a><a href="editorial-writing/"><span class="lg">Editorial Writing</span><span class="sh">Editorial</span></a><a href="feature-writing/"><span class="lg">Feature Writing</span><span class="sh">Feature</span></a><a href="news-writing/"><span class="lg">News Writing</span><span class="sh">News</span></a><a href="headline-writing/"><span class="lg">Headline Writing</span><span class="sh">Headline</span></a><a class="grp" href="./#grades-2-8">Grades 2–8</a></div></nav>
 <header class="band head">
   <div class="wrap">
     <div>
@@ -149,7 +149,7 @@ footer a{color:inherit}
 <main class="band">
   <div class="wrap">
     <section id="kvp-hub" hidden></section>
-    <div class="grp" id="high-school"><h2>High school</h2><p>Sixteen contests: every question from the 2021–2026 tests and every journalism and Ready Writing prompt since 2018</p></div>
+    <div class="grp" id="high-school"><h2>High school</h2><p>Sixteen contests: every question from the 2021–2026 tests, every journalism and Ready Writing prompt since 2018, and Computer Science’s programming problems since 2019</p></div>
     <div class="grid" id="cards"></div>
     <div class="grp ap" id="grades-2-8" hidden><h2>Grades 2–8</h2><p>UIL A+ Academics, from UIL’s posted past tests</p></div>
     <div class="grid" id="cards-ap"></div>
@@ -170,7 +170,7 @@ footer a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
-const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48,"por":18,"pmo":5};
+const COUNTS = {"ns":2400,"ca":2100,"ma":1800,"sc":1800,"cs":1200,"csp":384,"ac":2400,"sv":2160,"lc":[1950,100],"ss":[1350,225],"ci":[1200,80],"ce":580,"rw":86,"ew":43,"fw":44,"nw":44,"hw":258,"pns":3840,"pca":1920,"pma":1199,"psc":1380,"pmg":3600,"pss":1920,"pds":2160,"pls":1075,"part":1560,"pmm":460,"psp":2300,"pcp":1728,"prw":162,"ped":24,"pcw":27,"pim":810,"pst":48,"por":18,"pmo":5};
 const C = [
   {k: 'ns', path: 'number-sense/', name: 'Number Sense', store: 'ns-practice-v1', noun: 'problems',
    what: 'Mental math against the clock: no calculator and no scratch work, only the answer on the blank.',
@@ -187,6 +187,9 @@ const C = [
   {k: 'cs', path: 'computer-science/', name: 'Computer Science', store: 'cs-practice-v1', noun: 'questions',
    what: 'Mostly Java to read and trace, plus number bases, Boolean logic and data structures. No calculator; type the short answers on 39 and 40.',
    facts: [['Questions', '40'], ['Time', '45 min'], ['Scoring', '+6 / −2']]},
+  {k: 'csp', path: 'computer-science-programming/', name: 'Computer Science Programming', store: 'csp-practice-v1', noun: 'problems', solves: 1, unit: 'problem', units: 'problems', verb: 'solved', mock: 'Contest conditions', list: 'twelve from each of 32 UIL contests, 2019–2026',
+   what: 'Teams of three write Java programs for twelve problems in two hours, scored on the judges’ data. Run yours on the same data, check its output here, then compare with UIL’s solution.',
+   facts: [['Problems', '12'], ['Time', '2 hours'], ['Scoring', '+60 / −5']]},
   {k: 'ac', path: 'accounting/', name: 'Accounting', store: 'acct-practice-v1', noun: 'questions',
    what: 'Question groups about one business’s journals, work sheet and statements, answered with amounts, letter codes, DR or CR. A four-function calculator is allowed.',
    facts: [['Questions', '80'], ['Time', '60 min'], ['Scoring', '+5, no penalty']]},
@@ -282,7 +285,7 @@ const CA = [
 ].filter(c => c.k in COUNTS);
 function progress(c) {
   let a = 0, r = 0, miss = 0, due = 0, ess = 0;
-  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s && c.speeches) { ess = Object.values(s.sp || {}).filter(x => x && (+x.ms || 0) >= 20000).length; } else if (s && c.essays) { ess = Object.values(s.ed || {}).filter(e => e && (String(e.tx || '').match(/[A-Za-z0-9]+/g) || []).length >= (c.min || 50)).length; } else if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; if (window.UILPlan && UILPlan.reviewOn()) due = UILPlan.queue(s).length; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(c.store) || 'null'); if (s && c.speeches) { ess = Object.values(s.sp || {}).filter(x => x && (+x.ms || 0) >= 20000).length; } else if (s && c.solves) { ess = Object.values(s.cp || {}).filter(x => x && x.ok).length; } else if (s && c.essays) { ess = Object.values(s.ed || {}).filter(e => e && (String(e.tx || '').match(/[A-Za-z0-9]+/g) || []).length >= (c.min || 50)).length; } else if (s) { if (Array.isArray(s.n) && c.four) { a = s.n[0] + s.n[2]; r = s.n[1] + s.n[3]; } else if (Array.isArray(s.n)) [a, r] = s.n; else for (const k in s.t || {}) { a += s.t[k][0]; r += s.t[k][1]; } miss = (s.missed || []).length; if (window.UILPlan && UILPlan.reviewOn()) due = UILPlan.queue(s).length; } } catch (e) {}
   return {a, r, miss, due, ess};
 }
 function render() {
@@ -297,7 +300,7 @@ function render() {
       <dl class="facts">${c.facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <p class="bank">${c.list ? `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun}: ${c.list}` : ''}${c.list ? '' : `${[].concat(COUNTS[c.k])[0].toLocaleString()} ${c.noun} from ${c.tests || 30} tests, ${c.years || '2021–2026'}${Array.isArray(COUNTS[c.k]) ? `, plus ${COUNTS[c.k][1].toLocaleString()} for 2026–27 practice` : ''}`}</p>
       <p class="mine">${mine}</p>
-      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">${c.mock || (c.speeches ? 'Contest practice' : c.essays ? 'Contest conditions' : 'Mock test')}</a><a class="btn lnk" href="${c.path}#test-guide">${c.speeches || c.essays ? 'How the contest works' : 'How the test works'}</a></div>
+      <div class="acts"><a class="btn pri" href="${c.path}">Practice</a><a class="btn" href="${c.path}#mock">${c.mock || (c.speeches ? 'Contest practice' : c.essays ? 'Contest conditions' : 'Mock test')}</a><a class="btn lnk" href="${c.path}#test-guide">${c.speeches || c.essays || c.solves ? 'How the contest works' : 'How the test works'}</a></div>
     </article>`;
   };
   $('#cards').innerHTML = C.map(card).join('');
