@@ -397,6 +397,8 @@ pre.code,.io pre{font:400 14px/1.45 "JetBrains Mono",ui-monospace,Menlo,Consolas
 .board td.nm{font:700 19px Tinos,serif}
 .board td.pts{font:700 18px Tinos,serif;text-align:right;white-space:nowrap}
 .board .btn{min-height:36px;padding:3px 12px;font-size:14px}
+.pfig{margin:4px 0 14px;max-width:100%}.pfig img{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px;padding:4px}
+.stmt sup,.stmt sub{font-size:.72em;line-height:0}
 .tot2{font:700 clamp(30px,4vw,42px)/1 Tinos,serif;margin:6px 0}
 .solbox{margin-top:18px}
 .chk2{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0}
@@ -571,7 +573,7 @@ footer{padding-bottom:92px}
         <li><b>UIL’s solution</b> to every problem is one click away, with a second tap if you haven’t solved it yet.</li>
         <li><b>Contest conditions:</b> a past contest’s twelve problems with a two-hour clock and UIL’s scoring. Solutions stay hidden until the time is up or you end it. The clock keeps running if you close the page.</li>
         <li><b>What UIL’s solution uses</b> sorts problems by what UIL’s own program does: string handling, math, sorting, 2-D arrays, searching a grid or graph, recursion. It’s a guide, not UIL’s label.</li>
-        <li>The statements were read from UIL’s PDFs. Tables and formulas can lose their layout here, so each problem links its page in UIL’s packet.</li>
+        <li>The statements were read from UIL’s PDFs. Drawn tables, diagrams, formulas and pictures are shown as UIL printed them, cut from its pages, and each problem links its page in UIL’s packet.</li>
         <li>Your results stay in this browser, or in your account if you sign in.</li>
       </ul>
     </section>
@@ -685,7 +687,10 @@ $('#hList').addEventListener('click', e => { const o = e.target.closest('[data-o
 
 // ---------- a problem: UIL's statement and sample files, the judge's data, the output check and UIL's solution
 let CUR = null, QUEUE = null;
-const block = b => b.t === 'lab' ? `<h3>${esc(b.s)}</h3>` : b.t === 'pre' ? `<pre class="code">${esc(b.s)}</pre>` : `<p>${esc(b.s)}</p>`;
+const rich = s => esc(s).replace(/\x01/g, '<sup>').replace(/\x02/g, '</sup>').replace(/\x03/g, '<sub>').replace(/\x04/g, '</sub>');   // superscripts and subscripts read from UIL's PDF
+const plain = s => String(s || '').replace(/[\x01-\x04]/g, '');
+const figHTML = b => `<figure class="pfig"><img src="fig/${b.f}.png" alt="${esc(b.s ? 'From UIL’s packet: ' + b.s.slice(0, 400) : 'A figure from UIL’s packet')}" style="width:${Math.round(b.w * 4 / 3)}px" loading="lazy"></figure>`;
+const block = b => b.t === 'lab' ? `<h3>${rich(b.s)}</h3>` : b.t === 'pre' ? `<pre class="code">${esc(b.s)}</pre>` : b.t === 'fig' ? figHTML(b) : `<p>${rich(b.s)}</p>`;
 function dl(name, text) { const u = URL.createObjectURL(new Blob([text], {type: 'text/plain'})); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
 function openProblem(id, label) {
   const p = BYID[id]; if (!p) return;
@@ -706,7 +711,8 @@ function openProblem(id, label) {
   // the judge's data
   const big = p.jd && p.jd.big;
   $('#iJudge').innerHTML = `<h3>The judge’s data</h3>` + (p.inf
-    ? (big ? `<p>The judges test with a bigger <b>${esc(p.jd.f)}</b> (${kb(p.jd.size)}), too large to keep on this page. ${c.zip ? `It’s in <a href="${esc(c.zip)}" target="_blank" rel="noopener">UIL’s data files</a>, in the judge data folder.` : 'UIL’s site doesn’t post this meet’s data files; your coach may have them.'} You can still check your output here.</p>`
+    ? (big && p.jd.gz ? `<p>The judges test with a big <b>${esc(p.inf)}</b>: ${kb(p.jd.size)}. Run your program on it, then check its output below; a slow program may not finish in time.</p><div class="row2"><button type="button" class="btn pri" id="jdGo">Download the judge’s ${esc(p.inf)}</button><span class="muted" id="jdNote">a ${kb(p.jd.gzs)} download</span></div>`
+       : big ? `<p>The judges test with a bigger <b>${esc(p.jd.f)}</b> (${kb(p.jd.size)}), too large to keep on this page. ${c.zip ? `It’s in <a href="${esc(c.zip)}" target="_blank" rel="noopener">UIL’s data files</a>, in the judge data folder.` : 'UIL’s site doesn’t post this meet’s data files; your coach may have them.'} You can still check your output here.</p>`
          : `<p>The judges test with a bigger <b>${esc(p.inf)}</b> than the sample. Run your program on it, then check its output below.</p><div class="row2"><button type="button" class="btn pri" id="jdGo">Download the judge’s ${esc(p.inf)}</button><span class="muted" id="jdNote">${kb(p.jd && p.jd.size)}</span></div>`)
     : `<p>This problem has no input file: the judges check that your program prints exactly the output shown.</p>`)
     + `<p class="muted" style="font-size:13px">${p.inf ? 'Name it ' + esc(p.inf) + ' in the folder your program runs from. ' : ''}Judge data is for practice after a contest; at the contest you get only the sample.</p>`;
@@ -722,7 +728,25 @@ function statusLine(p) {
   if (R && R.c === p.c) { const s = R.sub[p.id] || {}; return s.ok ? `<div class="verdict ok"><b class="big">Solved</b>${CFG.pts - CFG.pen * (s.w || 0)} points in this contest.</div>` : s.w ? `<p class="muted">${s.w} wrong ${s.w === 1 ? 'try' : 'tries'} so far: ${s.w * CFG.pen} points off if you solve it.</p>` : ''; }
   const x = store.cp[p.id]; return x && x.ok ? `<p class="muted">You solved it on ${new Date(x.ok).toLocaleDateString()}.</p>` : x && x.w ? `<p class="muted">${x.w} ${x.w === 1 ? 'check' : 'checks'} that didn’t match yet.</p>` : '';
 }
-$('#iJudge').addEventListener('click', async e => { if (!e.target.closest('#jdGo') || !CUR) return; try { dl(CUR.inf, await getData(`${CUR.id}.dat`)); } catch (x) { $('#jdNote').textContent = 'It didn’t download. Check your connection and try again.'; } });
+// a big judge file is kept compressed (big/<hash>.dat.gz) and unpacked in the browser
+const getBig = f => fetch('big/' + f).then(r => { if (!r.ok) throw 0; return r.blob(); }), BIG_MISSING = '';
+async function bigFile(p) {
+  const gz = await getBig(p.jd.gz);
+  if (!window.DecompressionStream) return {blob: gz, name: p.inf + '.gz'};   // an older browser: the compressed file, to unpack with any zip tool
+  return {blob: await new Response(gz.stream().pipeThrough(new DecompressionStream('gzip'))).blob(), name: p.inf};
+}
+$('#iJudge').addEventListener('click', async e => {
+  const b = e.target.closest('#jdGo'); if (!b || !CUR) return; const p = CUR;
+  if (p.jd && p.jd.gz) {
+    b.disabled = true; $('#jdNote').textContent = 'Downloading…';
+    try { const {blob, name} = await bigFile(p); const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+      $('#jdNote').textContent = name.endsWith('.gz') ? `Saved ${name}: unzip it to get ${p.inf}.` : `Saved ${name}.`; }
+    catch (x) { $('#jdNote').innerHTML = BIG_MISSING || 'It didn’t download. Check your connection and try again.'; }
+    finally { b.disabled = false; }
+    return;
+  }
+  try { dl(p.inf, await getData(`${p.id}.dat`)); } catch (x) { $('#jdNote').textContent = 'It didn’t download. Check your connection and try again.'; }
+});
 $('#iNav').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) openProblem(b.dataset.q); });
 $('#iStmt').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'), d = e.target.closest('[data-dl]'); if (!CUR) return;
@@ -943,7 +967,7 @@ $('#reset').addEventListener('click', e => { const b = e.currentTarget; if (b.da
 window.PGQ = {byId: id => BYID[id], store: () => store, round: () => R, norm, compare, sha256, sha256js, finish: () => finishContest('ended'), CFG};
 
 // ---------- load
-fetch('bank.json?v=44f90226b6').then(r => r.json()).then(data => {
+fetch('bank.json?v=ec2de6454e').then(r => r.json()).then(data => {
   BANK = data; for (const p of BANK) { BYID[p.id] = p; (BYC[p.c] = BYC[p.c] || []).push(p); }
   if (store.run && CBY[store.run.c] && store.run.ends) { R = store.run; if (Date.now() >= R.ends) finishContest('time'); else startTick(); }
   $('#loading').remove(); if (location.hash === '#mock') openMock(); else if (!(location.hash === '#review' && planReviewNow()) && !(location.hash.startsWith('#q=') && planSearchNow())) route();
@@ -985,12 +1009,12 @@ window.UIL_PRINT = {
   score: ['Right', 'Wrong', 'Score'],
   printTitle: 'Print this contest',
   css: '#kvPrint .pgst h3{font-size:1.25em;margin:0 0 .04in}#kvPrint .pgst h4{margin:.1in 0 .02in;font-size:.95em}#kvPrint .pgst p{margin:.04in 0;line-height:1.35}' +
-    '#kvPrint .pgst pre{font:9pt/1.3 "JetBrains Mono",Consolas,monospace;border:1px solid #999;border-radius:3px;padding:.04in .07in;white-space:pre-wrap;overflow-wrap:anywhere;margin:.03in 0 .07in}#kvPrint .kvp-q+.kvp-q{break-before:page}',
+    '#kvPrint .pgst pre{font:9pt/1.3 "JetBrains Mono",Consolas,monospace;border:1px solid #999;border-radius:3px;padding:.04in .07in;white-space:pre-wrap;overflow-wrap:anywhere;margin:.03in 0 .07in}#kvPrint .kvp-q+.kvp-q{break-before:page}#kvPrint .pgf img{max-width:100%;height:auto}#kvPrint .pgst sup,#kvPrint .pgst sub{font-size:.72em;line-height:0}',
   pick() {
     const c = picked(); if (!c) return null;
     const P = BANK.filter(p => p.c === c.c);
     const items = P.map(p => ({num: String(p.n), html: `<div class="pgst"><h3>${p.n}. ${esc(p.nm)}</h3><p><b>Program:</b> ${esc(p.prog)}.java &nbsp; <b>Input file:</b> ${p.inf ? esc(p.inf) : 'none'}</p>` +
-      p.st.map(b => b.t === 'lab' ? `<h4>${esc(b.s)}</h4>` : b.t === 'pre' ? `<pre>${esc(b.s)}</pre>` : `<p>${esc(b.s)}</p>`).join('') +
+      p.st.map(b => b.t === 'lab' ? `<h4>${rich(b.s)}</h4>` : b.t === 'pre' ? `<pre>${esc(b.s)}</pre>` : b.t === 'fig' ? `<p class="pgf"><img src="fig/${b.f}.png" alt="" style="width:${Math.min(6.8, b.w / 72).toFixed(2)}in"></p>` : `<p>${rich(b.s)}</p>`).join('') +
       (p.inf ? `<h4>Sample input</h4><pre>${esc(p.si)}</pre>` : '') + `<h4>${p.inf ? 'Sample output' : 'Output'}</h4><pre>${esc(p.so)}</pre></div>`}));
     return {label: cname(c), mixed: false, noSheet: true, noKey: true, testName: 'The problems', count: `${P.length} problems`, who: ['Team', 'School'],
       foot: 'UIL’s problems. Its sample and judge data files are on the practice page.', sections: [{items}]};
