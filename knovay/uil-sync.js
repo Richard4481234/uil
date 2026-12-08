@@ -21,7 +21,7 @@ var K = window.KVSync;
 var ALL = K ? K.ALL : [], OWN = K ? K.OWN : null, HUB = !OWN;
 var uid = null, user = null, authKnown = false;
 var auth = null;
-try { if (K && app) auth = getAuth(app); } catch (e) {}
+try { if (K && app && !K.APLUS) auth = getAuth(app); } catch (e) {}   // no sign-in on the grades 2–8 (A+) pages
 var state = { busy: false, last: 0, error: "", pendingPull: false, teams: {}, at: {}, notice: "" };
 // short contest keys, as the coach view uses them
 var SHORT = { "ns-practice-v1": "ns", "ca-practice-v1": "ca", "ma-practice-v1": "ma", "sc-practice-v1": "sc", "cs-practice-v1": "cs", "csp-practice-v1": "csp", "acct-practice-v1": "ac",

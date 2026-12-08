@@ -24,8 +24,14 @@
   // the entries a browser linked before 2026-12-05 already added to its account when it first signed in
   var FIRST = ["ns-practice-v1", "ca-practice-v1", "ma-practice-v1", "sc-practice-v1", "cs-practice-v1", "acct-practice-v1", "sv-practice-v1", "lc-practice-v1",
     "ss-practice-v1", "cie-practice-v1", "ce-practice-v1", "apns-practice-v1", "apca-practice-v1", "apma-practice-v1", "apsc-practice-v1"];
+  /* Grades 2–8 (A+) pages have no accounts (children's privacy, December 2026): their progress never joins an
+     account, whatever page the browser signs in on, and signing out leaves it in this browser. */
+  var APSTORES = Object.keys(KEYS).filter(function(k){ return /^aplus-/.test(k); }).map(function(k){ return KEYS[k]; });
+  Object.keys(KEYS).forEach(function(k){ if (/^aplus-/.test(k)) delete KEYS[k]; });
+  FIRST = FIRST.filter(function(k){ return APSTORES.indexOf(k) < 0; });
   var ALL = Object.keys(KEYS).map(function(k){ return KEYS[k]; });
   var seg = location.pathname.split("/").filter(Boolean)[0] || "";
+  var APLUS = /^aplus-/.test(seg);
   var LS; try { LS = window.localStorage; } catch (e) { return; }
   var P = Storage.prototype, rawGet = P.getItem, rawSet = P.setItem, rawRemove = P.removeItem;
   function lget(k){ try { return rawGet.call(LS, k); } catch (e) { return null; } }
@@ -122,6 +128,12 @@
     if (!d || fresh) { d = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); lset("kv-sync-dev", d); }
     return d; }
 
+  // changes to A+ entries noted before December 2026 are dropped, never sent
+  (function dropAplusJournals(){ var gone = [];
+    try { for (var i = 0; i < LS.length; i++) { var key = LS.key(i);
+      if (key && key.indexOf("kv-sync-j:") === 0 && APSTORES.some(function(s){ return key.slice(-s.length - 1) === ":" + s; })) gone.push(key); } } catch (e) {}
+    gone.forEach(ldel); })();
+
   var tabPrev = {};                                   // what this tab last saved (or loaded) per entry
   ALL.forEach(function(k){ tabPrev[k] = parse(lget(k)); });
   var listeners = [];
@@ -155,7 +167,7 @@
   })();
 
   window.KVSync = {
-    KEYS: KEYS, ALL: ALL, OWN: KEYS[seg] || null,
+    KEYS: KEYS, ALL: ALL, OWN: KEYS[seg] || null, APLUS: APLUS,
     lget: lget, lset: lset, ldel: ldel, parse: parse, same: same, diff: diff, apply: apply, strip: strip,
     uid: uid, journal: journal, record: record, dev: dev, tabPrev: tabPrev,
     onChange: function(f){ listeners.push(f); },

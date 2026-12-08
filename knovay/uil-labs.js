@@ -172,13 +172,15 @@
     ov.innerHTML = '<div id="kv-report-card"><h3 id="kv-h">Report an issue</h3><p class="kv-sub">Spotted a wrong answer key, a garbled problem or a bug? Tell us. It goes straight to the Knovay team. <a href="https://knovay.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>'
       + (w ? '<p class="kv-where">About: ' + w.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }) + '</p>' : '')
       + '<div class="kv-row"><label for="kv-msg">Your comment</label><textarea id="kv-msg" placeholder="Describe the issue…"></textarea></div>'
-      + '<div class="kv-row"><label for="kv-email">Your email (optional)</label><input id="kv-email" type="email" placeholder="so we can reply"></div>'
+      + (/^\/aplus-/.test(location.pathname)   // grades 2–8 (A+) pages: no email box
+        ? '<p class="kv-sub">Please don\u2019t write your name or anything else about yourself.</p>'
+        : '<div class="kv-row"><label for="kv-email">Your email (optional)</label><input id="kv-email" type="email" placeholder="so we can reply"></div>')
       + '<div id="kv-report-actions"><span class="kv-status" aria-live="polite"></span><button class="kv-btn kv-cancel" type="button">Cancel</button><button class="kv-btn kv-send" type="button" disabled>Send report</button></div></div>';
     document.body.appendChild(ov); ov.classList.add("on");
     var msg = ov.querySelector("#kv-msg"), email = ov.querySelector("#kv-email"), send = ov.querySelector(".kv-send");
     msg.addEventListener("input", function(){ send.disabled = msg.value.trim().length === 0; });
     ov.querySelector(".kv-cancel").addEventListener("click", closeModal);
-    send.addEventListener("click", function(){ submit(msg.value, email.value, w); });
+    send.addEventListener("click", function(){ submit(msg.value, email ? email.value : "", w); });
     ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
     ov.addEventListener("keydown", function(e){ e.stopPropagation(); if (e.key === "Escape") closeModal(); });
     setTimeout(function(){ try { msg.focus(); } catch (e) {} }, 30);

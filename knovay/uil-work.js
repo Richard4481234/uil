@@ -16,6 +16,7 @@ import { doc, collection, getDocs, getDoc, setDoc, deleteDoc } from "https://www
 // true since 2026-12-05 (the rules for work/ are published). False hides the invitations for signed-out students and students without a team
 // (a student on a team sees the bar only if the database lets them read their sent pieces, whatever this says)
 var INVITE = true;
+var APLUS = /^\/aplus-/.test(location.pathname);   // grades 2–8 (A+) pages: no accounts, nothing goes to a coach
 var PG = window.UIL_PAGE || null;
 var A = null;                                  // window.KVAccount (uil-sync.js)
 var S = { list: [], coach: {}, loaded: "", loading: null, off: false, at: 0, err: "" };   // list: [{code, wid, d}] for this contest
@@ -224,7 +225,7 @@ document.addEventListener("click", async function(e){
 });
 
 /* ---------- the page tells us what's on screen */
-window.UILWork = {
+if (!APLUS) window.UILWork = {
   view: function(what, a, b){
     if (what === "score" || what === "practice") { mounts = {}; mounts[what] = { id: a }; ui[what] = ui[what] && ui[what].id === a ? ui[what] : { id: a }; }
     else if (what === "results") { mounts = { results: { ids: a, label: b } }; ui.results = {}; }
@@ -239,4 +240,4 @@ function start(){
   window.addEventListener("kv-teams", function(){ load(true); });
   try { var n = PG && PG.now ? PG.now() : null; if (n && n.id && (n.v === "score" || n.v === "practice")) window.UILWork.view(n.v, n.id); } catch (e) {}
 }
-start();
+if (!APLUS) start();
