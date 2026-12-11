@@ -72,6 +72,8 @@
     + "#kv-report-actions .kv-status{flex:1;text-align:left;font-size:12.5px;color:#c0392b;line-height:1.35}"
     + ".kv-ok{width:46px;height:46px;border-radius:50%;background:#e7f7ee;color:#1e7a3c;display:grid;place-items:center;font-size:24px;font-weight:800;margin:2px 0 12px}"
     /* nothing floats over a timed mock test */
+    /* the contest bar is a flex row before the gear and search icons go in (uil-sync.js sets the same rule, but later) */
+    + "nav.contests{display:flex;align-items:stretch}nav.contests .wrap{flex:1;min-width:0}"
     + "body[data-v=exam] #uxsw,body[data-v=exam] #kv-report-btn{display:none!important}"
     /* the gear in the graphite contest strip: Knovay settings */
     + "nav.contests #kv-find{flex:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;width:36px;height:36px;min-height:0;margin-left:12px;padding:0;border:0;border-radius:50%;color:#a5a8ae}"

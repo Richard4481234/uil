@@ -143,7 +143,7 @@ footer a{color:inherit}
 @media(max-width:600px){.head .wrap{grid-template-columns:minmax(0,1fr)}.score td{min-width:56px;font-size:22px}.contest{padding:12px 14px}.tabs{gap:6px}.tab{flex:1;padding:8px 12px}.contest .btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.off-box>summary::before{transition:none}}
 .contests .wrap[hidden]{display:none}
-</style>
+/*kv-cls (Knovay 2.0 M1.6): the contest bar is a flex row from the first paint, so the icons and account button added later by script do not push the page down; main keeps a screen's height so the footer does not jump when the practice view is drawn*/nav.contests{display:flex;align-items:stretch}nav.contests .wrap{flex:1;min-width:0}main.band{min-height:calc(100vh - 44px)}</style>
 </head>
 <body data-v="home">
 <nav class="contests" aria-label="UIL contests"><div class="wrap" data-level="hs"><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="number-sense/">Number Sense</a><a href="calculator-applications/"><span class="lg">Calculator Applications</span><span class="sh">Calculator</span></a><a href="mathematics/"><span class="lg">Mathematics</span><span class="sh">Math</span></a><a href="science/">Science</a><a href="computer-science/"><span class="lg">Computer Science</span><span class="sh">CS</span></a><a href="computer-science-programming/"><span class="lg">Computer Science Programming</span><span class="sh">CS Programming</span></a><a href="accounting/">Accounting</a><a href="spelling-vocabulary/"><span class="lg">Spelling &amp; Vocabulary</span><span class="sh">Spelling</span></a><a href="literary-criticism/"><span class="lg">Literary Criticism</span><span class="sh">Lit Crit</span></a><a href="social-studies/">Social Studies</a><a href="current-issues-events/"><span class="lg">Current Issues &amp; Events</span><span class="sh">Current Issues</span></a><a href="copy-editing/">Copy Editing</a><a href="ready-writing/">Ready Writing</a><a href="editorial-writing/"><span class="lg">Editorial Writing</span><span class="sh">Editorial</span></a><a href="feature-writing/"><span class="lg">Feature Writing</span><span class="sh">Feature</span></a><a href="news-writing/"><span class="lg">News Writing</span><span class="sh">News</span></a><a href="headline-writing/"><span class="lg">Headline Writing</span><span class="sh">Headline</span></a><a class="grp" href="./#grades-2-8">Grades 2–8</a></div><div class="wrap" data-level="ap" hidden><a href="./" class="all" aria-current="page">All<span class="lg">&nbsp;contests</span></a><a href="aplus-number-sense/"><span class="lg">Number Sense (grades 4–8)</span><span class="sh">Number Sense</span></a><a href="aplus-calculator-applications/"><span class="lg">Calculator Applications (grades 6–8)</span><span class="sh">Calculator</span></a><a href="aplus-mathematics/"><span class="lg">Mathematics (grades 6–8)</span><span class="sh">Math</span></a><a href="aplus-science/"><span class="lg">Science (grades 6–8)</span><span class="sh">Science</span></a><a href="aplus-maps-graphs-charts/"><span class="lg">Maps, Graphs &amp; Charts (grades 5–8)</span><span class="sh">Maps & Charts</span></a><a href="aplus-social-studies/"><span class="lg">Social Studies (grades 5–8)</span><span class="sh">Social Studies</span></a><a href="aplus-dictionary-skills/"><span class="lg">Dictionary Skills (grades 5–8)</span><span class="sh">Dictionary</span></a><a href="aplus-listening/"><span class="lg">Listening (grades 5–8)</span><span class="sh">Listening</span></a><a href="aplus-art/"><span class="lg">Art (grades 4–8)</span><span class="sh">Art</span></a><a href="aplus-music-memory/"><span class="lg">Music Memory (grades 2–8)</span><span class="sh">Music Memory</span></a><a href="aplus-spelling/"><span class="lg">Spelling (grades 3–8)</span><span class="sh">Spelling</span></a><a href="aplus-chess-puzzle/"><span class="lg">Chess Puzzle (grades 2–8)</span><span class="sh">Chess</span></a><a href="aplus-ready-writing/"><span class="lg">Ready Writing (grades 3–8)</span><span class="sh">Ready Writing</span></a><a href="aplus-editorial-writing/"><span class="lg">Editorial Writing (grades 6–8)</span><span class="sh">Editorial</span></a><a href="aplus-creative-writing/"><span class="lg">Creative Writing (grade 2)</span><span class="sh">Creative Writing</span></a><a href="aplus-impromptu-speaking/"><span class="lg">Impromptu Speaking (grades 6–8)</span><span class="sh">Impromptu</span></a><a href="aplus-storytelling/"><span class="lg">Storytelling (grades 2–3)</span><span class="sh">Storytelling</span></a><a href="aplus-oral-reading/"><span class="lg">Oral Reading (grades 4–9)</span><span class="sh">Oral Reading</span></a><a href="aplus-modern-oratory/"><span class="lg">Modern Oratory (grades 6–8)</span><span class="sh">Oratory</span></a><a class="grp" href="./#high-school">High school</a></div></nav>
@@ -170,13 +170,230 @@ footer a{color:inherit}
     </div>
     <section class="panel" id="high-school" role="tabpanel" aria-labelledby="tab-hs">
       <p class="lead">Every question from UIL’s 2018–2026 tests (2021–2026 for Current Issues and Events), every journalism and Ready Writing prompt since 2018, and the programming problems since 2019.</p>
-      <div class="grid" id="cards"></div>
+      <div class="grid" id="cards"><!--kv-cls: a first-paint copy of the cards that the script below draws for a new visitor; the script redraws them with your progress--><article class="contest" aria-labelledby="h-ns">
+      <div><h2 id="h-ns"><a href="number-sense/" title="Mental math against the clock: no calculator and no scratch work, only the answer on the blank." aria-describedby="d-ns">Number Sense</a></h2><p class="sr" id="d-ns">Mental math against the clock: no calculator and no scratch work, only the answer on the blank.</p></div>
+      <dl class="facts"><div><dt>Problems</dt><dd>80</dd></div><div><dt>Time</dt><dd>10 min</dd></div><div><dt>Scoring</dt><dd>+5 / −4</dd></div></dl>
+      <p class="bank">3,440 problems from 43 tests, <span class="nw">2018–2026</span>. <a href="number-sense/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="number-sense/">Practice</a><a class="btn" href="number-sense/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-ca">
+      <div><h2 id="h-ca"><a href="calculator-applications/" title="Your own calculator, with answers written to three significant digits, exact integers or dollars and cents." aria-describedby="d-ca">Calculator Applications</a></h2><p class="sr" id="d-ca">Your own calculator, with answers written to three significant digits, exact integers or dollars and cents.</p></div>
+      <dl class="facts"><div><dt>Problems</dt><dd>70</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Scoring</dt><dd>+5 / −2</dd></div></dl>
+      <p class="bank">3,010 problems from 43 tests, <span class="nw">2018–2026</span>. <a href="calculator-applications/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="calculator-applications/">Practice</a><a class="btn" href="calculator-applications/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-ma">
+      <div><h2 id="h-ma"><a href="mathematics/" title="Multiple choice from Algebra I through AP Calculus and Statistics, with a calculator allowed." aria-describedby="d-ma">Mathematics</a></h2><p class="sr" id="d-ma">Multiple choice from Algebra I through AP Calculus and Statistics, with a calculator allowed.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>60</dd></div><div><dt>Time</dt><dd>40 min</dd></div><div><dt>Scoring</dt><dd>+6 / −2</dd></div></dl>
+      <p class="bank">2,579 questions from 43 tests, <span class="nw">2018–2026</span>. <a href="mathematics/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="mathematics/">Practice</a><a class="btn" href="mathematics/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-sc">
+      <div><h2 id="h-sc"><a href="science/" title="Twenty questions each of biology, chemistry and physics, with a periodic table at the back and a scientific calculator." aria-describedby="d-sc">Science</a></h2><p class="sr" id="d-sc">Twenty questions each of biology, chemistry and physics, with a periodic table at the back and a scientific calculator.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>60</dd></div><div><dt>Time</dt><dd>2 hours</dd></div><div><dt>Scoring</dt><dd>+6 / −2</dd></div></dl>
+      <p class="bank">2,580 questions from 43 tests, <span class="nw">2018–2026</span>. <a href="science/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="science/">Practice</a><a class="btn" href="science/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-cs">
+      <div><h2 id="h-cs"><a href="computer-science/" title="Mostly Java to read and trace, plus number bases, Boolean logic and data structures. No calculator; type the short answers on 39 and 40." aria-describedby="d-cs">Computer Science</a></h2><p class="sr" id="d-cs">Mostly Java to read and trace, plus number bases, Boolean logic and data structures. No calculator; type the short answers on 39 and 40.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>40</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Scoring</dt><dd>+6 / −2</dd></div></dl>
+      <p class="bank">1,720 questions from 43 tests, <span class="nw">2018–2026</span>. <a href="computer-science/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="computer-science/">Practice</a><a class="btn" href="computer-science/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-csp">
+      <div><h2 id="h-csp"><a href="computer-science-programming/" title="Teams of three write Java programs for twelve problems in two hours, scored on the judges’ data. Run yours on the same data, check its output here, then compare with UIL’s solution." aria-describedby="d-csp">Computer Science Programming</a></h2><p class="sr" id="d-csp">Teams of three write Java programs for twelve problems in two hours, scored on the judges’ data. Run yours on the same data, check its output here, then compare with UIL’s solution.</p></div>
+      <dl class="facts"><div><dt>Problems</dt><dd>12</dd></div><div><dt>Time</dt><dd>2 hours</dd></div><div><dt>Scoring</dt><dd>+60 / −5</dd></div></dl>
+      <p class="bank">384 problems: twelve from each of 32 UIL contests, <span class="nw">2019–2026</span>. <a href="computer-science-programming/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="computer-science-programming/">Practice</a><a class="btn" href="computer-science-programming/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-ac">
+      <div><h2 id="h-ac"><a href="accounting/" title="Question groups about one business’s journals, work sheet and statements, answered with amounts, letter codes, DR or CR. A four-function calculator is allowed." aria-describedby="d-ac">Accounting</a></h2><p class="sr" id="d-ac">Question groups about one business’s journals, work sheet and statements, answered with amounts, letter codes, DR or CR. A four-function calculator is allowed.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>80</dd></div><div><dt>Time</dt><dd>60 min</dd></div><div><dt>Scoring</dt><dd>+5, no penalty</dd></div></dl>
+      <p class="bank">3,440 questions from 43 tests, <span class="nw">2018–2026</span>. <a href="accounting/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="accounting/">Practice</a><a class="btn" href="accounting/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-sv">
+      <div><h2 id="h-sv"><a href="spelling-vocabulary/" title="Proofreading and vocabulary in 15 minutes, then 90 words read aloud with definitions to spell. Capitals and accent marks count." aria-describedby="d-sv">Spelling &amp; Vocabulary</a></h2><p class="sr" id="d-sv">Proofreading and vocabulary in 15 minutes, then 90 words read aloud with definitions to spell. Capitals and accent marks count.</p></div>
+      <dl class="facts"><div><dt>Part I</dt><dd>30 in 15 min</dd></div><div><dt>Words</dt><dd>70 + 20</dd></div><div><dt>Scoring</dt><dd>1 point each</dd></div></dl>
+      <p class="bank">3,240 questions from 27 tests, <span class="nw">2018–2026</span>. <a href="spelling-vocabulary/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="spelling-vocabulary/">Practice</a><a class="btn" href="spelling-vocabulary/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-lc">
+      <div><h2 id="h-lc"><a href="literary-criticism/" title="Literary terms and history, the year’s reading list, and printed poems to analyze, then a tie-breaking essay." aria-describedby="d-lc">Literary Criticism</a></h2><p class="sr" id="d-lc">Literary terms and history, the year’s reading list, and printed poems to analyze, then a tie-breaking essay.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>65</dd></div><div><dt>Time</dt><dd>90 min</dd></div><div><dt>Points</dt><dd>1 or 2 each</dd></div></dl>
+      <p class="bank">2,795 questions from 43 tests, <span class="nw">2018–2026</span>, plus 100 for <span class="nw">2026–27</span> practice. <a href="literary-criticism/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="literary-criticism/">Practice</a><a class="btn" href="literary-criticism/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-ss">
+      <div><h2 id="h-ss"><a href="social-studies/" title="A season’s theme: general knowledge, the primary reading and the supplemental readings, then an essay scored by judges." aria-describedby="d-ss">Social Studies</a></h2><p class="sr" id="d-ss">A season’s theme: general knowledge, the primary reading and the supplemental readings, then an essay scored by judges.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>45 + essay</dd></div><div><dt>Time</dt><dd>90 min</dd></div><div><dt>Points</dt><dd>80 + 20</dd></div></dl>
+      <p class="bank">1,980 questions from 44 tests, <span class="nw">2018–2026</span>, plus 225 for <span class="nw">2026–27</span> practice. <a href="social-studies/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="social-studies/">Practice</a><a class="btn" href="social-studies/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-ci">
+      <div><h2 id="h-ci"><a href="current-issues-events/" title="News from the school year in Texas, the U.S. and the world, in UIL’s seven categories, then an essay scored by judges." aria-describedby="d-ci">Current Issues &amp; Events</a></h2><p class="sr" id="d-ci">News from the school year in Texas, the U.S. and the world, in UIL’s seven categories, then an essay scored by judges.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>40 + essay</dd></div><div><dt>Time</dt><dd>60 min</dd></div><div><dt>Points</dt><dd>80 + 20</dd></div></dl>
+      <p class="bank">1,200 questions from 30 tests, <span class="nw">2021–2026</span>, plus 80 for <span class="nw">2026–27</span> practice. <a href="current-issues-events/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="current-issues-events/">Practice</a><a class="btn" href="current-issues-events/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-ce">
+      <div><h2 id="h-ce"><a href="copy-editing/" title="AP style, grammar and spelling: circle the right form in 15 sentences, correct four errors in each of five more, then edit a news brief that breaks ties." aria-describedby="d-ce">Copy Editing</a></h2><p class="sr" id="d-ce">AP style, grammar and spelling: circle the right form in 15 sentences, correct four errors in each of five more, then edit a news brief that breaks ties.</p></div>
+      <dl class="facts"><div><dt>Sentences</dt><dd>15 + 5</dd></div><div><dt>Time</dt><dd>15 min</dd></div><div><dt>Points</dt><dd>15 + 20</dd></div></dl>
+      <p class="bank">800 sentences from 40 tests, <span class="nw">2018–2026</span>. <a href="copy-editing/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="copy-editing/">Practice</a><a class="btn" href="copy-editing/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-rw">
+      <div><h2 id="h-rw"><a href="ready-writing/" title="Choose one of two passages and write an expository essay on it in two hours. Write on ruled paper that saves as you type, then rate it with UIL’s scoring guide." aria-describedby="d-rw">Ready Writing</a></h2><p class="sr" id="d-rw">Choose one of two passages and write an expository essay on it in two hours. Write on ruled paper that saves as you type, then rate it with UIL’s scoring guide.</p></div>
+      <dl class="facts"><div><dt>Prompts</dt><dd>2</dd></div><div><dt>Time</dt><dd>2 hours</dd></div><div><dt>Interest</dt><dd>60%</dd></div></dl>
+      <p class="bank">86 prompts: every topic from 2018 through 2026. <a href="ready-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="ready-writing/">Practice</a><a class="btn" href="ready-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-ew">
+      <div><h2 id="h-ew"><a href="editorial-writing/" title="A fact sheet about a decision facing the school: take a side and argue it for the student paper, then compare with UIL’s two sample editorials." aria-describedby="d-ew">Editorial Writing</a></h2><p class="sr" id="d-ew">A fact sheet about a decision facing the school: take a side and argue it for the student paper, then compare with UIL’s two sample editorials.</p></div>
+      <dl class="facts"><div><dt>Fact sheet</dt><dd>1</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Length</dt><dd>≤ 450 words</dd></div></dl>
+      <p class="bank">43 fact sheets: every contest from 2018 through 2026. <a href="editorial-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="editorial-writing/">Practice</a><a class="btn" href="editorial-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-fw">
+      <div><h2 id="h-fw"><a href="feature-writing/" title="A fact sheet about a person or event at school: find the focus, hook the reader and tell it through quotes, then compare with UIL’s sample story." aria-describedby="d-fw">Feature Writing</a></h2><p class="sr" id="d-fw">A fact sheet about a person or event at school: find the focus, hook the reader and tell it through quotes, then compare with UIL’s sample story.</p></div>
+      <dl class="facts"><div><dt>Fact sheet</dt><dd>1</dd></div><div><dt>Time</dt><dd>60 min</dd></div><div><dt>Places</dt><dd>Top 6</dd></div></dl>
+      <p class="bank">44 fact sheets: every contest from 2018 through 2026. <a href="feature-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="feature-writing/">Practice</a><a class="btn" href="feature-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-nw">
+      <div><h2 id="h-nw"><a href="news-writing/" title="A fact sheet about news at school: the most timely lead, facts in order of importance, transitions and quotes, then compare with UIL’s sample story." aria-describedby="d-nw">News Writing</a></h2><p class="sr" id="d-nw">A fact sheet about news at school: the most timely lead, facts in order of importance, transitions and quotes, then compare with UIL’s sample story.</p></div>
+      <dl class="facts"><div><dt>Fact sheet</dt><dd>1</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Places</dt><dd>Top 6</dd></div></dl>
+      <p class="bank">44 fact sheets: every contest from 2018 through 2026. <a href="news-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="news-writing/">Practice</a><a class="btn" href="news-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-hw">
+      <div><h2 id="h-hw"><a href="headline-writing/" title="Six short stories, six headlines, every character counted. Each line has to land inside its range; type it and watch the count." aria-describedby="d-hw">Headline Writing</a></h2><p class="sr" id="d-hw">Six short stories, six headlines, every character counted. Each line has to land inside its range; type it and watch the count.</p></div>
+      <dl class="facts"><div><dt>Stories</dt><dd>6</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Each character</dt><dd>1</dd></div></dl>
+      <p class="bank">258 stories: every contest from 2018 through 2026. <a href="headline-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="headline-writing/">Practice</a><a class="btn" href="headline-writing/#mock">Contest conditions</a></div>
+    </article></div>
     </section>
     <section class="panel" id="grades-2-8" role="tabpanel" aria-labelledby="tab-ap" hidden>
       <p class="lead">UIL A+ Academics for elementary and middle school, from UIL’s posted past tests.</p>
-      <div class="grid" id="cards-ap"></div>
+      <div class="grid" id="cards-ap"><!--kv-cls: a first-paint copy of the cards that the script below draws for a new visitor; the script redraws them with your progress--><article class="contest" aria-labelledby="h-pns">
+      <div><h2 id="h-pns"><a href="aplus-number-sense/" title="Mental math with two tests, one for grades 4–6 and one for grades 7–8, and the fast way to work every problem." aria-describedby="d-pns">Number Sense</a></h2><p class="gr">Grades 4–6 and 7–8</p><p class="sr" id="d-pns">Mental math with two tests, one for grades 4–6 and one for grades 7–8, and the fast way to work every problem.</p></div>
+      <dl class="facts"><div><dt>Problems</dt><dd>80</dd></div><div><dt>Time</dt><dd>10 min</dd></div><div><dt>Scoring</dt><dd>+5 / −4</dd></div></dl>
+      <p class="bank">3,840 problems from 48 tests, <span class="nw">2019–2026</span>. <a href="aplus-number-sense/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-number-sense/">Practice</a><a class="btn" href="aplus-number-sense/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pca">
+      <div><h2 id="h-pca"><a href="aplus-calculator-applications/" title="Your own calculator, with answers to three significant digits, exact integers or dollars and cents, and a worked solution for every problem." aria-describedby="d-pca">Calculator Applications</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-pca">Your own calculator, with answers to three significant digits, exact integers or dollars and cents, and a worked solution for every problem.</p></div>
+      <dl class="facts"><div><dt>Problems</dt><dd>80</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Scoring</dt><dd>+5 / −4</dd></div></dl>
+      <p class="bank">1,920 problems from 24 tests, <span class="nw">2019–2026</span>. <a href="aplus-calculator-applications/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-calculator-applications/">Practice</a><a class="btn" href="aplus-calculator-applications/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pma">
+      <div><h2 id="h-pma"><a href="aplus-mathematics/" title="Multiple choice from arithmetic to beginning algebra and geometry, with a worked solution for every question. No calculator." aria-describedby="d-pma">Mathematics</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-pma">Multiple choice from arithmetic to beginning algebra and geometry, with a worked solution for every question. No calculator.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>50</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Scoring</dt><dd>+5 / −2</dd></div></dl>
+      <p class="bank">1,199 questions from 24 tests, <span class="nw">2019–2026</span>. <a href="aplus-mathematics/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-mathematics/">Practice</a><a class="btn" href="aplus-mathematics/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-psc">
+      <div><h2 id="h-psc"><a href="aplus-science/" title="Multiple choice on the grade 6, 7 and 8 science standards, plus a few high-school questions, with a short explanation of every answer. No calculator." aria-describedby="d-psc">Science</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-psc">Multiple choice on the grade 6, 7 and 8 science standards, plus a few high-school questions, with a short explanation of every answer. No calculator.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>50</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Scoring</dt><dd>+5 / −2</dd></div></dl>
+      <p class="bank">1,380 questions from 33 tests, <span class="nw">2019–2026</span>. <a href="aplus-science/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-science/">Practice</a><a class="btn" href="aplus-science/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pmg">
+      <div><h2 id="h-pmg"><a href="aplus-maps-graphs-charts/" title="World maps from an atlas, plus a local map, graphs and charts printed in the test, with a short explanation of every answer. Multiple choice and true or false." aria-describedby="d-pmg">Maps, Graphs &amp; Charts</a></h2><p class="gr">Grades 5–6 and 7–8</p><p class="sr" id="d-pmg">World maps from an atlas, plus a local map, graphs and charts printed in the test, with a short explanation of every answer. Multiple choice and true or false.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>75</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Scoring</dt><dd>+3 / −2</dd></div></dl>
+      <p class="bank">3,600 questions from 48 tests, <span class="nw">2019–2026</span>. <a href="aplus-maps-graphs-charts/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-maps-graphs-charts/">Practice</a><a class="btn" href="aplus-maps-graphs-charts/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pss">
+      <div><h2 id="h-pss"><a href="aplus-social-studies/" title="Texas, U.S. and world history, government, geography and economics from a yearly outline, with a short explanation of every answer. This year: the Civil War and Reconstruction." aria-describedby="d-pss">Social Studies</a></h2><p class="gr">Grades 5–6 and 7–8</p><p class="sr" id="d-pss">Texas, U.S. and world history, government, geography and economics from a yearly outline, with a short explanation of every answer. This year: the Civil War and Reconstruction.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>40</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Scoring</dt><dd>+3 / −2</dd></div></dl>
+      <p class="bank">1,920 questions from 48 tests, <span class="nw">2019–2026</span>. <a href="aplus-social-studies/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-social-studies/">Practice</a><a class="btn" href="aplus-social-studies/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pds">
+      <div><h2 id="h-pds"><a href="aplus-dictionary-skills/" title="Words and the facts a dictionary gives: meanings, origins, abbreviations, places, people, science, plants and animals, then eight words to match, with the entry to look up for every answer. Bring a dictionary." aria-describedby="d-pds">Dictionary Skills</a></h2><p class="gr">Grades 5–6 and 7–8</p><p class="sr" id="d-pds">Words and the facts a dictionary gives: meanings, origins, abbreviations, places, people, science, plants and animals, then eight words to match, with the entry to look up for every answer. Bring a dictionary.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>40</dd></div><div><dt>Time</dt><dd>20 min</dd></div><div><dt>Scoring</dt><dd>+3 / −2</dd></div></dl>
+      <p class="bank">2,160 questions from 54 tests, <span class="nw">2018–2026</span>. <a href="aplus-dictionary-skills/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-dictionary-skills/">Practice</a><a class="btn" href="aplus-dictionary-skills/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pls">
+      <div><h2 id="h-pls"><a href="aplus-listening/" title="A short talk on a real subject, read aloud once at the contest pace by the page or by someone with you, then 25 questions from your notes, with the sentence that answers each one." aria-describedby="d-pls">Listening</a></h2><p class="gr">Grades 5–6 and 7–8</p><p class="sr" id="d-pls">A short talk on a real subject, read aloud once at the contest pace by the page or by someone with you, then 25 questions from your notes, with the sentence that answers each one.</p></div>
+      <dl class="facts"><div><dt>Questions</dt><dd>25</dd></div><div><dt>Time</dt><dd>10 min</dd></div><div><dt>Scoring</dt><dd>+3 / −2</dd></div></dl>
+      <p class="bank">1,075 questions from 43 tests, <span class="nw">2017–2026</span>. <a href="aplus-listening/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-listening/">Practice</a><a class="btn" href="aplus-listening/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-part">
+      <div><h2 id="h-part"><a href="aplus-art/" title="Name 15 of the 30 paintings on the official list, then 30 questions on art elements and art history. Drill the names and titles, with each painting linked at its museum, and practice Part B by topic or as a timed mock." aria-describedby="d-part">Art</a></h2><p class="gr">Grades 4–6 and 7–8</p><p class="sr" id="d-part">Name 15 of the 30 paintings on the official list, then 30 questions on art elements and art history. Drill the names and titles, with each painting linked at its museum, and practice Part B by topic or as a timed mock.</p></div>
+      <dl class="facts"><div><dt>Part A</dt><dd>15 paintings</dd></div><div><dt>Part B</dt><dd>30 questions</dd></div><div><dt>Scoring</dt><dd>+2, nothing off</dd></div></dl>
+      <p class="bank">1,560 questions from 52 tests, <span class="nw">2018–2026</span>. <a href="aplus-art/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-art/">Practice</a><a class="btn" href="aplus-art/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pmm">
+      <div><h2 id="h-pmm"><a href="aplus-music-memory/" title="Hear about 20 seconds of a piece and write its composer, major work and selection exactly as the list does. UIL’s links to every recording, name drills scored 2 or 1 for spelling, a listening test a helper can run, and the grades 7–8 quiz." aria-describedby="d-pmm">Music Memory</a></h2><p class="gr">Grades 2, 3–4, 5–6 and 7–8</p><p class="sr" id="d-pmm">Hear about 20 seconds of a piece and write its composer, major work and selection exactly as the list does. UIL’s links to every recording, name drills scored 2 or 1 for spelling, a listening test a helper can run, and the grades 7–8 quiz.</p></div>
+      <dl class="facts"><div><dt>Pieces</dt><dd>10 to 20</dd></div><div><dt>Quiz</dt><dd>20 questions, 7–8</dd></div><div><dt>Scoring</dt><dd>2 a name, 1 misspelled</dd></div></dl>
+      <p class="bank">460 quiz questions: every grades 7–8 quiz since <span class="nw">2017–18</span>, plus the 20 pieces on the <span class="nw">2026–27</span> list. <a href="aplus-music-memory/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-music-memory/">Practice</a><a class="btn" href="aplus-music-memory/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-psp">
+      <div><h2 id="h-psp"><a href="aplus-spelling/" title="Each word read aloud with a short definition, five a minute at contest pace; type it and it’s graded the way UIL grades, capitals, hyphens and apostrophes included. Timed practice tests with the tiebreaker." aria-describedby="d-psp">Spelling</a></h2><p class="gr">Grades 3–4, 5–6 and 7–8</p><p class="sr" id="d-psp">Each word read aloud with a short definition, five a minute at contest pace; type it and it’s graded the way UIL grades, capitals, hyphens and apostrophes included. Timed practice tests with the tiebreaker.</p></div>
+      <dl class="facts"><div><dt>Words</dt><dd>50–110</dd></div><div><dt>Pace</dt><dd>5 a minute</dd></div><div><dt>Scoring</dt><dd>−1 a miss</dd></div></dl>
+      <p class="bank">2,300 words: every word on the <span class="nw">2026–27</span> list. <a href="aplus-spelling/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-spelling/">Practice</a><a class="btn" href="aplus-spelling/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-pcp">
+      <div><h2 id="h-pcp"><a href="aplus-chess-puzzle/" title="Chess diagrams to read: check or checkmate, who’s ahead, the best move, mates in one to four, promotion, en passant and castling. Answer on a board you can move pieces on, then play out the line that shows why." aria-describedby="d-pcp">Chess Puzzle</a></h2><p class="gr">Grades 2–3, 4–5 and 6–8</p><p class="sr" id="d-pcp">Chess diagrams to read: check or checkmate, who’s ahead, the best move, mates in one to four, promotion, en passant and castling. Answer on a board you can move pieces on, then play out the line that shows why.</p></div>
+      <dl class="facts"><div><dt>Puzzles</dt><dd>20</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Scoring</dt><dd>+1 each</dd></div></dl>
+      <p class="bank">1,728 puzzles from 108 tests, <span class="nw">2018–2026</span>. <a href="aplus-chess-puzzle/#test-guide">How the test works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-chess-puzzle/">Practice</a><a class="btn" href="aplus-chess-puzzle/#mock">Mock test</a></div>
+    </article><article class="contest" aria-labelledby="h-prw">
+      <div><h2 id="h-prw"><a href="aplus-ready-writing/" title="Two topics, each naming an audience and a purpose: a letter, an essay or a story, in up to two hours. Write on ruled paper that saves as you type, then score it with the points from UIL’s evaluation sheet." aria-describedby="d-prw">Ready Writing</a></h2><p class="gr">Grades 3–4, 5–6 and 7–8</p><p class="sr" id="d-prw">Two topics, each naming an audience and a purpose: a letter, an essay or a story, in up to two hours. Write on ruled paper that saves as you type, then score it with the points from UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Topics</dt><dd>2</dd></div><div><dt>Time</dt><dd>2 hours</dd></div><div><dt>Interest</dt><dd>50%</dd></div></dl>
+      <p class="bank">162 topics: every topic from <span class="nw">2017–18</span> through <span class="nw">2025–26</span>. <a href="aplus-ready-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-ready-writing/">Practice</a><a class="btn" href="aplus-ready-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-ped">
+      <div><h2 id="h-ped"><a href="aplus-editorial-writing/" title="A fact sheet about something happening at school: take a side and argue it for the student paper in 45 minutes, then rate it on UIL’s evaluation sheet." aria-describedby="d-ped">Editorial Writing</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-ped">A fact sheet about something happening at school: take a side and argue it for the student paper in 45 minutes, then rate it on UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Fact sheet</dt><dd>1</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Judges rate</dt><dd>4 parts</dd></div></dl>
+      <p class="bank">24 fact sheets: every one UIL has posted, <span class="nw">2017–18</span> through <span class="nw">2025–26</span>. <a href="aplus-editorial-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-editorial-writing/">Practice</a><a class="btn" href="aplus-editorial-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-pcw">
+      <div><h2 id="h-pcw"><a href="aplus-creative-writing/" title="Five pictures with their names: write a story about at least one of them in 30 minutes, on wide-ruled paper, then score it with UIL’s evaluation sheet." aria-describedby="d-pcw">Creative Writing</a></h2><p class="gr">Grade 2</p><p class="sr" id="d-pcw">Five pictures with their names: write a story about at least one of them in 30 minutes, on wide-ruled paper, then score it with UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Pictures</dt><dd>5</dd></div><div><dt>Time</dt><dd>30 min</dd></div><div><dt>Creativity</dt><dd>60%</dd></div></dl>
+      <p class="bank">27 picture pages: every one from <span class="nw">2017–18</span> through <span class="nw">2025–26</span>. <a href="aplus-creative-writing/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-creative-writing/">Practice</a><a class="btn" href="aplus-creative-writing/#mock">Contest conditions</a></div>
+    </article><article class="contest" aria-labelledby="h-pim">
+      <div><h2 id="h-pim"><a href="aplus-impromptu-speaking/" title="Draw three topics and keep one: three minutes to prepare, then a speech of up to five minutes with no notes. Practice with a timekeeper’s card, record yourself if you like, then rate the speech on UIL’s evaluation sheet." aria-describedby="d-pim">Impromptu Speaking</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-pim">Draw three topics and keep one: three minutes to prepare, then a speech of up to five minutes with no notes. Practice with a timekeeper’s card, record yourself if you like, then rate the speech on UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Prep</dt><dd>3 min</dd></div><div><dt>Speech</dt><dd>≤ 5 min</dd></div><div><dt>Notes</dt><dd>None</dd></div></dl>
+      <p class="bank">810 topics: every topic from <span class="nw">2017–18</span> through <span class="nw">2025–26</span>. <a href="aplus-impromptu-speaking/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-impromptu-speaking/">Practice</a><a class="btn" href="aplus-impromptu-speaking/#mock">A contest round</a></div>
+    </article><article class="contest" aria-labelledby="h-pst">
+      <div><h2 id="h-pst"><a href="aplus-storytelling/" title="A grown-up reads one of UIL’s stories aloud, once, from UIL’s packet. Then tell it back in your own words, with no notes. Record it if you like, count the plot elements you told and go over it with UIL’s evaluation sheet." aria-describedby="d-pst">Storytelling</a></h2><p class="gr">Grades 2–3</p><p class="sr" id="d-pst">A grown-up reads one of UIL’s stories aloud, once, from UIL’s packet. Then tell it back in your own words, with no notes. Record it if you like, count the plot elements you told and go over it with UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Read aloud</dt><dd>Once</dd></div><div><dt>Time limit</dt><dd>None</dd></div><div><dt>Notes</dt><dd>None</dd></div></dl>
+      <p class="bank">48 stories: every story from <span class="nw">2018–19</span> through <span class="nw">2025–26</span>. <a href="aplus-storytelling/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-storytelling/">Practice</a><a class="btn" href="aplus-storytelling/#mock">Contest practice</a></div>
+    </article><article class="contest" aria-labelledby="h-por">
+      <div><h2 id="h-por"><a href="aplus-oral-reading/" title="Read a published poem (grades 4–6) or prose (grades 7–9 in 2026–27) from a printed copy. Keep your selection and its text here, read it against the six-minute clock, record it, and go over UIL’s evaluation sheet." aria-describedby="d-por">Oral Reading</a></h2><p class="gr">Grades 4–6 and 7–9</p><p class="sr" id="d-por">Read a published poem (grades 4–6) or prose (grades 7–9 in 2026–27) from a printed copy. Keep your selection and its text here, read it against the six-minute clock, record it, and go over UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Time</dt><dd>6 min at most</dd></div><div><dt>Over time</dt><dd>One rank lower</dd></div><div><dt>Read</dt><dd>From your copy</dd></div></dl>
+      <p class="bank">18 practice pieces: classic poems and stories to read while you find your own selection. <a href="aplus-oral-reading/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-oral-reading/">Practice</a><a class="btn" href="aplus-oral-reading/#mock">Contest practice</a></div>
+    </article><article class="contest" aria-labelledby="h-pmo">
+      <div><h2 id="h-pmo"><a href="aplus-modern-oratory/" title="Choose one of UIL’s topics, research both sides, take one, and give a three- to six-minute speech from memory. A notebook for the pros, the cons and your sources, the clock, recording and UIL’s evaluation sheet." aria-describedby="d-pmo">Modern Oratory</a></h2><p class="gr">Grades 6–8</p><p class="sr" id="d-pmo">Choose one of UIL’s topics, research both sides, take one, and give a three- to six-minute speech from memory. A notebook for the pros, the cons and your sources, the clock, recording and UIL’s evaluation sheet.</p></div>
+      <dl class="facts"><div><dt>Time</dt><dd>3 to 6 min</dd></div><div><dt>Notes</dt><dd>None</dd></div><div><dt>Outside time</dt><dd>One rank lower</dd></div></dl>
+      <p class="bank">5 topics: UIL’s <span class="nw">2026–27</span> topics, each with a research notebook. <a href="aplus-modern-oratory/#test-guide">How the contest works</a></p>
+      <p class="mine"></p>
+      <div class="acts"><a class="btn pri" href="aplus-modern-oratory/">Practice</a><a class="btn" href="aplus-modern-oratory/#mock">Contest practice</a></div>
+    </article></div>
     </section>
-    <section class="offline" id="offline" aria-labelledby="offH"></section>
+    <script>/*kv-cls level*/(function(){var h=location.hash,lv=h==="#grades-2-8"?"ap":h==="#high-school"?"hs":null;try{lv=lv||localStorage.getItem("uil-level")}catch(e){}if(lv!=="ap")return;var t=document.getElementById("tab-ap");if(!t||t.hidden)return;document.getElementById("high-school").hidden=true;document.getElementById("grades-2-8").hidden=false;document.getElementById("tab-hs").setAttribute("aria-selected","false");t.setAttribute("aria-selected","true")})()</script>
+    <section class="offline" id="offline" aria-labelledby="offH"><details class="off-box"><summary><h2 id="offH">Practice offline</h2><span class="off-sum">Save contests to use with no connection</span></summary><p class="off-note">Loading…</p></details></section>
     <div class="notes">
       <p><b>Graded the way UIL grades.</b> Number Sense answer forms, Calculator Applications significant digits, the +6/−2 of Mathematics, Science and Computer Science, the typed short answers that end the Computer Science test, Accounting's amounts, letter codes, DR/CR and bracketed losses, Spelling's capitals and accent marks, the 1-, 2- and 3-point parts of Literary Criticism and Social Studies, the 2-point questions of Current Issues and Events, and the first four corrections of Copy Editing, each by its contest's rules.</p>
       <p><b>No account needed.</b> Your totals, missed problems and study plan are saved in this browser. Students 13 and older can sign in (top right) to keep their high school contest progress on every device or join a coach’s team. Grades 2–8 practice has no accounts: it always stays on your device.</p>
