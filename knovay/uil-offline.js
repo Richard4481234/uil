@@ -24,7 +24,8 @@
       : installEvt ? '<button type="button" class="btn" id="offInstall">Install UIL Practice as an app</button>'
       : ios ? '<p class="off-note">To add it to your home screen: tap Share, then <b>Add to Home Screen</b>.</p>' : "";
     if (!ok) { root.innerHTML = '<h2 id="offH">Practice offline</h2><p class="off-note">This browser can’t keep UIL Practice for offline use. Try Chrome, Edge, Firefox or Safari (not a private window).</p>'; return; }
-    if (!list) { root.innerHTML = '<h2 id="offH">Practice offline</h2><p class="off-note">Loading…</p>'; return; }
+    /* while offline.json loads: the same closed box as the finished one (and as the page's own placeholder), so nothing below it moves */
+    if (!list) { root.innerHTML = '<details class="off-box"><summary><h2 id="offH">Practice offline</h2><span class="off-sum">Save contests to use with no connection</span></summary><p class="off-note">Loading…</p></details>'; return; }
     var total = 0, here = 0, L = shown();
     list.forEach(function (c) { if (s[c.k]) total += c.bytes; });
     var rows = L.map(function (c) {
